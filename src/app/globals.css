@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
 @import "../../tokens.css";
 @import "./workspace.css";
 @import "./poster-people.css";
@@ -96,9 +99,8 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-variation-settings:
-      "STYL" 0,
-      "ital" 0;
+    background-image: var(--gui-dots);
+    background-size: 28px 28px;
     text-wrap: pretty;
   }
   html {
@@ -118,19 +120,16 @@
   [data-slot="dialog-portal"],
   [data-slot="alert-dialog-portal"] {
     font-family: var(--gui-font-ui);
-    font-variation-settings:
-      "STYL" 0,
-      "ital" 0;
   }
 }
 
-@font-face {
-  font-family: "Geist Serif";
-  src: url("../../docs/design-system/agent-kit/assets/fonts/GeistSerif-Regular.woff2")
-    format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-:root {
-  --font-timeless: "Timeless Grotesk", sans-serif;
+/* DoRoboty.ai design system: mono kicker above section headings. */
+.dr-kicker {
+  font-family: var(--gui-font-data);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gui-color-1);
 }

@@ -5,15 +5,31 @@ import { ConfettiBurst, type ConfettiOrigin } from "@/components/confetti-burst"
 import { BackLink } from "@/components/back-link";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { FormSelect } from "@/components/ui/form-select";
+import { categoryLabels } from "@/features/jobs/presentation";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { JobCard } from "@/features/jobs/job-card";
 import { ApplicationOfferPreview } from "@/features/jobs/application-offer-preview";
 import { usePrototype } from "./store";
-import { currentPerson, publishedJobs, stageLabels, MIN_APPLICATION_ANSWER_LENGTH } from "./model";
+import {
+  applicationCardStatus,
+  cardStatusLabels,
+  cardStatuses,
+  currentPerson,
+  missingCardAreas,
+  publishedJobs,
+  stageLabels,
+  stages,
+  MIN_APPLICATION_ANSWER_LENGTH,
+} from "./model";
 import { PageTitle, Empty, NotFound, Notice } from "./shell";
 import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
+import { ProjectCards, ProjectPreviewButton } from "./project-cards";
+import { AddProjectButton } from "./project-chat";
+import { EditProjectButton } from "./project-edit";
 import { RecruitingApplication } from "./recruiting-application";
 import { CandidateApplication } from "./candidate-application";
 
@@ -31,10 +47,12 @@ export function PersonPicker() {
   const [params] = useSearchParams();
   const next = params.get("next");
   const audience = params.get("audience");
+  // Kandydaci z flagą demo służą tylko jako dane widoku rekrutera; nie są profilami do wyboru.
+  const selectable = state.people.filter((person) => !person.demo);
   const people =
     audience === "candidate" || audience === "employer"
-      ? state.people.filter((person) => person.role === audience)
-      : state.people;
+      ? selectable.filter((person) => person.role === audience)
+      : selectable;
   const safeNext = next && /^\/(?!\/)/.test(next) && !next.startsWith("/auth") ? next : null;
   return (
     <section className="prototype-section max-w-4xl">
@@ -197,6 +215,22 @@ export function ProfilePage({ preview = false }: { preview?: boolean }) {
           {message && <p role="status">{message}</p>}
         </form>
       )}
+      <section className="prototype-panel mt-6" aria-labelledby="my-projects">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="my-projects">Moje projekty</h2>
+          {!preview && <AddProjectButton context="profile" />}
+        </div>
+        {person.cards.length ? (
+          <ProjectCards
+            projects={person.cards.map((card) => ({ card, attached: false }))}
+            actions={preview ? undefined : (card) => <EditProjectButton card={card} />}
+          />
+        ) : (
+          <p className="mt-4 text-muted-foreground">
+            Nie masz jeszcze projektów. Dodaj pierwszy w krótkim czacie z asystentem (5–7 minut).
+          </p>
+        )}
+      </section>
       <section className="prototype-panel mt-6">
         <h2 className="mb-4 flex items-center gap-2">
           <FileText className="size-5" />
@@ -240,6 +274,16 @@ export function ApplyPage() {
   const generated = draft?.generated ?? "";
   const [answer, setAnswer] = useState(draft?.answer ?? "");
   const [consent, setConsent] = useState(false);
+  const [selectedCards, setSelectedCards] = useState<string[]>(() =>
+    person.cards.filter((card) => missingCardAreas(card).length === 0).map((card) => card.id),
+  );
+  const knownCards = useRef(new Set(person.cards.map((card) => card.id)));
+  useEffect(() => {
+    const fresh = person.cards.filter((card) => !knownCards.current.has(card.id));
+    if (!fresh.length) return;
+    fresh.forEach((card) => knownCards.current.add(card.id));
+    setSelectedCards((prev) => [...prev, ...fresh.map((card) => card.id)].slice(0, 10));
+  }, [person.cards]);
   const [message, setMessage] = useState("");
   const [attempted, setAttempted] = useState(false);
   const answerInput = useRef<HTMLTextAreaElement>(null);
@@ -281,7 +325,17 @@ export function ApplyPage() {
       document.getElementById("application-consent")?.focus();
       return;
     }
-    if (run({ type: "submit", jobId: job!.id, notes, generated, answer, consent })) {
+    if (
+      run({
+        type: "submit",
+        jobId: job!.id,
+        notes,
+        generated,
+        answer,
+        consent,
+        cardIds: selectedCards,
+      })
+    ) {
       submittedOnce.current = true;
       setSubmitted(true);
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -321,6 +375,50 @@ export function ApplyPage() {
               layout="row"
               contextLabel="CV z Twojego profilu"
             />
+          </section>
+          <section
+            className="application-form-section"
+            aria-labelledby="application-projects-title"
+          >
+            <h3 id="application-projects-title">Projekty dołączone do aplikacji</h3>
+            {person.cards.length ? (
+              <>
+                <p className="application-help">
+                  Rekruter zobaczy cały Twój profil z projektami. Wybrane projekty będą na górze.
+                </p>
+                {person.cards.map((card) => (
+                  <div key={card.id} className="flex items-center justify-between gap-3">
+                    <label className="application-consent">
+                      <Checkbox
+                        disabled={submitted}
+                        checked={selectedCards.includes(card.id)}
+                        onCheckedChange={(v) =>
+                          setSelectedCards(
+                            v
+                              ? [...selectedCards, card.id].slice(0, 10)
+                              : selectedCards.filter((x) => x !== card.id),
+                          )
+                        }
+                        aria-label={`Dołącz projekt: ${card.project}`}
+                      />
+                      <span>
+                        {card.project}
+                        {missingCardAreas(card).length > 0 && " (karta niepełna)"}
+                      </span>
+                    </label>
+                    <ProjectPreviewButton card={card} />
+                  </div>
+                ))}
+                <AddProjectButton context="application" />
+              </>
+            ) : (
+              <>
+                <p className="application-help">
+                  Nie masz jeszcze projektów. Rekruter zobaczy Twoje zgłoszenie bez karty projektu.
+                </p>
+                <AddProjectButton context="application" />
+              </>
+            )}
           </section>
           <section
             className="application-form-section application-answer"
@@ -410,10 +508,21 @@ export function ApplyPage() {
     </section>
   );
 }
+const ALL = "all";
+const sortOptions = [
+  { value: "score", label: "Match Score (od najwyższego)" },
+  { value: "newest", label: "Najnowsze zgłoszenia" },
+  { value: "oldest", label: "Najstarsze zgłoszenia" },
+];
 export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
   const { state } = usePrototype();
   const person = currentPerson(state)!;
   const [query, setQuery] = useState("");
+  const [offer, setOffer] = useState(ALL);
+  const [category, setCategory] = useState(ALL);
+  const [stage, setStage] = useState(ALL);
+  const [card, setCard] = useState(ALL);
+  const [sort, setSort] = useState("score");
   const [params] = useSearchParams();
   const applications = state.applications.filter(
     (x) =>
@@ -421,6 +530,60 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
       `${x.candidateName} ${x.jobTitle}`
         .toLocaleLowerCase("pl")
         .includes(query.toLocaleLowerCase("pl")),
+  );
+  const companyJobs = state.jobs.filter((x) => x.companyId === person.companyId);
+  const jobById = new Map(state.jobs.map((x) => [x.id, x]));
+  const filtersActive = [offer, category, stage, card].some((x) => x !== ALL) || sort !== "score";
+  const visible = employer
+    ? applications
+        .filter(
+          (x) =>
+            (offer === ALL || x.jobId === offer) &&
+            (category === ALL || jobById.get(x.jobId)?.category === category) &&
+            (stage === ALL || x.stage === stage) &&
+            (card === ALL || applicationCardStatus(state, x) === card),
+        )
+        .sort((a, b) =>
+          sort === "score"
+            ? b.score - a.score
+            : sort === "newest"
+              ? b.events[0].at.localeCompare(a.events[0].at)
+              : a.events[0].at.localeCompare(b.events[0].at),
+        )
+    : applications;
+  const groups = employer
+    ? companyJobs
+        .map((job) => ({ job, items: visible.filter((x) => x.jobId === job.id) }))
+        .filter((group) => group.items.length)
+    : [];
+  const renderApplication = (a: (typeof applications)[number]) => (
+    <article className="prototype-panel" key={a.id}>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <Link
+            className="text-xl font-semibold text-[var(--gui-link)]"
+            to={`${employer ? "/app/kandydaci" : "/app/aplikacje"}/${a.id}`}
+          >
+            {employer ? a.candidateName : a.jobTitle}
+          </Link>
+          <p className="my-3 text-muted-foreground">
+            {employer ? a.jobTitle : state.companies.find((x) => x.id === a.companyId)?.name}
+          </p>
+          <p>{stageLabels[a.stage]}</p>
+        </div>
+        <div className="flex flex-col items-end gap-2">
+          <MatchScore score={a.score} />
+          {employer && (
+            <Badge
+              variant={applicationCardStatus(state, a) === "complete" ? "default" : "secondary"}
+            >
+              {cardStatusLabels[applicationCardStatus(state, a)]}
+            </Badge>
+          )}
+        </div>
+      </div>
+      {employer && <p className="mt-4 text-muted-foreground">{a.summary}</p>}
+    </article>
   );
   return (
     <>
@@ -433,30 +596,104 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
       <Field label={employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}>
         <Input value={query} onChange={(e) => setQuery(e.target.value)} />
       </Field>
+      {employer && (
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Field label="Oferta">
+            <FormSelect
+              ariaLabel="Oferta"
+              value={offer}
+              onValueChange={setOffer}
+              options={[
+                { value: ALL, label: "Wszystkie oferty" },
+                ...companyJobs.map((x) => ({ value: x.id, label: x.title })),
+              ]}
+            />
+          </Field>
+          <Field label="Kategoria">
+            <FormSelect
+              ariaLabel="Kategoria"
+              value={category}
+              onValueChange={setCategory}
+              options={[
+                { value: ALL, label: "Wszystkie kategorie" },
+                ...Object.entries(categoryLabels).map(([value, label]) => ({ value, label })),
+              ]}
+            />
+          </Field>
+          <Field label="Etap">
+            <FormSelect
+              ariaLabel="Etap"
+              value={stage}
+              onValueChange={setStage}
+              options={[
+                { value: ALL, label: "Wszystkie etapy" },
+                ...stages.map((value) => ({ value, label: stageLabels[value] })),
+              ]}
+            />
+          </Field>
+          <Field label="Karta projektu">
+            <FormSelect
+              ariaLabel="Karta projektu"
+              value={card}
+              onValueChange={setCard}
+              options={[
+                { value: ALL, label: "Wszystkie" },
+                ...cardStatuses.map((value) => ({ value, label: cardStatusLabels[value] })),
+              ]}
+            />
+          </Field>
+          <Field label="Sortuj">
+            <FormSelect
+              ariaLabel="Sortuj"
+              value={sort}
+              onValueChange={setSort}
+              options={sortOptions}
+            />
+          </Field>
+          <div className="flex items-end">
+            <Button
+              variant="outline"
+              disabled={!filtersActive}
+              onClick={() => {
+                setOffer(ALL);
+                setCategory(ALL);
+                setStage(ALL);
+                setCard(ALL);
+                setSort("score");
+              }}
+            >
+              Wyczyść filtry
+            </Button>
+          </div>
+        </div>
+      )}
+      {employer && (
+        <p role="status" className="mt-4 text-muted-foreground">
+          Wyświetlono {visible.length} z {applications.length} kandydatów.
+        </p>
+      )}
       <div className="mt-6 space-y-4">
-        {applications.length ? (
-          applications.map((a) => (
-            <article className="prototype-panel" key={a.id}>
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <Link
-                    className="text-xl font-semibold text-[var(--gui-link)]"
-                    to={`${employer ? "/app/kandydaci" : "/app/aplikacje"}/${a.id}`}
-                  >
-                    {employer ? a.candidateName : a.jobTitle}
-                  </Link>
-                  <p className="my-3 text-muted-foreground">
-                    {employer
-                      ? a.jobTitle
-                      : state.companies.find((x) => x.id === a.companyId)?.name}
-                  </p>
-                  <p>{stageLabels[a.stage]}</p>
-                </div>
-                <MatchScore score={a.score} />
-              </div>
-              {employer && <p className="mt-4 text-muted-foreground">{a.summary}</p>}
-            </article>
-          ))
+        {employer ? (
+          groups.length ? (
+            groups.map(({ job, items }) => (
+              <section key={job.id} className="space-y-4" aria-labelledby={`offer-${job.id}`}>
+                <h2 id={`offer-${job.id}`} className="mt-6 text-2xl font-semibold">
+                  {job.title}
+                </h2>
+                <p className="text-muted-foreground">
+                  {categoryLabels[job.category]} · {items.length} kandydatów ·{" "}
+                  {items.filter((x) => applicationCardStatus(state, x) === "complete").length} z
+                  kompletną kartą · {items.filter((x) => x.stage === "submitted").length} czeka na
+                  przegląd
+                </p>
+                {items.map(renderApplication)}
+              </section>
+            ))
+          ) : (
+            <Empty>Brak aplikacji spełniających kryteria.</Empty>
+          )
+        ) : visible.length ? (
+          visible.map(renderApplication)
         ) : (
           <Empty>Brak aplikacji spełniających kryteria.</Empty>
         )}

@@ -6,10 +6,19 @@ import {
   readState,
   saveState,
   serializeState,
+  SEED_KEY,
+  SEED_VERSION,
   STORAGE_KEY,
 } from "./storage";
 function memory(raw: string | null = null) {
-  const values = new Map(raw === null ? [] : [[STORAGE_KEY, raw]]);
+  const values = new Map(
+    raw === null
+      ? []
+      : [
+          [STORAGE_KEY, raw],
+          [SEED_KEY, SEED_VERSION],
+        ],
+  );
   return {
     getItem: (key: string) => values.get(key) ?? null,
     setItem: (key: string, value: string) => {
@@ -67,5 +76,18 @@ describe("browser persistence and recovery", () => {
     for (const theme of ["dark", "system", "light"]) {
       expect(parseState(JSON.stringify({ ...state, theme }))).toEqual(state);
     }
+  });
+  it("loads fresh seed data when the save was written under another seed version", () => {
+    const old = { ...initialState(), applications: [] };
+    const storage = memory(JSON.stringify(old));
+    storage.setItem(SEED_KEY, "older");
+    const loaded = readState(storage);
+    expect(loaded.blocked).toBe(false);
+    expect(loaded.state).toEqual(initialState());
+    const unversioned = {
+      getItem: (k: string) => (k === STORAGE_KEY ? JSON.stringify(old) : null),
+      setItem() {},
+    };
+    expect(readState(unversioned).state).toEqual(initialState());
   });
 });

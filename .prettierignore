@@ -5,5 +5,5 @@ playwright-report*
 test-results
 artifacts
 
-# Preserve the versioned reference byte-for-byte; checked by its own scripts.
-docs/design-system/agent-kit/
+# DoRoboty.ai design system is a versioned copy (generated reference pages); do not reformat.
+docs/design-system/

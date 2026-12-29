@@ -1,0 +1,122 @@
+[
+  {
+    "candidateId": "candidate-ewa",
+    "jobId": "20000000-0000-4000-8000-000000000001",
+    "answer": "Wdrożyłam asystenta AI w obsłudze klienta i mierzyłam wpływ na czas pierwszej odpowiedzi. Chętnie opowiem, które decyzje podjęłam sama, a które z zespołem jakości.",
+    "path": ["submitted", "reviewed", "interview_invited"],
+    "submittedAt": "2026-12-08T09:00:00.000Z",
+    "cardIds": ["card-ewa-1"]
+  },
+  {
+    "candidateId": "candidate-piotr",
+    "jobId": "20000000-0000-4000-8000-000000000001",
+    "answer": "Prowadziłem platformy danych i zespoły. Z modelami językowymi pracowałem przy pilotażu katalogu danych; chcę przenieść to doświadczenie na produkty z AI.",
+    "path": ["submitted", "reviewed"],
+    "submittedAt": "2026-12-12T09:00:00.000Z",
+    "cardIds": ["card-piotr-1"]
+  },
+  {
+    "candidateId": "candidate-kamila",
+    "jobId": "20000000-0000-4000-8000-000000000001",
+    "answer": "Mam doświadczenie w produktach finansowych z automatyzacją decyzji i audytem człowieka. Rola pozwoli mi skupić się na produktach z AI.",
+    "path": ["submitted"],
+    "submittedAt": "2026-12-19T09:00:00.000Z",
+    "cardIds": []
+  },
+  {
+    "candidateId": "candidate-jakub",
+    "jobId": "20000000-0000-4000-8000-000000000001",
+    "answer": "Od lat analizuję procesy i chcę prowadzić produkt. Znam narzędzia analityczne i współpracuję z IT.",
+    "path": ["submitted", "reviewed", "rejected"],
+    "submittedAt": "2026-11-20T09:00:00.000Z",
+    "cardIds": []
+  },
+  {
+    "candidateId": "candidate-magdalena",
+    "jobId": "20000000-0000-4000-8000-000000000004",
+    "answer": "Zbudowałam 24 automatyzacje i szkoliłam zespoły z bezpiecznej pracy z AI. Do każdej zostawiałam ręczną ścieżkę awaryjną i instrukcję.",
+    "path": ["submitted", "reviewed", "interview_invited", "first_conversation_held"],
+    "submittedAt": "2026-11-24T09:00:00.000Z",
+    "cardIds": ["card-magdalena-1"]
+  },
+  {
+    "candidateId": "candidate-tomasz",
+    "jobId": "20000000-0000-4000-8000-000000000004",
+    "answer": "Usprawniam obieg faktur i rozliczeń. Chcę przejść od makr do automatyzacji z AI i uczyć w tym zespół.",
+    "path": ["submitted"],
+    "submittedAt": "2026-12-17T09:00:00.000Z",
+    "cardIds": ["card-tomasz-1"]
+  },
+  {
+    "candidateId": "candidate-natalia",
+    "jobId": "20000000-0000-4000-8000-000000000004",
+    "answer": "Prowadzę zespół obsługi klienta, wdrożyłam chatbota pierwszej linii i bazę wiedzy. Chcę rozwijać się w automatyzacji procesów.",
+    "path": ["submitted", "reviewed"],
+    "submittedAt": "2026-12-10T09:00:00.000Z",
+    "cardIds": []
+  },
+  {
+    "candidateId": "candidate-oskar",
+    "jobId": "20000000-0000-4000-8000-000000000007",
+    "answer": "Projektuję panele B2B z badaniami z użytkownikami. Chcę poprowadzić projekt, w którym AI jest częścią doświadczenia, i opowiem o decyzjach, które w poprzednich projektach podjąłem sam.",
+    "path": ["submitted", "reviewed", "interview_invited", "first_conversation_held", "continued"],
+    "submittedAt": "2026-11-12T09:00:00.000Z",
+    "cardIds": ["card-oskar-1", "card-oskar-2"]
+  },
+  {
+    "candidateId": "candidate-julia",
+    "jobId": "20000000-0000-4000-8000-000000000007",
+    "answer": "Projektowałam asystenta AI do podsumowań spotkań wraz ze stanami błędu i niepewności. Mogę pokazać, jak zmieniliśmy projekt po testach z użytkownikami.",
+    "path": ["submitted", "reviewed", "interview_invited"],
+    "submittedAt": "2026-12-05T09:00:00.000Z",
+    "cardIds": ["card-julia-1"]
+  },
+  {
+    "candidateId": "candidate-bartosz",
+    "jobId": "20000000-0000-4000-8000-000000000007",
+    "answer": "Projektuję interfejsy i systemy komponentów w e-commerce. Chcę wejść w narzędzia B2B z AI.",
+    "path": ["submitted"],
+    "submittedAt": "2026-12-21T09:00:00.000Z",
+    "cardIds": ["card-bartosz-1"]
+  },
+  {
+    "candidateId": "candidate-agnieszka",
+    "jobId": "20000000-0000-4000-8000-000000000007",
+    "answer": "Piszę treści interfejsów i scenariusze rozmów z asystentami. Chciałabym szerzej wejść w projektowanie doświadczeń.",
+    "path": ["submitted", "reviewed", "rejected"],
+    "submittedAt": "2026-11-27T09:00:00.000Z",
+    "cardIds": []
+  },
+  {
+    "candidateId": "candidate-michal",
+    "jobId": "20000000-0000-4000-8000-000000000008",
+    "answer": "Wdrożyłem usługę wyszukiwania dokumentów z modelem językowym na produkcji, z ewaluacją na 300 przypadkach. Chętnie opowiem o błędach modelu i kosztach.",
+    "path": ["submitted", "reviewed", "interview_invited", "first_conversation_held"],
+    "submittedAt": "2026-11-16T09:00:00.000Z",
+    "cardIds": ["card-michal-1"]
+  },
+  {
+    "candidateId": "candidate-wiktoria",
+    "jobId": "20000000-0000-4000-8000-000000000008",
+    "answer": "Pracuję przy RAG i ewaluacji trafności. Chcę przenieść to na integracje z systemami księgowymi.",
+    "path": ["submitted", "reviewed"],
+    "submittedAt": "2026-12-09T09:00:00.000Z",
+    "cardIds": ["card-wiktoria-1"]
+  },
+  {
+    "candidateId": "candidate-filip",
+    "jobId": "20000000-0000-4000-8000-000000000008",
+    "answer": "Piszę integracje i automatyzacje w małych zespołach. Z modelami językowymi pracowałem w kilku mniejszych projektach.",
+    "path": ["submitted"],
+    "submittedAt": "2026-12-22T09:00:00.000Z",
+    "cardIds": []
+  },
+  {
+    "candidateId": "candidate-zuzanna",
+    "jobId": "20000000-0000-4000-8000-000000000008",
+    "answer": "Buduję potoki danych i hurtownie. Chciałabym przejść w stronę wdrażania modeli.",
+    "path": ["submitted", "reviewed", "rejected"],
+    "submittedAt": "2026-11-29T09:00:00.000Z",
+    "cardIds": []
+  }
+]

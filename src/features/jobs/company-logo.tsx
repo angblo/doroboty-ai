@@ -19,7 +19,7 @@ export function CompanyLogo({
       aria-hidden="true"
       data-company-logo={company.slug}
       className={cn(
-        "relative flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-muted text-sm font-semibold tracking-[var(--gui-tracking-xl)] text-foreground",
+        "relative flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--gui-radius-s)] bg-[var(--gui-neutral-10)] text-sm font-semibold tracking-[var(--gui-tracking-xl)] text-[var(--gui-accent-text)]",
         size === "large" ? "size-20" : "size-14",
       )}
     >

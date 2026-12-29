@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { initialState, transition, stateSchema, type State } from "./model";
+import {
+  applicationCardStatus,
+  attachedCards,
+  initialState,
+  missingCardAreas,
+  profileProjects,
+  transition,
+  stateSchema,
+  type State,
+} from "./model";
 const time = "2026-11-03T10:00:00.000Z";
 function as(state: State, id: string) {
   return transition(state, { type: "select_person", id });
@@ -33,7 +42,7 @@ describe("coherent browser scenario", () => {
     };
     expect(() => transition(s, input, time)).toThrow("Zatwierdź");
     expect(() => transition(submitted(), { ...input, consent: true }, time)).toThrow("już wysłana");
-    expect(s.applications).toHaveLength(1);
+    expect(s.applications).toHaveLength(initialState().applications.length);
   });
   it("preserves approved sources while profile and notes evolve", () => {
     const s = submitted();
@@ -137,5 +146,49 @@ describe("coherent browser scenario", () => {
     expect(() =>
       transition(state, { type: "publish", job: { ...updated, salaryMin: 500, salaryMax: 1 } }),
     ).toThrow();
+  });
+  it("seeds a recruiter pipeline across several offers, categories, stages and card states", () => {
+    const state = initialState();
+    const brightlabs = state.companies.find((x) => x.name === "BrightLabs")!;
+    const apps = state.applications.filter((x) => x.companyId === brightlabs.id);
+    const jobs = state.jobs.filter((x) => x.companyId === brightlabs.id);
+    expect(apps.length).toBeGreaterThanOrEqual(15);
+    expect(new Set(apps.map((x) => x.jobId)).size).toBeGreaterThanOrEqual(4);
+    expect(new Set(jobs.map((x) => x.category))).toEqual(new Set(["build", "apply", "lead"]));
+    expect(new Set(apps.map((x) => applicationCardStatus(state, x)))).toEqual(
+      new Set(["complete", "incomplete", "none"]),
+    );
+    expect(new Set(apps.map((x) => x.stage)).size).toBeGreaterThanOrEqual(5);
+    expect(stateSchema.safeParse(state).success).toBe(true);
+  });
+  it("builds the recruiter's project view from the candidate profile, attached projects first", () => {
+    const state = initialState();
+    for (const app of state.applications) {
+      const projects = profileProjects(state, app);
+      const attached = attachedCards(state, app);
+      expect(projects.filter((x) => x.attached).map((x) => x.card.id)).toEqual(
+        attached.map((x) => x.id),
+      );
+      const firstDetached = projects.findIndex((x) => !x.attached);
+      if (firstDetached >= 0)
+        expect(projects.slice(firstDetached).every((x) => !x.attached)).toBe(true);
+    }
+    const oskar = state.applications.find((x) => x.candidateId === "candidate-oskar")!;
+    expect(profileProjects(state, oskar)).toHaveLength(3);
+    expect(applicationCardStatus(state, oskar)).toBe("complete");
+    const piotr = state.applications.find((x) => x.candidateId === "candidate-piotr")!;
+    expect(applicationCardStatus(state, piotr)).toBe("incomplete");
+    expect(
+      profileProjects(state, piotr).some(
+        (x) => !x.attached && missingCardAreas(x.card).length === 0,
+      ),
+    ).toBe(true);
+  });
+  it("rejects an application that attaches a card the candidate does not own", () => {
+    const state = initialState();
+    const bad = structuredClone(state);
+    const app = bad.applications.find((x) => x.candidateId === "candidate-ewa")!;
+    app.cardIds = ["card-oskar-1"];
+    expect(stateSchema.safeParse(bad).success).toBe(false);
   });
 });

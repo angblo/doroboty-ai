@@ -17,9 +17,7 @@ const criteria = [
 export default function MethodologyPage() {
   return (
     <article className="mx-auto max-w-5xl px-5 py-14 lg:px-8 lg:py-20">
-      <p className="text-xs font-medium tracking-[var(--gui-tracking-xl)] text-muted-foreground">
-        Nasze kryteria
-      </p>
+      <p className="dr-kicker">Nasze kryteria</p>
       <h1 className="mt-3 text-4xl font-semibold tracking-[var(--gui-tracking-s)] sm:text-5xl">
         Nie każda praca z chatbotem jest pracą z AI.
       </h1>

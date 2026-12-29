@@ -1,0 +1,17 @@
+/* Punkt wyjścia dla pasa "Wyróżnione" i wiersza oferty. Zmapuj na tokeny z tokens.css.
+   Wersja ze studium + dwie poprawki z przeglądu zrzutów (NIE przetestowane wizualnie):
+   1) dymek nad robotem, a nie obok pilli (w S04 zasłaniał etykietę),
+   2) wiersz reaguje na szerokość kontenera, nie okna (w S04 był ściśnięty). */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--dr-gap-strip);background:var(--dr-line);padding:var(--dr-gap-strip);border-radius:16px}
+@media(max-width:860px){.strip{grid-template-columns:1fr}}
+.pn{--c:var(--dr-cat-build);position:relative;overflow:hidden;border-radius:var(--dr-radius-panel);padding:14px;background:var(--dr-surface);min-height:236px;display:flex;flex-direction:column}
+.pn:before{content:"";position:absolute;inset:0;background:radial-gradient(var(--c) 1.4px,transparent 1.9px) 0 0/10px 10px;opacity:.32;-webkit-mask-image:linear-gradient(140deg,transparent 40%,#000);mask-image:linear-gradient(140deg,transparent 40%,#000)}
+.pn:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,transparent),transparent 62%)}
+.pn>*{position:relative;z-index:1}
+.pn svg.rb{position:absolute;right:8px;bottom:8px;width:104px;height:104px;shape-rendering:crispEdges}
+.pn.first{box-shadow:inset 0 0 0 1px rgba(255,199,44,.55),0 0 26px -8px rgba(255,199,44,.55)}
+.pn .bub{position:absolute;right:14px;bottom:122px;z-index:3;background:var(--dr-text);color:var(--dr-on-accent);font-size:12px;font-weight:700;padding:5px 9px;border-radius:11px}
+.pn .bub:after{content:"";position:absolute;right:30px;bottom:-5px;border:5px solid transparent;border-top:7px solid var(--dr-text);border-bottom:0}
+.job-wrap{container-type:inline-size}
+.job{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;background:var(--dr-surface);border:var(--dr-border);border-radius:var(--dr-radius-card);padding:var(--dr-card-padding)}
+@container (max-width:480px){.job{grid-template-columns:52px 1fr}.job .side{grid-column:2;text-align:left}}

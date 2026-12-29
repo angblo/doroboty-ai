@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oferta pracy – DoRoboty.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dr-bg:#1C1F24;--dr-bg-2:#22262C;--dr-surface:#2A2F37;--dr-surface-2:#30363F;--dr-line:#3A404A;
+  --dr-text:#EDEAE3;--dr-muted:#A2A8B1;
+  --dr-accent:#FFC72C;--dr-accent-hover:#FFD45C;--dr-accent-soft:rgba(255,199,44,.14);--dr-on-accent:#1C1F24;
+  --dr-radius-card:14px;--dr-radius-dialog:18px;--dr-radius-chip:6px;--dr-radius-pill:999px;
+  --dr-border:1px solid var(--dr-line);--dr-gutter:16px;--dr-nav-h:68px;--dr-card-padding:16px;
+  --dr-focus:2px solid var(--dr-accent);--dr-focus-offset:3px;
+  --dr-font-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --dr-font-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --dr-ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--dr-bg);color:var(--dr-text);font:400 17px/1.6 var(--dr-font-sans);
+  background-image:radial-gradient(rgba(166,173,184,.10) 1.2px,transparent 1.5px);background-size:28px 28px;min-height:100vh}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--dr-gutter)}
+h1,h2,h3,h4{margin:0;line-height:1.1;letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:var(--dr-focus);outline-offset:var(--dr-focus-offset);border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--dr-accent);color:var(--dr-on-accent);padding:10px 14px;border-radius:8px;font-weight:600}
+.skip:focus{top:12px}
+.mono{font:500 11.5px/1.4 var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--dr-muted)}
+.gap{color:var(--dr-muted);font-style:italic}
+
+/* nawigacja */
+.nav{position:sticky;top:0;z-index:20;background:rgba(28,31,36,.88);backdrop-filter:blur(8px);border-bottom:var(--dr-border)}
+.nav__in{display:flex;align-items:center;gap:18px;height:var(--dr-nav-h)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.15rem;color:var(--dr-text);text-decoration:none}
+.brand svg{width:32px;height:32px}.brand i{font-style:normal;color:var(--dr-accent)}
+.nav__links{display:flex;gap:6px;margin-left:10px;flex:1}
+.nav__links a{color:var(--dr-muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:.98rem}
+.nav__links a[aria-current]{color:var(--dr-text)}
+.nav__links a:hover{color:var(--dr-text)}
+@media(max-width:640px){.nav__links{display:none}.nav__in{justify-content:space-between}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font:600 1rem/1.1 var(--dr-font-sans);border:0;cursor:pointer;background:var(--dr-accent);color:var(--dr-on-accent);border-radius:var(--dr-radius-pill);padding:.9em 1.5em;text-decoration:none;transition:background .2s,transform .2s var(--dr-ease),box-shadow .2s}
+.btn:hover{background:var(--dr-accent-hover);transform:translateY(-1px);box-shadow:0 8px 28px -10px rgba(255,199,44,.55)}
+.btn--line{background:transparent;color:var(--dr-text);box-shadow:inset 0 0 0 1.5px var(--dr-line)}
+.btn--line:hover{background:rgba(255,199,44,.06);color:var(--dr-accent);box-shadow:inset 0 0 0 1.5px var(--dr-accent)}
+.btn--sm{padding:.6em 1.1em;font-size:.9rem}
+.btn--block{width:100%}
+@media(max-width:380px){.nav .btn--sm{font-size:.8rem;padding:.6em .8em}}
+
+/* znaczniki */
+.pill{display:inline-block;font:500 10.5px/1.5 var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid;border-radius:4px;padding:0 7px}
+.pill--new{background:var(--dr-accent);color:var(--dr-on-accent);border-color:var(--dr-accent)}
+.pill--feat{color:var(--dr-accent);border-color:rgba(255,199,44,.5)}
+.pill--when{color:var(--dr-muted);border-color:var(--dr-line)}
+.chip{display:inline-block;font-size:13px;background:rgba(28,31,36,.78);border:var(--dr-border);padding:2px 10px;border-radius:var(--dr-radius-chip);margin:0 6px 6px 0}
+.tag-demo{color:var(--dr-accent);border:1px solid rgba(255,199,44,.45);border-radius:4px;padding:.1em .5em;font:500 10.5px var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase}
+
+/* nagłówek oferty */
+.crumbs{padding:22px 0 0;font-size:.92rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crumbs a{color:var(--dr-muted);text-decoration:none}
+.crumbs a:hover{color:var(--dr-accent)}
+.crumbs span[aria-current]{color:var(--dr-text)}
+.hero{display:grid;grid-template-columns:88px 1fr;gap:18px;align-items:start;padding:22px 0 8px}
+.hero .av{width:88px;height:88px;border-radius:16px;display:grid;place-items:center}
+.hero .av svg{width:64px;height:64px;shape-rendering:crispEdges}
+.hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);font-weight:700}
+.hero .firm{margin-top:8px;color:var(--dr-muted);font-size:1.02rem}
+.hero .firm b{color:var(--dr-text);font-weight:600}
+@media(max-width:560px){.hero{grid-template-columns:56px 1fr;gap:12px}.hero .av{width:56px;height:56px;border-radius:12px}.hero .av svg{width:40px;height:40px}}
+
+/* układ: treść + panel */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;margin-top:22px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.main>section{margin-bottom:34px}
+.main h2{font-size:1.35rem;font-weight:700;margin-bottom:12px}
+.lead{font-size:1.1rem;color:var(--dr-text);max-width:62ch}
+.body{color:#cfd2d8;max-width:62ch}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:62ch}
+.list li{position:relative;padding-left:22px;color:#cfd2d8}
+.list li:before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--c,var(--dr-accent))}
+.ex{display:inline-block;margin-bottom:10px}
+
+/* panel faktów */
+.aside{position:sticky;top:calc(var(--dr-nav-h) + 16px);display:grid;gap:14px}
+@media(max-width:900px){.aside{display:contents}.facts-card{order:-1}.firmcard{order:1}}
+.card{background:var(--dr-surface);border:var(--dr-border);border-radius:var(--dr-radius-card);padding:var(--dr-card-padding)}
+.facts{margin:0;display:grid;gap:0}
+.facts div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--dr-line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{font:500 11px var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dr-muted);padding-top:3px}
+.facts dd{margin:0;font-size:.98rem}
+.facts .catd{display:block;color:var(--dr-muted);font-size:.86rem;margin-top:2px}
+.cta-note{font-size:.88rem;color:var(--dr-muted);margin-top:10px}
+.status{border-left:2px solid var(--dr-accent);background:var(--dr-accent-soft);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px;font-size:.95rem}
+.firmcard h3{font-size:1.05rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.mono-badge{width:36px;height:36px;border-radius:10px;background:var(--dr-surface-2);border:var(--dr-border);display:grid;place-items:center;font:600 .9rem var(--dr-font-mono);color:var(--dr-accent)}
+
+/* podobne oferty (ta sama karta co na liście) */
+.sim{margin-top:34px;padding-bottom:10px}
+.sim h2{font-size:1.35rem;font-weight:700;margin-bottom:12px}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.job-wrap{container-type:inline-size}
+.job{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--dr-surface);border:var(--dr-border);border-radius:var(--dr-radius-card);padding:var(--dr-card-padding);color:inherit;text-decoration:none;font:inherit;transition:background .2s,border-color .2s}
+a.job:hover{background:var(--dr-surface-2);border-color:#4a515c}
+.job .av{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;align-self:start}
+.job .av svg{width:46px;height:46px;shape-rendering:crispEdges}
+.job h3{font-size:17px;font-weight:700;margin:0 0 2px}
+.job .sum{font-size:14px;color:#cfd2d8;margin-bottom:3px}
+.job .meta{font-size:13.5px;color:var(--dr-muted);margin-bottom:6px}
+.job .side{text-align:right;align-self:start}
+.job .when{font:500 11px var(--dr-font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dr-muted)}
+.job .when.is-new{color:var(--dr-on-accent);background:var(--dr-accent);padding:.1em .5em;border-radius:4px}
+.job .arrow{color:var(--dr-accent);font-size:20px;margin-top:6px}
+.job .chip{font-size:12px;padding:1px 8px;margin:0 4px 4px 0}
+@container (max-width:480px){.job{grid-template-columns:52px 1fr}.job .side{grid-column:2;grid-row:2;text-align:left;display:flex;gap:10px;align-items:center}.job .arrow{margin:0}.job .av{width:52px;height:52px}.job .av svg{width:38px;height:38px}}
+
+/* nie znaleziono */
+.nf{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--dr-surface);border:var(--dr-border);border-radius:var(--dr-radius-card);padding:26px;margin:34px 0}
+.nf svg{width:80px;height:80px;shape-rendering:crispEdges;flex:none}
+.nf .say{background:var(--dr-text);color:var(--dr-on-accent);border-radius:12px;padding:10px 14px;font-weight:600;max-width:46ch}
+.nf .acts{width:100%;display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+
+footer{margin-top:60px;border-top:var(--dr-border);padding:28px 0 56px;color:var(--dr-muted);font-size:.92rem}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="nav"><div class="wrap nav__in">
+  <a class="brand" href="oferty-listing.html" aria-label="DoRoboty.ai – oferty">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><line x1="16" y1="2.5" x2="16" y2="7" stroke="#EDEAE3" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="2.5" r="1.6" fill="#FFC72C"/><rect x="3.5" y="7.5" width="25" height="20" rx="6.5" fill="#1C1F24" stroke="#EDEAE3" stroke-width="2"/><rect x="9" y="14" width="5" height="4" rx="1.4" fill="#FFC72C"/><rect x="18" y="14" width="5" height="4" rx="1.4" fill="#FFC72C"/><line x1="12" y1="22.5" x2="20" y2="22.5" stroke="#EDEAE3" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>DoRoboty<i>.ai</i></span></a>
+  <nav class="nav__links" aria-label="Nawigacja"><a href="oferty-listing.html" aria-current="page">Oferty</a><a href="oferty-listing.html#pracodawcy">Dla pracodawców</a></nav>
+  <button class="btn btn--sm btn--line" type="button" data-cta>Załóż bezpłatny profil</button>
+</div></header>
+
+<main id="main"><div class="wrap" id="view"></div></main>
+
+<footer><div class="wrap"><div>Demo kursowe AI Product Heroes 3.0. Firmy i oferty są wymyślone.</div><div><span class="tag-demo">Oferta przykładowa</span></div></div></footer>
+
+<script>
+/*@DATA*/
+const $=id=>document.getElementById(id);
+const LIST='oferty-listing.html';
+function metaShort(o){return esc(o.co)+' · '+esc(o.city)}
+function metaOf(o){return [o.co,o.city,o.m,o.l||'Poziom nieokreślony'].map(esc).join(' · ')}
+function summ(o){return o.s?esc(o.s):'<span class="gap">Brak opisu oferty.</span>'}
+function pillCat(o){const c=CAT[o.c];return `<span class="pill" style="color:${c.c};border-color:${c.c}88">${c.n}</span>`}
+function chipsMini(o,max=3){const sh=o.sk.slice(0,max),rest=o.sk.length-sh.length;return pillCat(o)+' '+sh.map(s=>`<span class="chip">${esc(s)}</span>`).join('')+(rest>0?`<span class="chip" style="color:var(--dr-muted)">+${rest}</span>`:'')}
+function simRow(o,idx){const c=CAT[o.c];
+  return `<li class="job-wrap"><a class="job" href="#${idx}" aria-label="${esc(o.t)}, otwórz ofertę"><div class="av" style="background:${c.c}24">${rob(c.r,c.c)}</div>
+  <div><h3>${esc(o.t)}</h3><div class="sum">${summ(o)}</div><div class="meta">${metaOf(o)}</div>${chipsMini(o)}</div>
+  <div class="side"><div class="when${o.d===0?' is-new':''}">${when(o.d)}</div><div class="arrow" aria-hidden="true">→</div></div></a></li>`}
+function list(items,c){return items&&items.length?`<ul class="list" style="--c:${c}">${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="gap">Brak informacji w tej ofercie.</p>'}
+
+function render(){
+  const raw=location.hash.replace('#','');
+  const id=/^\d+$/.test(raw)?+raw:-1;
+  const o=OFFERS[id];
+  const v=$('view');
+  if(!o){
+    document.title='Nie znaleziono oferty – DoRoboty.ai';
+    v.innerHTML=`<nav class="crumbs" aria-label="Okruszki"><a href="${LIST}">Oferty</a><span aria-hidden="true">/</span><span aria-current="page">Nie znaleziono</span></nav>
+    <div class="nf" role="alert">${rob('A','#EDEAE3')}<div class="say">Nie ma takiej oferty. Mogła wygasnąć albo adres jest nieprawidłowy.</div><div class="acts"><a class="btn" href="${LIST}">← Wszystkie oferty</a></div></div>`;
+    return;
+  }
+  const c=CAT[o.c];
+  document.title=o.t+' – '+o.co+' – DoRoboty.ai';
+  // podobne: ta sama kategoria, bez tej oferty, najpierw wspólne umiejętności, potem najnowsze
+  const sim=OFFERS.map((x,i)=>[x,i]).filter(([x,i])=>i!==id&&x.c===o.c)
+    .map(([x,i])=>[x,i,x.sk.filter(s=>o.sk.includes(s)).length])
+    .sort((a,b)=>b[2]-a[2]||a[0].d-b[0].d).slice(0,3);
+  v.innerHTML=`
+  <nav class="crumbs" aria-label="Okruszki"><a href="${LIST}">Oferty</a><span aria-hidden="true">/</span><a href="${LIST}">${c.n}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(o.t.length>46?o.t.slice(0,46)+'…':o.t)}</span></nav>
+  <header class="hero">
+    <div class="av" style="background:${c.c}24">${rob(c.r,c.c)}</div>
+    <div>
+      <div class="pills">${o.d===0?'<span class="pill pill--new">Nowa</span>':`<span class="pill pill--when">${when(o.d)}</span>`}${o.f?'<span class="pill pill--feat">Wyróżnione</span>':''}${pillCat(o)}</div>
+      <h1>${esc(o.t)}</h1>
+      <p class="firm"><b>${esc(o.co)}</b> · ${esc(o.city)}</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <article class="main" aria-label="Treść oferty">
+      <section aria-labelledby="h-rola">
+        <span class="tag-demo ex">Treść przykładowa</span>
+        <h2 id="h-rola">O roli</h2>
+        <p class="lead">${summ(o)}</p>
+        ${o.o?`<p class="body" style="margin-top:12px">${esc(o.o)}</p>`:''}
+      </section>
+      <section aria-labelledby="h-zad"><h2 id="h-zad">Czym się zajmiesz</h2>${list(o.z,c.c)}</section>
+      <section aria-labelledby="h-wym"><h2 id="h-wym">Czego szukamy</h2>${list(o.w,c.c)}</section>
+      <section aria-labelledby="h-sk"><h2 id="h-sk">Umiejętności</h2><div>${o.sk.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div></section>
+    </article>
+
+    <aside class="aside" aria-label="Fakty o ofercie i akcja">
+      <div class="card facts-card">
+        <dl class="facts">
+          <div><dt>Firma</dt><dd>${esc(o.co)}</dd></div>
+          <div><dt>Lokalizacja</dt><dd>${esc(o.city)}</dd></div>
+          <div><dt>Tryb pracy</dt><dd>${esc(o.m)}</dd></div>
+          <div><dt>Poziom</dt><dd>${o.l?esc(o.l):'<span class="gap">Nieokreślony</span>'}</dd></div>
+          <div><dt>Kategoria</dt><dd><span style="color:${c.c};font-weight:600">${c.n}</span><span class="catd">${c.d}</span></dd></div>
+          <div><dt>Opublikowano</dt><dd>${when(o.d)}</dd></div>
+          <div><dt>Wynagrodzenie</dt><dd><span class="gap">Nie podano</span></dd></div>
+        </dl>
+        <button class="btn btn--block" type="button" data-cta style="margin-top:14px">Załóż bezpłatny profil <span aria-hidden="true">→</span></button>
+        <p class="cta-note">Żeby aplikować, potrzebujesz profilu kandydata. To demo, więc aplikacja nie jest podłączona.</p>
+        <div class="status" id="status" role="status" hidden>Demo – rejestracja nie jest podłączona. Twoje dane nigdzie nie trafiły.</div>
+      </div>
+      <div class="card firmcard">
+        <h3><span class="mono-badge" aria-hidden="true">${esc(o.co.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>${esc(o.co)}</h3>
+        <p class="muted" style="font-size:.95rem">${esc(FIRMY[o.co]||'Brak opisu firmy.')}</p>
+      </div>
+    </aside>
+  </div>
+
+  ${sim.length?`<section class="sim" aria-labelledby="h-sim"><h2 id="h-sim">Podobne oferty w kategorii ${c.n}</h2><ul class="rows">${sim.map(([x,i])=>simRow(x,i)).join('')}</ul></section>`:''}`;
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-cta]')){let s=$('status');
+  if(!s){s=document.createElement('div');s.id='status';s.className='status';s.setAttribute('role','status');s.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:auto;background:#2A2F37;z-index:30';s.textContent='Demo – rejestracja nie jest podłączona. Twoje dane nigdzie nie trafiły.';document.body.appendChild(s);setTimeout(()=>s.remove(),4000)}
+  else{s.hidden=false;s.scrollIntoView({block:'nearest'})}}});
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>

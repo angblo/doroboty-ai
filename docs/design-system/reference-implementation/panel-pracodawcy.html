@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel pracodawcy – DoRoboty.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== tokeny (design-system/skill/doroboty-ui-ekrany/assets/tokens.css) ===== */
+:root{
+  --dr-bg:#1C1F24;--dr-bg-2:#22262C;--dr-surface:#2A2F37;--dr-surface-2:#30363F;--dr-line:#3A404A;
+  --dr-text:#EDEAE3;--dr-muted:#A2A8B1;
+  --dr-accent:#FFC72C;--dr-accent-hover:#FFD45C;--dr-accent-soft:rgba(255,199,44,.14);--dr-on-accent:#1C1F24;
+  --dr-radius-card:14px;--dr-radius-dialog:18px;--dr-radius-chip:6px;--dr-radius-pill:999px;
+  --dr-border:1px solid var(--dr-line);--dr-gutter:16px;--dr-nav-h:68px;--dr-card-padding:16px;--dr-gap-rows:10px;
+  --dr-focus:2px solid var(--dr-accent);--dr-focus-offset:3px;
+  --dr-font-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --dr-font-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --dr-ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background-color:var(--dr-bg);color:var(--dr-text);font:400 17px/1.6 var(--dr-font-sans);
+  background-image:radial-gradient(rgba(166,173,184,.10) 1.2px,transparent 1.5px);background-size:28px 28px;min-height:100vh}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--dr-gutter)}
+h1,h2,h3,h4{margin:0;line-height:1.1;letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:var(--dr-focus);outline-offset:var(--dr-focus-offset);border-radius:6px}
+#view h1:focus{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--dr-accent);color:var(--dr-on-accent);padding:10px 14px;border-radius:8px;font-weight:600}
+.skip:focus{top:12px}
+.mono{font:500 11.5px/1.4 var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--dr-muted)}
+.gap{color:var(--dr-muted);font-style:italic}
+
+/* nawigacja */
+.nav{position:sticky;top:0;z-index:20;background:rgba(28,31,36,.88);backdrop-filter:blur(8px);border-bottom:var(--dr-border)}
+.nav__in{display:flex;align-items:center;gap:18px;height:var(--dr-nav-h)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.15rem;color:var(--dr-text);text-decoration:none}
+.brand svg{width:32px;height:32px}.brand i{font-style:normal;color:var(--dr-accent)}
+.nav__links{display:flex;gap:6px;margin-left:10px;flex:1}
+.nav__links a{color:var(--dr-muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:.98rem}
+.nav__links a[aria-current]{color:var(--dr-text)}
+.nav__links a:hover{color:var(--dr-text)}
+.who{display:flex;align-items:center;gap:10px;font-size:.95rem}
+.mono-badge{width:36px;height:36px;border-radius:10px;background:var(--dr-surface-2);border:var(--dr-border);display:grid;place-items:center;font:600 .9rem var(--dr-font-mono);color:var(--dr-accent);flex:none}
+@media(max-width:640px){.nav__links{display:none}.nav__in{justify-content:space-between}.who span.nm{display:none}}
+
+/* przyciski */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font:600 1rem/1.1 var(--dr-font-sans);border:0;cursor:pointer;background:var(--dr-accent);color:var(--dr-on-accent);border-radius:var(--dr-radius-pill);padding:.9em 1.5em;text-decoration:none;transition:background .2s,transform .2s var(--dr-ease),box-shadow .2s}
+.btn:hover{background:var(--dr-accent-hover)}
+@media(prefers-reduced-motion:no-preference){.btn:hover{transform:translateY(-1px);box-shadow:0 8px 28px -10px rgba(255,199,44,.55)}}
+.btn--line{background:transparent;color:var(--dr-text);box-shadow:inset 0 0 0 1.5px var(--dr-line)}
+.btn--line:hover{background:rgba(255,199,44,.06);color:var(--dr-accent);box-shadow:inset 0 0 0 1.5px var(--dr-accent)}
+.btn--sm{padding:.6em 1.1em;font-size:.9rem}
+.btn--block{width:100%}
+.linkbtn{background:none;border:0;color:var(--dr-accent);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:2px 4px}
+
+/* znaczniki */
+.pill{display:inline-block;font:500 10.5px/1.5 var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid;border-radius:4px;padding:0 7px;white-space:nowrap}
+.pill--new{background:var(--dr-accent);color:var(--dr-on-accent);border-color:var(--dr-accent)}
+.pill--when{color:var(--dr-muted);border-color:var(--dr-line)}
+.pill--st{color:var(--dr-text);border-color:var(--dr-muted)}
+.chip{display:inline-block;font-size:12px;background:rgba(28,31,36,.78);border:var(--dr-border);padding:1px 8px;border-radius:var(--dr-radius-chip);margin:0 4px 4px 0}
+.chip--more{color:var(--dr-muted)}
+.tag-demo{color:var(--dr-accent);border:1px solid rgba(255,199,44,.45);border-radius:4px;padding:.1em .5em;font:500 10.5px var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase}
+
+/* okruszki, nagłówek strony */
+.crumbs{padding:22px 0 0;font-size:.92rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crumbs a{color:var(--dr-muted);text-decoration:none}.crumbs a:hover{color:var(--dr-accent)}
+.crumbs span[aria-current]{color:var(--dr-text)}
+.head{padding:clamp(28px,5vw,48px) 0 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.head h1{font-size:clamp(28px,4.4vw,44px);font-weight:700;margin-top:8px}
+.kicker{color:var(--dr-accent)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sub{color:var(--dr-muted);margin-top:8px}.sub b{color:var(--dr-text);font-weight:600}
+
+/* karty i fakty */
+.card{background:var(--dr-surface);border:var(--dr-border);border-radius:var(--dr-radius-card);padding:var(--dr-card-padding)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 6px;padding:0}
+.stats div{padding:14px 16px;border-right:1px solid var(--dr-line)}
+.stats div:last-child{border-right:0}
+.stats dt{font:500 11px var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dr-muted)}
+.stats dd{margin:4px 0 0;font-size:1.9rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+@media(max-width:520px){.stats dd{font-size:1.5rem}.stats div{padding:12px}}
+.facts{margin:0;display:grid}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--dr-line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{font:500 11px var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dr-muted);padding-top:3px}
+.facts dd{margin:0;font-size:.98rem}
+.hint{font-size:.92rem;color:var(--dr-muted);max-width:78ch;margin:14px 0 0}
+.hint b{color:var(--dr-text);font-weight:600}
+
+/* pasek sekcji i filtry */
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:26px 0 10px}
+.bar .mono{color:var(--dr-muted)}.bar .mono.y{color:var(--dr-accent)}
+.tools{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:640px){.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;max-width:100%}.filter{flex:none}}
+.filter{display:inline-flex;align-items:center;gap:8px;border:var(--dr-border);border-radius:var(--dr-radius-pill);padding:8px 14px;font:500 .95rem var(--dr-font-sans);background:var(--dr-bg);color:var(--dr-muted);cursor:pointer;transition:all .2s}
+.filter:hover{color:var(--dr-text);border-color:var(--dr-muted)}
+.filter[aria-pressed="true"]{background:var(--dr-accent);color:var(--dr-on-accent);border-color:var(--dr-accent);font-weight:600}
+.filter__n{font:500 .72rem var(--dr-font-mono);background:var(--dr-surface);color:var(--dr-muted);border-radius:var(--dr-radius-pill);padding:.1em .55em}
+.filter[aria-pressed="true"] .filter__n{background:rgba(28,31,36,.18);color:var(--dr-on-accent)}
+.sortbox{display:flex;align-items:center;gap:8px;font-size:.92rem;color:var(--dr-muted)}
+.sortbox select{background:var(--dr-bg);color:var(--dr-text);border:var(--dr-border);border-radius:var(--dr-radius-pill);padding:8px 14px;font:500 .95rem var(--dr-font-sans)}
+.sortbox select:focus-visible{border-color:var(--dr-accent)}
+
+/* wiersze (ogłoszenie, aplikacja) */
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:var(--dr-gap-rows)}
+.job-wrap{container-type:inline-size}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--dr-surface);border:var(--dr-border);border-radius:var(--dr-radius-card);padding:var(--dr-card-padding);color:inherit;text-decoration:none;transition:background .2s,border-color .2s}
+a.row:hover{background:var(--dr-surface-2);border-color:#4a515c}
+.av{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;align-self:start}
+.av svg{width:38px;height:38px;shape-rendering:crispEdges}
+.av.mono-av{background:var(--dr-surface-2);border:var(--dr-border);font:600 1rem var(--dr-font-mono);color:var(--dr-text);border-radius:50%}
+.row h3{font-size:17px;font-weight:700;margin:0 0 2px;overflow-wrap:anywhere}
+.row .sum{font-size:14px;color:#cfd2d8;margin-bottom:3px}
+.row .meta{font-size:13.5px;color:var(--dr-muted);margin-bottom:6px}
+.row .tiny{font:500 11px var(--dr-font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dr-muted)}
+.row .side{text-align:right;align-self:start;display:grid;gap:6px;justify-items:end}
+.row .arrow{color:var(--dr-accent);font-size:20px;line-height:1}
+.count{font-size:1.05rem;font-weight:700}.count small{font-weight:400;color:var(--dr-muted);font-size:.85rem}
+@container (max-width:520px){.row{grid-template-columns:44px 1fr}.av{width:44px;height:44px}.av svg{width:32px;height:32px}.row .side{grid-column:1 / -1;grid-row:2;text-align:left;justify-items:start;display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--dr-line);padding-top:10px}}
+
+/* Match Score */
+.score{display:grid;gap:4px;justify-items:end;min-width:92px}
+.score .lbl{font:500 10px var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dr-muted)}
+.score .num{font-size:1.7rem;font-weight:700;letter-spacing:-.02em;line-height:1}
+.score .num small{font-size:.8rem;font-weight:400;color:var(--dr-muted)}
+.meter{width:100%;height:4px;border-radius:2px;background:var(--dr-line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--dr-text);opacity:.85}
+@container (max-width:520px){.score{justify-items:start;grid-template-columns:auto auto;align-items:baseline;gap:4px 8px;min-width:0}.score .meter{grid-column:1 / -1;width:90px}}
+.sc-big{font-size:3rem;font-weight:700;letter-spacing:-.03em;line-height:1}
+.sc-big small{font-size:1rem;font-weight:400;color:var(--dr-muted)}
+.parts{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.parts li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.92rem}
+.parts .w{font:500 10.5px var(--dr-font-mono);letter-spacing:.06em;color:var(--dr-muted)}
+.parts .meter{grid-column:1 / -1}
+.note{font-size:.86rem;color:var(--dr-muted);margin-top:12px}
+
+/* szczegóły aplikacji */
+.hero{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:start;padding:22px 0 8px}
+.hero .av{width:72px;height:72px;font-size:1.4rem}
+@media(max-width:560px){.hero{grid-template-columns:52px 1fr;gap:12px}.hero .av{width:52px;height:52px;font-size:1.05rem}}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;margin-top:22px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.aside{display:contents}.sc{order:-1}.after{order:1}}
+.main>section{margin-bottom:30px}
+.main h2{font-size:1.25rem;font-weight:700;margin-bottom:12px}
+.body{color:#cfd2d8;max-width:62ch}
+.aside{position:sticky;top:calc(var(--dr-nav-h) + 16px);display:grid;gap:14px}
+@media(max-width:900px){.aside{position:static}}
+.exp{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.exp li{display:grid;gap:0}.exp b{font-weight:600}.exp span{color:var(--dr-muted);font-size:.92rem}
+.status{border-left:2px solid var(--dr-accent);background:var(--dr-accent-soft);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px;font-size:.95rem}
+.pager2{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+.decide{display:grid;gap:10px}
+
+/* stany */
+.empty{display:flex;gap:16px;align-items:center;background:var(--dr-surface);border:var(--dr-border);border-radius:var(--dr-radius-card);padding:22px;flex-wrap:wrap;margin-top:14px}
+.empty svg{width:72px;height:72px;shape-rendering:crispEdges;flex:none}
+.empty .say{background:var(--dr-text);color:var(--dr-on-accent);border-radius:12px;padding:10px 14px;font-weight:600;font-size:.98rem;max-width:46ch}
+.empty .acts{display:flex;gap:10px;flex-wrap:wrap;width:100%}
+
+footer{margin-top:64px;border-top:var(--dr-border);padding:28px 0 56px;color:var(--dr-muted);font-size:.92rem}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="nav"><div class="wrap nav__in">
+  <a class="brand" href="#/" aria-label="DoRoboty.ai – panel pracodawcy">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><line x1="16" y1="2.5" x2="16" y2="7" stroke="#EDEAE3" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="2.5" r="1.6" fill="#FFC72C"/><rect x="3.5" y="7.5" width="25" height="20" rx="6.5" fill="#1C1F24" stroke="#EDEAE3" stroke-width="2"/><rect x="9" y="14" width="5" height="4" rx="1.4" fill="#FFC72C"/><rect x="18" y="14" width="5" height="4" rx="1.4" fill="#FFC72C"/><line x1="12" y1="22.5" x2="20" y2="22.5" stroke="#EDEAE3" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>DoRoboty<i>.ai</i></span></a>
+  <nav class="nav__links" aria-label="Nawigacja"><a href="#/" id="nl-ads" aria-current="page">Ogłoszenia</a><a href="oferty-listing.html">Portal kandydata</a></nav>
+  <div class="who"><span class="mono-badge" aria-hidden="true">SK</span><span class="nm">Studio Kwadrat</span></div>
+</div></header>
+
+<main id="main"><div class="wrap" id="view"></div></main>
+
+<footer><div class="wrap"><div>Demo kursowe AI Product Heroes 3.0. Firmy, kandydaci i ogłoszenia są wymyśleni. Decyzje w panelu nie są nigdzie wysyłane.</div><div><span class="tag-demo">Dane przykładowe</span></div></div></footer>
+
+<script>
+/* Wspólne dane i roboty dla listingu i strony oferty. Firmy i oferty są wymyślone (demo kursowe). */
+const G={
+ A:[".....y......",".....w......","..bbbbbbbb..",".bbbbbbbbbb.",".bddddddddb.",".bddyddyddb.",".bddddddddb.",".bbbbbbbbbb.","..bbbbbbbb..",".bbbbbbbbbb.",".bb.bbbb.bb.",".bb......bb."],
+ B:["............","..bbbbbbbb..",".bbbbbbbbbb.","wbbddddddbbw","wbbdyddydbbw","wbbddddddbbw","wbbdddyydbbw",".bbbbbbbbbb.","..bbbbbbbb..",".bbbbbbbbbb.",".bb......bb.",".bb......bb."],
+ C:[".....yyyy...",".....y......",".....w......","..bbbbbbbb..",".bbbbbbbbbb.",".bbbddddbbb.",".bbddyyddbb.",".bbbddddbbb.",".bbbbbbbbbb.","..bbbbbbbb..","...bb..bb...","...bb..bb..."]};
+const CAT={
+ build:{n:'Build',c:'#7CC8FF',r:'A',d:'Budowanie rozwiązań AI: integracje, kod, utrzymanie.'},
+ apply:{n:'Apply',c:'#FF8A6B',r:'B',d:'Stosowanie AI w pracy i zmienianie procesów.'},
+ lead: {n:'Lead', c:'#6EE0B0',r:'C',d:'Prowadzenie inicjatyw AI: priorytety, budżet, współpraca zespołów.'}};
+function rob(r,c,cls=''){const m={b:c,d:'#1C1F24',y:'#FFC72C',w:'#EDEAE3'};let o='';
+ G[r].forEach((row,y)=>{for(let x=0;x<row.length;x++)if(m[row[x]])o+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${m[row[x]]}"/>`});
+ return `<svg class="${cls}" viewBox="0 0 12 12" aria-hidden="true">${o}</svg>`}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function when(d){return d===0?'Nowa':d===1?'Wczoraj':d+' dni temu'}
+
+const FIRMY={
+ 'Studio Kwadrat':'Wymyślona firma produktowa, która tworzy narzędzia dla zespołów rekrutacyjnych.',
+ 'Nova Logistyka':'Wymyślona firma logistyczna, która wdraża asystentów AI w obsłudze klienta.',
+ 'Grupa Wiatrak':'Wymyślona grupa usługowa z oddziałami w kilku miastach.',
+ 'Pracownia Czwarta':'Wymyślona pracownia danych i uczenia maszynowego.'};
+
+// t=stanowisko, s=opis (null = brak), o=o roli (null = brak), z=zadania, w=wymagania, co=firma, city, m=tryb, l=poziom (null = brak), c=kategoria, sk=umiejętności, d=dni temu, f=wyróżnione
+const OFFERS=[
+ {t:'Senior Frontend Engineer',s:'Budujesz interfejs panelu, w którym firmy przeglądają zgłoszenia kandydatów.',o:'Dołączysz do zespołu produktowego, który rozwija panel dla rekruterów. Pracujesz blisko projektantów i osoby odpowiedzialnej za produkt.',z:['Rozwijasz widoki panelu: lista zgłoszeń, filtry, podgląd kandydata','Dbasz o wydajność i dostępność interfejsu','Współtworzysz bibliotekę komponentów'],w:['Kilka lat doświadczenia z React i TypeScript','Znajomość testowania interfejsów','Umiejętność pracy z projektantami'],co:'Studio Kwadrat',city:'Warszawa',m:'Hybrydowo',l:'Senior',c:'build',sk:['React','TypeScript'],d:0,f:1},
+ {t:'Specjalista ds. obsługi klienta z AI',s:'Wdrażasz asystentów AI u klientów B2B i uczysz ich zespoły, jak z nich korzystać.',o:'Będziesz pierwszą osobą, z którą klient rozmawia po zakupie. Pomagasz uruchomić asystenta i zebrać uwagi do dalszych zmian.',z:['Konfigurujesz asystenta AI razem z klientem','Prowadzisz krótkie szkolenia dla zespołów klienta','Zbierasz uwagi i przekazujesz je zespołowi produktowemu'],w:['Doświadczenie w obsłudze klientów firmowych','Swobodna komunikacja po polsku','Gotowość do nauki nowych narzędzi'],co:'Nova Logistyka',city:'Gdańsk',m:'Zdalnie',l:'Mid',c:'apply',sk:['Wdrożenia AI','Obsługa B2B'],d:1,f:1},
+ {t:'Head of AI Product',s:'Prowadzisz zespół ośmiu osób i ustalasz, które inicjatywy AI firma rozwija w tym roku.',o:'Obejmiesz odpowiedzialność za portfel produktów AI. Razem z zarządem ustalasz priorytety i budżet.',z:['Ustalasz roadmapę produktów AI','Prowadzisz zespół produktowy','Raportujesz wyniki do zarządu'],w:['Doświadczenie w prowadzeniu produktów i zespołów','Praktyka w pracy z zespołami technicznymi','Umiejętność priorytetyzacji przy ograniczonym budżecie'],co:'Grupa Wiatrak',city:'Kraków',m:'Biuro',l:'Lead',c:'lead',sk:['Strategia','Roadmapa'],d:2,f:1},
+ {t:'Data Engineer',s:'Budujesz potoki danych, z których model rekomendacji uczy się na codziennych zgłoszeniach.',o:'Zespół danych potrzebuje kogoś, kto uporządkuje przepływ danych od zgłoszeń do modeli.',z:['Budujesz i utrzymujesz potoki danych','Dbasz o jakość i monitoring danych','Współpracujesz z osobami budującymi modele'],w:['Dobra znajomość Pythona i SQL','Doświadczenie z orkiestracją zadań','Dbałość o dokumentację'],co:'Studio Kwadrat',city:'Warszawa',m:'Zdalnie',l:'Mid',c:'build',sk:['Python','SQL'],d:3},
+ {t:'Prompt Designer',s:'Projektujesz i testujesz polecenia dla asystentów AI używanych przez dział wsparcia.',o:'Odpowiadasz za to, jak asystent rozmawia z klientami. Testujesz polecenia na prawdziwych przypadkach i poprawiasz je.',z:['Piszesz i testujesz polecenia dla asystentów','Prowadzisz zestaw przypadków testowych','Ustalasz z zespołem wsparcia ton odpowiedzi'],w:['Doświadczenie w pisaniu treści lub projektowaniu rozmów','Systematyczne podejście do testowania','Bardzo dobra polszczyzna'],co:'Nova Logistyka',city:'Gdańsk',m:'Hybrydowo',l:'Mid',c:'apply',sk:['Prompty','Testowanie'],d:4},
+ {t:'Automation Specialist (no-code)',s:'Zamieniasz ręczne procesy w zespole sprzedaży na automatyzacje z użyciem AI.',o:'Zespół sprzedaży traci czas na powtarzalne zadania. Twoim celem jest je zautomatyzować bez pisania dużo kodu.',z:['Zbierasz opisy procesów od zespołu','Budujesz automatyzacje w narzędziach no-code','Mierzysz, ile czasu oszczędzają'],w:['Praktyka w narzędziach no-code','Umiejętność rozmowy z osobami nietechnicznymi','Chęć nauki pracy z AI'],co:'Grupa Wiatrak',city:'Kraków',m:'Zdalnie',l:'Junior',c:'apply',sk:['No-code','Procesy'],d:5},
+ {t:'Machine Learning Engineer',s:'Trenujesz i wdrażasz modele klasyfikujące zgłoszenia klientów według pilności.',o:'Pracownia rozwija modele dla kilku klientów. Szukamy osoby, która poprowadzi cały cykl od danych do wdrożenia.',z:['Trenujesz i oceniasz modele klasyfikacji','Przygotowujesz wdrożenia modeli','Opisujesz ograniczenia modeli dla klientów'],w:['Doświadczenie z PyTorch lub podobnym','Znajomość zasad MLOps','Umiejętność wyjaśniania wyników osobom nietechnicznym'],co:'Pracownia Czwarta',city:'Wrocław',m:'Hybrydowo',l:'Senior',c:'build',sk:['PyTorch','MLOps','Python'],d:5},
+ {t:'AI Product Manager',s:'Odpowiadasz za rozwój asystenta, który pomaga zespołom pisać odpowiedzi na zgłoszenia.',o:'Asystent jest już używany w dwóch zespołach. Twoim zadaniem jest ustalić, co rozwijać w następnej kolejności.',z:['Prowadzisz rozmowy z użytkownikami asystenta','Ustalasz priorytety rozwoju','Definiujesz mierniki jakości odpowiedzi'],w:['Doświadczenie w zarządzaniu produktem cyfrowym','Umiejętność analizy danych o użyciu','Praktyka współpracy z zespołem technicznym'],co:'Nova Logistyka',city:'Gdańsk',m:'Hybrydowo',l:'Senior',c:'lead',sk:['Discovery','Metryki'],d:6},
+ {t:'Customer Success Manager (AI)',s:'Prowadzisz klientów przez pierwsze 90 dni korzystania z narzędzi AI w ich firmach.',o:'Klienci kupują narzędzia AI, ale nie zawsze wiedzą, jak z nich korzystać. Pomagasz im osiągnąć pierwsze efekty.',z:['Planujesz wdrożenia z klientem','Śledzisz użycie narzędzi i reagujesz na spadki','Przygotowujesz krótkie raporty dla klienta'],w:['Doświadczenie w pracy z klientami B2B','Umiejętność czytania danych o użyciu','Dobra organizacja pracy'],co:'Studio Kwadrat',city:'Warszawa',m:'Zdalnie',l:'Mid',c:'apply',sk:['Onboarding','Raportowanie'],d:6},
+ {t:'Backend Engineer (Python)',s:'Rozwijasz usługi, które łączą asystenta AI z systemami zgłoszeń klientów.',o:'Zespół backendowy utrzymuje usługi integracyjne. Dołączysz do niego, żeby przyspieszyć rozwój nowych połączeń.',z:['Rozwijasz usługi integracyjne w Pythonie','Projektujesz API','Dbasz o testy i monitoring'],w:['Praktyka w Pythonie i FastAPI','Znajomość baz relacyjnych','Doświadczenie w pracy z API zewnętrznych systemów'],co:'Pracownia Czwarta',city:'Wrocław',m:'Zdalnie',l:'Mid',c:'build',sk:['Python','FastAPI','PostgreSQL'],d:7},
+ {t:'Senior Product Designer / AI Experience Lead — narzędzia dla zespołów operacyjnych',s:'Projektujesz doświadczenie narzędzi AI dla zespołów operacyjnych i prowadzisz trzy osoby w zespole projektowym.',o:'Narzędzia AI w firmie są używane przez zespoły operacyjne w kilku miastach. Szukamy osoby, która ustali ich wspólne doświadczenie i poprowadzi zespół projektowy.',z:['Prowadzisz badania z zespołami operacyjnymi','Rozwijasz system projektowy narzędzi AI','Prowadzisz trzy osoby w zespole projektowym'],w:['Doświadczenie w projektowaniu produktów cyfrowych','Praktyka w prowadzeniu zespołu lub mentoringu','Znajomość zasad dostępności'],co:'Grupa Wiatrak',city:'Kraków · Warszawa · Poznań (praca zdalna możliwa z całej Polski)',m:'Hybrydowo',l:'Lead',c:'lead',sk:['Figma','Research','Design system','Prototypowanie','Facilitation','Dostępność','Mentoring'],d:7},
+ {t:'Content Designer (AI)',s:null,o:null,z:['Piszesz teksty interfejsu asystenta AI','Ustalasz z zespołem ton komunikatów'],w:['Doświadczenie w pisaniu tekstów w produktach cyfrowych','Bardzo dobra polszczyzna'],co:'Nova Logistyka',city:'Gdańsk',m:'Zdalnie',l:'Mid',c:'apply',sk:['UX writing','Prompty'],d:8},
+ {t:'MLOps Engineer',s:'Dbasz o to, żeby modele trafiały na produkcję bezpiecznie i dało się je monitorować.',o:'Modele są trenowane w kilku miejscach i wdrażane ręcznie. Chcemy to ujednolicić.',z:['Budujesz proces wdrażania modeli','Wprowadzasz monitoring jakości modeli','Dokumentujesz zasady wdrożeń'],w:['Doświadczenie z Kubernetes','Znajomość narzędzi do śledzenia eksperymentów','Praktyka w automatyzacji wdrożeń'],co:'Studio Kwadrat',city:'Warszawa',m:'Hybrydowo',l:'Senior',c:'build',sk:['Kubernetes','MLflow'],d:9},
+ {t:'Trener wdrożeń AI',s:'Prowadzisz warsztaty dla zespołów, które zaczynają pracę z asystentami AI.',o:'Firma wdraża asystentów AI w kolejnych działach. Potrzebujemy osoby, która nauczy zespoły z nich korzystać.',z:['Prowadzisz warsztaty stacjonarne','Przygotowujesz materiały szkoleniowe','Zbierasz pytania uczestników i przekazujesz je dalej'],w:['Doświadczenie w prowadzeniu szkoleń','Swobodne wystąpienia przed grupą','Zainteresowanie narzędziami AI'],co:'Grupa Wiatrak',city:'Kraków',m:'Biuro',l:'Mid',c:'apply',sk:['Szkolenia','Facilitation'],d:10},
+ {t:'Head of Data',s:'Budujesz zespół danych i ustalasz, jak firma korzysta z modeli na własnych danych.',o:'Dane są rozproszone w kilku zespołach. Poprowadzisz ich uporządkowanie i zbudujesz zespół.',z:['Budujesz zespół danych','Ustalasz zasady dostępu i jakości danych','Wybierasz priorytetowe zastosowania modeli'],w:['Doświadczenie w prowadzeniu zespołów danych','Znajomość zasad zarządzania danymi','Umiejętność rozmowy z zarządem'],co:'Pracownia Czwarta',city:'Wrocław',m:'Hybrydowo',l:'Lead',c:'lead',sk:['Zarządzanie','Dane'],d:11},
+ {t:'Analityk procesów z AI',s:'Mapujesz procesy w firmie i wskazujesz, które da się przyspieszyć z użyciem AI.',o:'Zaczynasz od rozmów z zespołami, potem opisujesz procesy i wskazujesz miejsca na automatyzację.',z:['Rozmawiasz z zespołami o ich procesach','Opisujesz procesy w notacji BPMN','Przygotowujesz rekomendacje automatyzacji'],w:['Umiejętność opisywania procesów','Dobra znajomość Excela','Ciekawość wobec narzędzi AI'],co:'Nova Logistyka',city:'Gdańsk',m:'Hybrydowo',l:'Junior',c:'apply',sk:['BPMN','Excel'],d:12},
+ {t:'AI Team Lead',s:'Prowadzisz sześć osób, które wdrażają rozwiązania AI w produktach firmy.',o:'Zespół rośnie i potrzebuje osoby, która ustali sposób pracy i będzie wspierać rozwój ludzi.',z:['Planujesz pracę zespołu','Prowadzisz rozmowy rozwojowe','Ustalasz z produktem zakres wdrożeń'],w:['Doświadczenie w prowadzeniu zespołu technicznego','Praktyka w planowaniu pracy','Umiejętność udzielania informacji zwrotnej'],co:'Studio Kwadrat',city:'Warszawa',m:'Biuro',l:'Lead',c:'lead',sk:['People management','Planowanie'],d:13},
+ {t:'Full-stack Developer',s:'Rozwijasz portal ofert pracy, od bazy danych po interfejs.',o:'Mały zespół odpowiada za cały portal. Pracujesz nad funkcjami od pomysłu do wdrożenia.',z:['Rozwijasz funkcje portalu','Dbasz o bazę danych i API','Wdrażasz zmiany na środowisko produkcyjne'],w:['Praktyka w Node.js i React','Samodzielność w pracy','Dbałość o jakość kodu'],co:'Grupa Wiatrak',city:'Kraków',m:'Zdalnie',l:null,c:'build',sk:['Node.js','React'],d:14},
+ {t:'Specjalista ds. jakości odpowiedzi AI',s:'Oceniasz odpowiedzi asystenta i zgłaszasz błędy zespołowi produktowemu.',o:'Co tydzień przeglądasz próbkę odpowiedzi asystenta i opisujesz, co poszło źle.',z:['Oceniasz odpowiedzi według ustalonych kryteriów','Zgłaszasz błędy i przykłady','Przygotowujesz tygodniowe podsumowania'],w:['Bardzo dobra polszczyzna','Uważność na szczegóły','Cierpliwość w pracy z powtarzalnymi zadaniami'],co:'Pracownia Czwarta',city:'Wrocław',m:'Zdalnie',l:'Junior',c:'apply',sk:['Ocena jakości','Język polski'],d:15},
+ {t:'Dyrektor ds. transformacji AI',s:'Odpowiadasz za program wdrożeń AI w całej firmie i raportujesz do zarządu.',o:'Firma uruchamia wieloletni program wdrożeń AI. Poprowadzisz go od planu do pierwszych wyników.',z:['Ustalasz plan programu i jego budżet','Koordynujesz zespoły w kilku działach','Raportujesz postępy do zarządu'],w:['Doświadczenie w prowadzeniu dużych programów zmian','Znajomość pracy zarządów','Zrozumienie ograniczeń narzędzi AI'],co:'Nova Logistyka',city:'Gdańsk',m:'Biuro',l:'Lead',c:'lead',sk:['Transformacja','Budżet'],d:17},
+ {t:'Inżynier integracji API',s:'Łączysz asystenta AI z zewnętrznymi systemami klientów przez API.',o:'Każdy klient ma inne systemy. Tworzysz połączenia, które pozwalają asystentowi z nich korzystać.',z:['Budujesz integracje przez API','Opisujesz je dla zespołów klientów','Rozwiązujesz zgłoszone problemy z połączeniami'],w:['Praktyka w pracy z REST i webhookami','Umiejętność czytania cudzej dokumentacji','Dobra komunikacja z klientem'],co:'Studio Kwadrat',city:'Warszawa',m:'Hybrydowo',l:'Mid',c:'build',sk:['REST','Webhooki'],d:18},
+ {t:'Kierownik wdrożeń AI',s:'Planujesz i nadzorujesz wdrożenia AI u klientów od kontraktu do uruchomienia.',o:'Prowadzisz kilka wdrożeń naraz i pilnujesz, żeby klient dostał to, co ustalono.',z:['Planujesz harmonogramy wdrożeń','Koordynujesz zespoły techniczne i wsparcie','Raportujesz stan wdrożeń klientowi'],w:['Doświadczenie w prowadzeniu projektów wdrożeniowych','Dobra komunikacja z klientem','Umiejętność pracy z kilkoma projektami naraz'],co:'Grupa Wiatrak',city:'Kraków',m:'Hybrydowo',l:'Senior',c:'lead',sk:['Wdrożenia','Klient'],d:20},
+ {t:'Asystent ds. automatyzacji',s:'Pomagasz zespołowi tworzyć i utrzymywać proste automatyzacje w narzędziach no-code.',o:'To dobre miejsce na pierwszą pracę z automatyzacjami. Uczysz się od doświadczonego zespołu.',z:['Tworzysz proste automatyzacje według opisu','Utrzymujesz istniejące scenariusze','Zgłaszasz pomysły na kolejne usprawnienia'],w:['Chęć nauki narzędzi no-code','Uważność na szczegóły','Podstawy pracy w arkuszach'],co:'Nova Logistyka',city:'Gdańsk',m:'Zdalnie',l:'Junior',c:'apply',sk:['No-code','Zapier'],d:22},
+ {t:'Data Scientist',s:'Analizujesz dane z zgłoszeń i budujesz modele przewidujące czas odpowiedzi.',o:'Zespół chce przewidywać, które zgłoszenia zajmą najwięcej czasu, żeby lepiej planować pracę.',z:['Analizujesz dane ze zgłoszeń','Budujesz i oceniasz modele prognozy','Prezentujesz wnioski zespołowi wsparcia'],w:['Dobra znajomość Pythona i statystyki','Doświadczenie w pracy z danymi tekstowymi','Umiejętność prezentowania wyników'],co:'Pracownia Czwarta',city:'Wrocław',m:'Zdalnie',l:'Mid',c:'build',sk:['Python','Statystyka'],d:24}
+];
+
+/* Dane panelu pracodawcy. Wszystko fikcyjne (demo kursowe). Wymaga offers-data.js (OFFERS, CAT, esc, rob).
+   Model aplikacji: n=imię i nazwisko, h=nagłówek profilu, city, m=tryb, l=poziom (null = brak), sk=umiejętności,
+   d=dni od zgłoszenia, st=status początkowy (nowa|przejrzana|zaproszona|odrzucona), s=[umiejętności, zadania, poziom, warunki] 0-100,
+   a=końcowa odpowiedź kandydata (null = brak), as=czy napisana z pomocą asystenta, e=[[rola, firma, okres]] */
+const EMP={name:'Studio Kwadrat',mono:'SK'};
+const MS_PARTS=[['Umiejętności',35],['Opisane zadania',30],['Poziom doświadczenia',20],['Warunki pracy',15]];
+const msTotal=s=>Math.round(s[0]*.35+s[1]*.30+s[2]*.20+s[3]*.15);
+const FORMY={d30:'Ogłoszenie 30 dni',pak:'Pakiet publikacji',nl:'No Limit'};
+
+const AD_EXPIRED={t:'Backend Engineer (Go)',s:'Rozwijasz usługi, które przetwarzają zgłoszenia kandydatów w czasie rzeczywistym.',o:'Zespół backendowy szukał osoby do rozbudowy usług przetwarzania zgłoszeń.',z:['Rozwijasz usługi w Go','Projektujesz API','Dbasz o monitoring'],w:['Praktyka w Go','Znajomość baz relacyjnych'],co:'Studio Kwadrat',city:'Warszawa',m:'Hybrydowo',l:'Mid',c:'build',sk:['Go','PostgreSQL'],d:34};
+
+const ADS=[
+ {o:OFFERS[0],age:0,forma:'d30',apps:[
+  {n:'Marta Zielińska-Wysocka',h:'Senior Frontend Engineer · 8 lat w produktach B2B, ostatnio narzędzia AI do analizy dokumentów i zgłoszeń',city:'Kraków',m:'Zdalnie',l:'Senior',sk:['React','TypeScript','Next.js','GraphQL','Testing Library','Storybook','Dostępność'],d:0,st:'nowa',s:[92,84,95,70],a:'Przebudowałam panel zgłoszeń tak, że lista z 5 tysiącami rekordów otwiera się bez opóźnienia. W Waszym ogłoszeniu najbardziej zainteresował mnie podgląd kandydata, bo to ten widok decyduje o szybkości pracy rekrutera. Mogę pracować hybrydowo z Warszawy dwa dni w tygodniu.',as:true,e:[['Senior Frontend Engineer','Pracownia Nocna','2021–obecnie'],['Frontend Developer','Studio Pion','2017–2021']]},
+  {n:'Paweł Lis',h:'Frontend Developer · React, TypeScript',city:'Warszawa',m:'Hybrydowo',l:'Mid',sk:['React','TypeScript','CSS'],d:0,st:'nowa',s:[78,70,60,95],a:'Pracuję z Reactem od czterech lat. Chciałbym przejść do zespołu produktowego i rozwijać interfejs używany codziennie przez rekruterów.',as:false,e:[['Frontend Developer','Agencja Taśma','2022–obecnie'],['Junior Frontend','Agencja Taśma','2020–2022']]},
+  {n:'Karolina Jabłońska',h:'Senior Frontend Engineer · design system i dostępność',city:'Warszawa',m:'Hybrydowo',l:'Senior',sk:['React','TypeScript','Design system','Dostępność'],d:1,st:'nowa',s:[88,80,92,100],a:'Od trzech lat prowadzę bibliotekę komponentów używaną przez sześć zespołów. Chcę zająć się panelem, w którym komponenty mają realnych użytkowników, a nie tylko zespoły wewnętrzne.',as:true,e:[['Lead Frontend','Firma Kratownica','2022–obecnie'],['Senior Frontend','Firma Kratownica','2019–2022']]},
+  {n:'Tomasz Brzeziński',h:'Full-stack Developer · Node.js, React',city:'Gdańsk',m:'Zdalnie',l:null,sk:['React','Node.js','PostgreSQL'],d:2,st:'przejrzana',s:[70,66,50,80],a:null,as:false,e:[['Full-stack Developer','Działka Software','2020–obecnie']]},
+  {n:'Aleksandra Dębska',h:'Frontend Engineer · wydajność i testy',city:'Wrocław',m:'Zdalnie',l:'Senior',sk:['React','TypeScript','Testy'],d:3,st:'przejrzana',s:[84,76,88,75],a:'Skróciłam czas ładowania głównego widoku aplikacji z sześciu do dwóch sekund i wprowadziłam testy wizualne. Szukam zespołu, który traktuje wydajność interfejsu jako cechę produktu.',as:true,e:[['Frontend Engineer','Dane i Wykresy','2019–obecnie']]},
+  {n:'Michał Wrona',h:'Senior Frontend Engineer · 10 lat doświadczenia',city:'Warszawa',m:'Biuro',l:'Senior',sk:['React','TypeScript','Redux'],d:4,st:'zaproszona',s:[90,78,90,85],a:'Dziesięć lat budowania interfejsów dla firm z sektora usług. Ostatnio prowadziłem migrację dużej aplikacji z Angulara na Reacta bez przerwy w działaniu.',as:false,e:[['Senior Frontend','Studio Cegła','2018–obecnie'],['Frontend','Studio Cegła','2014–2018']]},
+  {n:'Natalia Sowa',h:'Junior Frontend Developer · po bootcampie',city:'Poznań',m:'Zdalnie',l:'Junior',sk:['JavaScript','React'],d:5,st:'odrzucona',s:[45,40,20,90],a:'Uczę się Reacta od roku i chcę rozwijać się w zespole z doświadczonymi osobami.',as:true,e:[['Junior Frontend (staż)','Agencja Kreska','2025–obecnie']]},
+  {n:'Krzysztof Malinowski',h:'Frontend Developer · Vue i React',city:'Łódź',m:'Hybrydowo',l:'Mid',sk:['Vue','React','JavaScript'],d:6,st:'odrzucona',s:[55,50,60,40],a:'Pracowałem głównie z Vue, ale w ostatnim projekcie przeszedłem na React. Jestem otwarty na naukę TypeScriptu.',as:false,e:[['Frontend Developer','Sklep Dwadzieścia','2021–obecnie']]}
+ ]},
+ {o:OFFERS[3],age:3,forma:'pak',apps:[
+  {n:'Ewa Kamińska',h:'Data Engineer · potoki danych, Airflow',city:'Warszawa',m:'Zdalnie',l:'Mid',sk:['Python','SQL','Airflow'],d:0,st:'nowa',s:[86,80,78,90],a:'Zbudowałam potok, który codziennie przetwarza około dwóch milionów zdarzeń z aplikacji mobilnej. Chciałabym wykorzystać to doświadczenie przy danych o zgłoszeniach kandydatów.',as:true,e:[['Data Engineer','Aplikacja Sto','2022–obecnie']]},
+  {n:'Jakub Wójcik',h:'Analityk danych przechodzący w inżynierię',city:'Katowice',m:'Zdalnie',l:'Junior',sk:['SQL','Python'],d:1,st:'nowa',s:[58,52,40,90],a:null,as:false,e:[['Analityk danych','Firma Liczba','2023–obecnie']]},
+  {n:'Zofia Pietrzak',h:'Senior Data Engineer · hurtownie danych',city:'Warszawa',m:'Hybrydowo',l:'Senior',sk:['Python','SQL','dbt','Spark'],d:3,st:'przejrzana',s:[88,82,70,85],a:'Od pięciu lat projektuję hurtownie danych. Najbardziej cenię w pracy dobrą dokumentację przepływów, więc to jest też moje podejście do potoków.',as:false,e:[['Senior Data Engineer','Hurt Danych','2020–obecnie']]},
+  {n:'Adam Czerwiński',h:'Data Engineer · Python, SQL',city:'Lublin',m:'Zdalnie',l:'Mid',sk:['Python','SQL'],d:4,st:'zaproszona',s:[80,74,85,70],a:'Mam trzy lata doświadczenia z potokami danych i kilka projektów w chmurze. Szukam zespołu, w którym dane trafiają do modeli.',as:true,e:[['Data Engineer','Firma Strumień','2023–obecnie']]},
+  {n:'Barbara Kozłowska',h:'Inżynier danych · logistyka',city:'Gdynia',m:'Hybrydowo',l:'Mid',sk:['SQL','Python','Excel'],d:7,st:'odrzucona',s:[62,55,70,50],a:'Pracuję w logistyce, gdzie dane są nieuporządkowane. Chciałabym przejść do firmy produktowej.',as:false,e:[['Inżynier danych','Spedycja Pięć','2021–obecnie']]}
+ ]},
+ {o:OFFERS[8],age:6,forma:'d30',apps:[
+  {n:'Dorota Michalska',h:'Customer Success Manager · SaaS B2B',city:'Warszawa',m:'Zdalnie',l:'Mid',sk:['Onboarding','Raportowanie','SaaS'],d:1,st:'nowa',s:[82,85,80,90],a:'W ostatniej firmie prowadziłam trzydzieści kont firmowych przez pierwsze 90 dni korzystania z produktu. Chętnie zrobię to samo z narzędziami AI.',as:false,e:[['Customer Success Manager','Narzędzia Sto','2022–obecnie']]},
+  {n:'Rafał Górski',h:'Specjalista ds. obsługi klienta',city:'Warszawa',m:'Zdalnie',l:'Junior',sk:['Obsługa klienta'],d:2,st:'przejrzana',s:[50,45,35,95],a:'Obsługuję klientów firmowych od dwóch lat. Interesuje mnie rola, w której mogę uczyć klientów korzystania z narzędzi AI.',as:true,e:[['Specjalista ds. obsługi','Telefon Plus','2024–obecnie']]},
+  {n:'Izabela Rutkowska',h:'Account Manager · onboarding klientów',city:'Kraków',m:'Zdalnie',l:'Mid',sk:['Onboarding','CRM'],d:5,st:'zaproszona',s:[76,72,78,88],a:'Przez cztery lata przeprowadzałam klientów przez wdrożenia. Mam doświadczenie w przygotowywaniu raportów dla zarządów klientów.',as:false,e:[['Account Manager','Firma Wdrożeń','2022–obecnie']]},
+  {n:'Szymon Kalinowski',h:'Customer Support Lead',city:'Warszawa',m:'Hybrydowo',l:'Lead',sk:['Obsługa klienta','Zespół','Raportowanie'],d:6,st:'odrzucona',s:[60,58,50,60],a:null,as:false,e:[['Customer Support Lead','Sklep Plus','2019–obecnie']]}
+ ]},
+ {o:OFFERS[12],age:9,forma:'nl',apps:[
+  {n:'Łukasz Sikora',h:'MLOps Engineer · Kubernetes, MLflow',city:'Wrocław',m:'Zdalnie',l:'Senior',sk:['Kubernetes','MLflow','Python'],d:2,st:'nowa',s:[91,86,90,80],a:'Zbudowałem proces wdrażania modeli, który skrócił czas od eksperymentu do produkcji z trzech tygodni do dwóch dni. Chętnie zrobię to samo u Was.',as:true,e:[['MLOps Engineer','Modele Dwanaście','2021–obecnie']]},
+  {n:'Weronika Maj',h:'DevOps Engineer · wchodzę w MLOps',city:'Warszawa',m:'Hybrydowo',l:'Mid',sk:['Kubernetes','Terraform'],d:5,st:'przejrzana',s:[66,60,72,85],a:'Od trzech lat utrzymuję klastry Kubernetes. Uczę się narzędzi do śledzenia eksperymentów i chcę pracować przy modelach.',as:false,e:[['DevOps Engineer','Chmura Pięć','2022–obecnie']]},
+  {n:'Dawid Zawadzki',h:'ML Engineer',city:'Poznań',m:'Zdalnie',l:'Senior',sk:['MLflow','Python','Docker','Airflow','Kubernetes','AWS','Monitoring'],d:8,st:'zaproszona',s:[84,78,88,70],a:'Pracuję z modelami od sześciu lat, w tym od trzech nad ich wdrażaniem. Zależy mi na zespole, który traktuje monitoring modeli jako część pracy.',as:true,e:[['ML Engineer','Uczenie Sto','2020–obecnie']]}
+ ]},
+ {o:OFFERS[16],age:13,forma:'d30',apps:[]},
+ {o:AD_EXPIRED,age:34,forma:'d30',expired:true,apps:[
+  {n:'Grzegorz Pawlak',h:'Backend Developer · Go, usługi sieciowe',city:'Warszawa',m:'Hybrydowo',l:'Mid',sk:['Go','PostgreSQL'],d:40,st:'odrzucona',s:[80,72,75,85],a:'Od trzech lat piszę usługi w Go. Szukam zespołu z jasno opisanymi odpowiedzialnościami.',as:false,e:[['Backend Developer','Usługi Pięć','2022–obecnie']]},
+  {n:'Julia Wasilewska',h:'Backend Engineer',city:'Gdańsk',m:'Zdalnie',l:'Mid',sk:['Go','Kafka','PostgreSQL'],d:38,st:'zaproszona',s:[86,80,80,70],a:'Pracowałam przy przetwarzaniu zdarzeń w czasie rzeczywistym. Ogłoszenie dobrze opisuje to, czym chciałabym się zajmować.',as:true,e:[['Backend Engineer','Zdarzenia Dziesięć','2021–obecnie']]}
+ ]}
+];
+ADS.forEach(a=>a.apps.forEach(x=>{x.t=msTotal(x.s)}));
+const ago=d=>d===0?'Dzisiaj':d===1?'Wczoraj':d+' dni temu';
+const initials=n=>n.split(/[\s-]+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+const $=id=>document.getElementById(id);
+const STL={nowa:'Nowa',przejrzana:'Przejrzana',zaproszona:'Zaproszona na rozmowę',odrzucona:'Odrzucona'};
+const decided={};          // klucz "ad.k" -> status ustawiony w demo (tylko w pamięci strony)
+const stOf=(i,k)=>decided[i+'.'+k]||ADS[i].apps[k].st;
+const sortMode={v:'new'};  // sortowanie listy aplikacji (domyślnie najnowsze, nie po Match Score)
+const filt={};             // filtr statusu per ogłoszenie
+let flash='';              // komunikat po decyzji
+
+const metaOf=(o)=>[o.city,o.m,o.l||'Poziom nieokreślony'].map(esc).join(' · ');
+const catPill=o=>{const c=CAT[o.c];return `<span class="pill" style="color:${c.c};border-color:${c.c}88">${c.n}</span>`};
+const adLeft=a=>a.forma==='d30'?30-a.age:null;
+const adStatus=a=>a.expired?'Wygasłe':'Aktywne';
+const adTerm=a=>{const l=adLeft(a);return a.forma==='d30'?(l>0?`wygasa za ${l} dni`:`wygasło ${-l} dni temu`):FORMY[a.forma]};
+const cnt=(i,st)=>ADS[i].apps.filter((x,k)=>!st||stOf(i,k)===st).length;
+const allApps=st=>ADS.reduce((s,_,i)=>s+cnt(i,st),0);
+
+function mono(n,cls=''){return `<div class="av mono-av ${cls}" aria-hidden="true">${esc(initials(n))}</div>`}
+function scoreBlock(x){return `<div class="score"><span class="lbl">Match Score</span><span class="num">${x.t}<small> /100</small></span><span class="meter" aria-hidden="true"><i style="width:${x.t}%"></i></span></div>`}
+
+/* ===== ekran 1: moje ogłoszenia ===== */
+function viewAds(){
+  const active=ADS.filter(a=>!a.expired).length;
+  const rows=ADS.map((a,i)=>{const o=a.o,c=CAT[o.c],n=a.apps.length,nw=cnt(i,'nowa');
+    return `<li class="job-wrap"><a class="row" href="#/o/${i}" aria-label="${esc(o.t)}, ${n} aplikacji, ${nw} nowych, ${adStatus(a)}. Otwórz aplikacje">
+      <div class="av" style="background:${c.c}24">${rob(c.r,c.c)}</div>
+      <div><h3>${esc(o.t)}</h3><div class="meta">${metaOf(o)}</div>
+        <div class="tiny">${esc(FORMY[a.forma])} · ${a.forma==='d30'?esc(adTerm(a)):'opublikowano '+ago(a.age).toLowerCase()}</div></div>
+      <div class="side"><div class="count">${n} <small>${n===1?'aplikacja':n>=2&&n<=4?'aplikacje':'aplikacji'}</small></div>
+        ${nw?`<span class="pill pill--new">${nw} ${nw===1?'nowa':'nowe'}</span>`:`<span class="pill pill--when">${n?'bez nowych':'brak aplikacji'}</span>`}
+        ${a.expired?'<span class="pill pill--st">Wygasłe</span>':''}<span class="arrow" aria-hidden="true">→</span></div></a></li>`}).join('');
+  return `<section class="head" aria-labelledby="t"><div><p class="mono kicker">Panel pracodawcy · ${esc(EMP.name)}</p><h1 id="t" tabindex="-1">Twoje ogłoszenia</h1></div>
+    <button class="btn" type="button" data-pub>Opublikuj ogłoszenie <span aria-hidden="true">→</span></button></section>
+    <div id="pubmsg" class="status" role="status" hidden>Demo: formularz publikacji nie jest częścią tej ścieżki. Nic nie zostało opublikowane.</div>
+    <dl class="card stats"><div><dt>Aktywne ogłoszenia</dt><dd>${active}</dd></div><div><dt>Nowe aplikacje</dt><dd>${allApps('nowa')}</dd></div><div><dt>Wszystkie aplikacje</dt><dd>${allApps()}</dd></div></dl>
+    <div class="bar"><h2 class="mono y">Ogłoszenia</h2><p class="mono">${ADS.length} · dane przykładowe</p></div>
+    <ul class="rows">${rows}</ul>`;
+}
+
+/* ===== ekran 2: aplikacje do ogłoszenia ===== */
+function viewApps(i){
+  const a=ADS[i];if(!a)return viewNF();
+  const o=a.o,c=CAT[o.c];
+  const f=filt[i]||'all';
+  let list=a.apps.map((x,k)=>[x,k]).filter(([x,k])=>f==='all'||stOf(i,k)===f);
+  if(sortMode.v==='score')list.sort((p,q)=>q[0].t-p[0].t||p[0].d-q[0].d);else list.sort((p,q)=>p[0].d-q[0].d);
+  const fb=[['all','Wszystkie'],['nowa','Nowe'],['przejrzana','Przejrzane'],['zaproszona','Zaproszone'],['odrzucona','Odrzucone']].map(([k,n])=>
+    `<button type="button" class="filter" data-f="${k}" aria-pressed="${f===k}">${n} <span class="filter__n">${k==='all'?a.apps.length:cnt(i,k)}</span></button>`).join('');
+  const rows=list.map(([x,k])=>{const st=stOf(i,k);
+    const sh=x.sk.slice(0,3),rest=x.sk.length-sh.length;
+    return `<li class="job-wrap"><a class="row" href="#/a/${i}/${k}" aria-label="${esc(x.n)}, Match Score ${x.t} na 100, status: ${STL[st]}. Otwórz aplikację">
+      ${mono(x.n)}
+      <div><h3>${esc(x.n)}</h3><div class="sum">${esc(x.h)}</div><div class="meta">${[x.city,x.m,x.l||'Poziom nieokreślony'].map(esc).join(' · ')}</div>
+        <div>${sh.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}${rest>0?`<span class="chip chip--more">+${rest}</span>`:''}</div></div>
+      <div class="side">${scoreBlock(x)}
+        <span class="pill ${st==='nowa'?'pill--new':'pill--st'}">${STL[st]}</span><span class="tiny">${ago(x.d)}</span></div></a></li>`}).join('');
+  let body;
+  if(!a.apps.length)body=`<div class="empty">${rob('A','#EDEAE3')}<div class="say">Na to ogłoszenie nikt jeszcze nie aplikował. Aplikacje pojawią się tutaj.</div></div>`;
+  else if(!list.length)body=`<div class="empty">${rob('A','#EDEAE3')}<div class="say">Żadna aplikacja nie ma statusu „${STL[f]}”.</div><div class="acts"><button class="btn btn--line btn--sm" type="button" data-f="all">Pokaż wszystkie</button></div></div>`;
+  else body=`<ul class="rows">${rows}</ul>`;
+  return `<nav class="crumbs" aria-label="Okruszki"><a href="#/">Moje ogłoszenia</a><span aria-hidden="true">/</span><span aria-current="page">${esc(o.t.length>46?o.t.slice(0,46)+'…':o.t)}</span></nav>
+  <section class="head" aria-labelledby="t"><div><p class="mono kicker">Aplikacje</p><h1 id="t" tabindex="-1">${esc(o.t)}</h1>
+    <p class="sub"><b>${esc(EMP.name)}</b> · ${metaOf(o)}</p>
+    <div class="pills">${catPill(o)}<span class="pill pill--when">${esc(FORMY[a.forma])}</span><span class="pill pill--when">${esc(adTerm(a))}</span>${a.expired?'<span class="pill pill--st">Wygasłe</span>':''}</div></div></section>
+  <p class="hint"><b>Match Score</b> to ocena modelu na podstawie tekstów: ogłoszenia, profilu i odpowiedzi kandydata. Wagi: umiejętności 35%, opisane zadania 30%, poziom doświadczenia 20%, warunki pracy 15%. To nie jest prawdopodobieństwo zatrudnienia ani test umiejętności. Domyślnie lista jest od najnowszych.</p>
+  <div class="tools"><div class="filters" role="group" aria-label="Filtruj według statusu">${fb}</div>
+    <label class="sortbox">Sortuj <select id="sort"><option value="new"${sortMode.v==='new'?' selected':''}>Najnowsze</option><option value="score"${sortMode.v==='score'?' selected':''}>Match Score: od najwyższego</option></select></label></div>
+  <div class="bar"><h2 class="mono y">Aplikacje</h2><p class="mono" aria-live="polite">${list.length} z ${a.apps.length}</p></div>
+  ${body}`;
+}
+
+/* ===== ekran 3: szczegóły aplikacji ===== */
+function viewApp(i,k){
+  const a=ADS[i],x=a&&a.apps[k];if(!x)return viewNF();
+  if(stOf(i,k)==='nowa')decided[i+'.'+k]='przejrzana';   // otwarcie oznacza „Przejrzana” (zachowanie demo)
+  const st=stOf(i,k),o=a.o,n=a.apps.length;
+  const parts=MS_PARTS.map(([nm,w],j)=>`<li><span>${nm}</span><span><b>${x.s[j]}</b> <span class="w">· ${w}%</span></span><span class="meter" aria-hidden="true"><i style="width:${x.s[j]}%"></i></span></li>`).join('');
+  const prev=k>0?`<a class="btn btn--line btn--sm" href="#/a/${i}/${k-1}">← Poprzednia aplikacja</a>`:'<span></span>';
+  const next=k<n-1?`<a class="btn btn--line btn--sm" href="#/a/${i}/${k+1}">Następna aplikacja →</a>`:'<span></span>';
+  const dec=(st==='zaproszona'||st==='odrzucona');
+  return `<nav class="crumbs" aria-label="Okruszki"><a href="#/">Moje ogłoszenia</a><span aria-hidden="true">/</span><a href="#/o/${i}">${esc(o.t.length>30?o.t.slice(0,30)+'…':o.t)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(x.n)}</span></nav>
+  <header class="hero">${mono(x.n)}<div>
+    <div class="pills" style="margin:0 0 8px"><span class="pill pill--st" id="stpill">${STL[st]}</span><span class="pill pill--when">Zgłoszenie: ${ago(x.d).toLowerCase()}</span></div>
+    <h1 id="t" tabindex="-1" style="font-size:clamp(26px,4vw,40px);overflow-wrap:anywhere">${esc(x.n)}</h1>
+    <p class="sub">${esc(x.h)}</p><p class="sub" style="margin-top:4px">${[x.city,x.m,x.l||'Poziom nieokreślony'].map(esc).join(' · ')}</p></div></header>
+  <div class="layout">
+    <article class="main" aria-label="Aplikacja kandydata">
+      <section aria-labelledby="h-od"><span class="tag-demo" style="display:inline-block;margin-bottom:10px">Treść przykładowa</span><h2 id="h-od">Odpowiedź kandydata</h2>
+        ${x.a?`<p class="body">${esc(x.a)}</p>`:'<p class="gap">Brak odpowiedzi kandydata.</p>'}</section>
+      <section aria-labelledby="h-dw"><h2 id="h-dw">Doświadczenie</h2><ul class="exp">${x.e.map(e=>`<li><b>${esc(e[0])}</b><span>${esc(e[1])} · ${esc(e[2])}</span></li>`).join('')}</ul></section>
+      <section aria-labelledby="h-um"><h2 id="h-um">Umiejętności</h2><div>${x.sk.map(s=>`<span class="chip" style="font-size:13px;padding:2px 10px">${esc(s)}</span>`).join('')}</div></section>
+      <div class="pager2">${prev}${next}</div>
+    </article>
+    <aside class="aside" aria-label="Ocena i decyzja">
+      <div class="card sc"><p class="mono muted">Match Score</p>
+        <p class="sc-big" style="margin-top:8px">${x.t}<small> /100</small></p>
+        <ul class="parts" aria-label="Składowe Match Score">${parts}</ul>
+        <p class="note">Ocena modelu na podstawie tekstów, nie prawdopodobieństwo zatrudnienia ani test umiejętności. Sprawdź odpowiedź kandydata sam(a).</p></div>
+      <div class="card after"><p class="mono muted" style="margin-bottom:12px">Decyzja</p>
+        <div class="decide">
+          ${st!=='zaproszona'?`<button class="btn btn--block" type="button" data-dec="zaproszona" data-i="${i}" data-k="${k}">Zaproś na rozmowę</button>`:''}
+          ${st!=='odrzucona'?`<button class="btn btn--line btn--block" type="button" data-dec="odrzucona" data-i="${i}" data-k="${k}">Odrzuć</button>`:''}
+        </div>
+        <div id="decmsg" class="status" role="status" tabindex="-1" ${flash?'':'hidden'}>${flash}${dec?` <button class="linkbtn" type="button" data-undo data-i="${i}" data-k="${k}">Cofnij</button>`:''}</div>
+        <p class="note">Demo: decyzja zapisuje się tylko w tej karcie przeglądarki, a kandydat nie dostaje żadnej wiadomości.</p></div>
+      <div class="card after"><dl class="facts">
+        <div><dt>Ogłoszenie</dt><dd><a href="#/o/${i}" style="color:var(--dr-text)">${esc(o.t)}</a></dd></div>
+        <div><dt>Zgłoszenie</dt><dd>${ago(x.d)}</dd></div>
+        <div><dt>Asystent</dt><dd>${x.as?'Odpowiedź napisana z pomocą asystenta':'Odpowiedź napisana bez asystenta'}</dd></div>
+        <div><dt>Status</dt><dd id="stfact">${STL[st]}</dd></div></dl></div>
+    </aside>
+  </div>`;
+}
+
+function viewNF(){return `<nav class="crumbs" aria-label="Okruszki"><a href="#/">Moje ogłoszenia</a><span aria-hidden="true">/</span><span aria-current="page">Nie znaleziono</span></nav>
+  <div class="empty" role="alert" style="margin-top:34px">${rob('A','#EDEAE3')}<div class="say">Nie ma takiej strony. Ogłoszenie lub aplikacja nie istnieje albo adres jest nieprawidłowy.</div><div class="acts"><a class="btn" href="#/">← Moje ogłoszenia</a></div></div>`}
+
+/* ===== router ===== */
+function route(){
+  const h=location.hash.replace(/^#/,'')||'/';
+  let m,html,title='Panel pracodawcy – DoRoboty.ai';
+  if(h==='/'){html=viewAds();title='Twoje ogłoszenia – panel pracodawcy – DoRoboty.ai'}
+  else if(m=h.match(/^\/o\/(\d+)$/)){html=viewApps(+m[1]);if(ADS[+m[1]])title='Aplikacje: '+ADS[+m[1]].o.t+' – DoRoboty.ai'}
+  else if(m=h.match(/^\/a\/(\d+)\/(\d+)$/)){html=viewApp(+m[1],+m[2]);const x=ADS[+m[1]]&&ADS[+m[1]].apps[+m[2]];if(x)title=x.n+' – aplikacja – DoRoboty.ai'}
+  else html=viewNF();
+  document.title=title;$('view').innerHTML=html;
+  window.scrollTo(0,0);const t=$('t');if(t)t.focus({preventScroll:true});
+  flash='';
+}
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-f]');
+  if(f){const m=location.hash.match(/^#\/o\/(\d+)/);if(m){filt[+m[1]]=f.dataset.f;const y=window.scrollY;$('view').innerHTML=viewApps(+m[1]);window.scrollTo(0,y);const nb=document.querySelector(`[data-f="${f.dataset.f}"]`);if(nb)nb.focus()}return}
+  const d=e.target.closest('[data-dec]');
+  if(d){const i=+d.dataset.i,k=+d.dataset.k;decided[i+'.'+k]=d.dataset.dec;
+    flash=d.dataset.dec==='zaproszona'?'Zapisano w demo: zaproszenie na rozmowę. Nic nie zostało wysłane do kandydata.':'Zapisano w demo: odrzucenie. Nic nie zostało wysłane do kandydata.';
+    $('view').innerHTML=viewApp(i,k);const s=$('decmsg');if(s)s.focus({preventScroll:true});return}
+  const u=e.target.closest('[data-undo]');
+  if(u){const i=+u.dataset.i,k=+u.dataset.k;decided[i+'.'+k]='przejrzana';flash='Cofnięto decyzję. Status: Przejrzana.';$('view').innerHTML=viewApp(i,k);const s2=$('decmsg');if(s2)s2.focus({preventScroll:true});return}
+  if(e.target.closest('[data-pub]')){const s=$('pubmsg');s.hidden=false}
+});
+document.addEventListener('change',e=>{if(e.target.id==='sort'){sortMode.v=e.target.value;const m=location.hash.match(/^#\/o\/(\d+)/);if(m){$('view').innerHTML=viewApps(+m[1]);$('sort').focus()}}});
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>

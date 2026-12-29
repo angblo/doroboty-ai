@@ -32,12 +32,17 @@
 }
 
 /* Selected navigation stays visibly selected during hover. */
-:where(.nav-active, .pp-category-tab.pp-selected, .pp-view-link[aria-current="page"]) {
-  --control-hover-bg: var(--gui-neutral-9);
-  --control-hover-text: white;
+:where(.pp-category-tab.pp-selected, .pp-view-link[aria-current="page"]) {
+  --control-hover-bg: #ffd45c;
+  --control-hover-text: var(--gui-accent-text);
+}
+/* Active sidebar item keeps the design-system treatment (soft accent, accent text, 3px bar). */
+:where(.nav-active) {
+  --control-hover-bg: var(--gui-color-1-transparent);
+  --control-hover-text: var(--gui-color-1);
 }
 /* Preserve the checked checkbox treatment rather than replacing it with a quiet action. */
 [role="checkbox"][aria-checked="true"] {
-  --control-hover-bg: var(--gui-neutral-9);
-  --control-hover-text: white;
+  --control-hover-bg: #ffd45c;
+  --control-hover-text: var(--gui-accent-text);
 }

@@ -1,0 +1,54 @@
+/* Tokeny DoRoboty.ai. Wartości odczytane z landing/styles.css (kod, nie render).
+   Opt-in: dodaj klasę .doroboty-theme albo zmapuj role na natywne tokeny projektu. */
+.doroboty-theme {
+  --dr-bg: #1C1F24;
+  --dr-bg-2: #22262C;
+  --dr-surface: #2A2F37;
+  --dr-surface-2: #30363F;
+  --dr-line: #3A404A;
+  --dr-text: #EDEAE3;
+  --dr-muted: #A2A8B1;
+  --dr-accent: #FFC72C;          /* jedyny kolor interfejsu */
+  --dr-accent-hover: #FFD45C;
+  --dr-accent-soft: rgba(255,199,44,.14);
+  --dr-on-accent: #1C1F24;
+  --dr-error: #FF8A6B;           /* uwaga: ten sam kolor co kategoria Apply, patrz references/visual-system.md */
+  /* v1.2 (propozycja, akceptacja właścicielki 2026-12-28) */
+  --dr-line-strong: #4B5260;     /* obrys pól formularzy, punktów osi, znaczników (mocniejszy niż --dr-line) */
+  --dr-error-soft: rgba(255,138,107,.10); /* tło komunikatu błędu i hover btn--danger */
+  --dr-backdrop: rgba(14,16,19,.72);      /* tło pod oknem (overlay) */
+  /* Match Score: skala czerwony → zielony, TYLKO dla wskaźnika Match Score. Tekst na tych tłach: --dr-on-accent */
+  --dr-score-red: #FF6B79;       /* < 40 */
+  --dr-score-orange: #FFB15C;    /* 40–59 */
+  --dr-score-yellow: #FFE45B;    /* 60–79 */
+  --dr-score-green: #00C853;     /* ≥ 80 */
+
+  /* Kategorie: TYLKO ilustracje, raster paneli, kropki filtrów, znaczniki (propozycja) */
+  --dr-cat-build: #7CC8FF;
+  --dr-cat-apply: #FF8A6B;
+  --dr-cat-lead:  #6EE0B0;
+
+  --dr-radius-card: 14px;        /* karty ofert, panele (landing: .job 14px) */
+  --dr-radius-panel: 10px;       /* panel w szczelinie (propozycja) */
+  --dr-radius-dialog: 18px;      /* okno, formularz (landing: 18px) */
+  --dr-radius-chip: 6px;         /* tagi umiejętności (landing: 6px) */
+  --dr-radius-pill: 999px;       /* przyciski, filtry, wyszukiwarka */
+  --dr-border: 1px solid var(--dr-line);
+
+  --dr-gutter: 16px;             /* landing: --gutter */
+  --dr-section: clamp(88px, 12vw, 160px);
+  --dr-nav-h: 68px;
+  --dr-card-padding: 16px;       /* landing: .job padding */
+  --dr-gap-rows: 10px;           /* propozycja (studium) */
+  --dr-gap-strip: 8px;           /* szczelina między panelami (propozycja) */
+
+  --dr-focus: 2px solid var(--dr-accent);
+  --dr-focus-offset: 3px;
+
+  --dr-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --dr-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --dr-ease: cubic-bezier(.2,.7,.2,1);
+
+  --dr-dots: radial-gradient(rgba(166,173,184,.10) 1.2px, transparent 1.5px);
+  --dr-dots-size: 28px 28px;
+}

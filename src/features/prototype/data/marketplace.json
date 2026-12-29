@@ -193,6 +193,60 @@
       "publishedAt": "2026-09-08T09:00:00.000Z",
       "expiryAt": "2026-11-08T23:59:59.000Z",
       "verificationStatus": "editorial"
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000007",
+      "slug": "ux-designer-asystenci-ai",
+      "companyId": "10000000-0000-4000-8000-000000000001",
+      "title": "UX Designer — asystenci AI",
+      "summary": "Projektuj, jak ludzie pracują z asystentami AI w narzędziach dla finansów i obsługi klienta.",
+      "description": "Warszawa · hybrydowo · B2B · 15 000–21 000 zł netto + VAT miesięcznie.\n\nW BrightLabs szukamy osoby, która zaprojektuje, jak ludzie pracują z asystentami AI w naszych narzędziach dla finansów i obsługi klienta. Będziesz pracować z zespołem produktu i inżynierii nad ekranami, w których użytkownik rozumie, co zrobiło AI, i może to poprawić.\n\n### Trzy rzeczy, którymi się zajmiesz\n\n1. Zbadasz z użytkownikami, gdzie AI pomaga, a gdzie przeszkadza w ich codziennej pracy.\n2. Zaprojektujesz przepływy i stany: propozycja AI, poprawka człowieka, błąd, brak pewności.\n3. Sprawdzisz projekt na prototypie z użytkownikami i poprawisz go przed wdrożeniem.\n\n### Z czym przychodzisz\n\n- Masz w portfolio produkt B2B, w którego projekcie podejmowałaś decyzje, a nie tylko ekrany.\n- Umiesz opisać, co w projekcie zrobiłaś sama, a co zespół lub AI.\n- Rozumiesz ograniczenia modeli na tyle, żeby projektować wokół błędów.\n\n### Jak zaczniemy\n\nNa początek weźmiesz jeden istniejący ekran z asystentem i zaproponujesz jego przeprojektowanie razem z planem sprawdzenia z użytkownikami.",
+      "category": "apply",
+      "function": "design",
+      "remoteStatus": "hybrid",
+      "locations": ["Warszawa"],
+      "coordinates": {
+        "latitude": 52.23,
+        "longitude": 21.01
+      },
+      "seniority": "mid",
+      "contract": "b2b",
+      "salaryMin": 15000,
+      "salaryMax": 21000,
+      "salaryCurrency": "PLN",
+      "salaryPeriod": "month",
+      "salaryKind": "net",
+      "publicationStatus": "published",
+      "publishedAt": "2026-09-10T09:00:00.000Z",
+      "expiryAt": "2026-11-10T23:59:59.000Z",
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000008",
+      "slug": "ai-engineer-integracje-llm",
+      "companyId": "10000000-0000-4000-8000-000000000001",
+      "title": "AI Engineer — integracje LLM",
+      "summary": "Wdrażaj modele językowe w systemach księgowych i obsługi klienta, z ewaluacją i monitoringiem.",
+      "description": "Kraków · zdalnie · umowa o pracę · 24 000–31 000 zł brutto miesięcznie.\n\nW BrightLabs budujemy integracje modeli językowych z naszymi systemami księgowymi i obsługi klienta. Szukamy osoby, która wdroży je na produkcji z testami, monitoringiem i planem na sytuacje, w których model się myli.\n\n### Trzy rzeczy, którymi się zajmiesz\n\n1. Zaprojektujesz i zbudujesz usługę łączącą model z naszymi danymi, z ewaluacją jakości.\n2. Ustawisz monitoring kosztów, opóźnień i błędów oraz ścieżkę ręcznego przejęcia.\n3. Wspólnie z produktem zdecydujesz, które przypadki AI obsługuje samo, a które trafiają do człowieka.\n\n### Z czym przychodzisz\n\n- Wdrażałeś usługi na produkcji i znasz ich codzienne problemy.\n- Pracowałeś z LLM, wyszukiwaniem lub integracjami i umiesz opisać, co poszło źle.\n- Potrafisz wyjaśnić decyzje techniczne osobie bez wiedzy technicznej.\n\n### Jak zaczniemy\n\nPierwszy kwartał kończy się działającą integracją dla jednego procesu, z opisanymi ograniczeniami i właścicielem utrzymania.",
+      "category": "build",
+      "function": "engineering",
+      "remoteStatus": "remote",
+      "locations": ["Kraków"],
+      "coordinates": {
+        "latitude": 50.06,
+        "longitude": 19.94
+      },
+      "seniority": "senior",
+      "contract": "employment",
+      "salaryMin": 24000,
+      "salaryMax": 31000,
+      "salaryCurrency": "PLN",
+      "salaryPeriod": "month",
+      "salaryKind": "gross",
+      "publicationStatus": "published",
+      "publishedAt": "2026-09-05T09:00:00.000Z",
+      "expiryAt": "2026-11-05T23:59:59.000Z",
+      "verificationStatus": "unverified"
     }
   ]
 }

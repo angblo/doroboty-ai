@@ -2,10 +2,10 @@
 
 Start with npm ci and npm run dev. Do not infer work from historical course material. Keep durable task notes in docs/tasks and review the actual diff before claiming completion.
 
-## UI work is based on the local design system
+## UI work is based on the DoRoboty.ai design system
 
-Read [project integration instructions](docs/design-system/README.md), [host implementation rules](docs/design-system/IMPLEMENTATION.md) and [application acceptance checklist](docs/design-system/VERIFICATION.md) first, followed by [design.md](docs/design-system/agent-kit/design.md), [component API](docs/design-system/agent-kit/components/API.md) and the relevant [human reference](docs/design-system/agent-kit/reference/components.md). Poster People is the required visual direction for new and changed screens; the previous theme guides are removed. The current host adaptation is implementation to verify, not an alternative visual authority.
+The only visual authority is `docs/design-system/` (a versioned copy of the shared `doroboty-design-system`; see its `VERSION`). Read [GUI.md](GUI.md), then `docs/design-system/AGENTS.md`, `docs/design-system/design.md` and `docs/design-system/skill/doroboty-ui-ekrany/SKILL.md`. Copy tokens from `docs/design-system/skill/doroboty-ui-ekrany/assets/`; do not rewrite values from memory.
 
-Use the packaged CSS, anatomy, responsive examples, local Geist Serif and illustration. Adapt them into existing React features, Base UI `render` components and host tokens; preserve hash routing, Zod, persona data, localStorage and application/employer workflows. The vanilla example controllers and numeric demo jobs are references, not product code to mount. Scope visual changes to the requested task. Follow the current ownership map and compare actual anatomy/type/state with the source; updating guidance alone does not verify the running UI.
+The earlier Poster People kit (paper, pink, Geist Serif, hand-drawn people) was removed on purpose. Do not restore it.
 
-From the repository root: `npm run design-system:dev` previews the kit at port 8952; `npm run design-system:check` verifies its 67 original files and examples. The main app still runs with npm run dev at port 3001. No kit dependencies or global skills are required. Keep docs/design-system/agent-kit immutable. Validate new UI at desktop/mobile widths and with keyboard/state checks, run ./scripts/verify, update FEATURES.md for actual behavior changes and report actual evidence.
+Restyle only: preserve hash routes, copy, Zod schemas, persona data, localStorage and all application/employer workflows. Missing components are added to the design system first (then copied here), never invented ad hoc in screens. Validate at desktop/mobile widths and with keyboard/state checks, run ./scripts/verify, update FEATURES.md only for behavior changes and report actual evidence.

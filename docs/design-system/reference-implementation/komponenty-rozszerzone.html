@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komponenty rozszerzone v1.2 – DoRoboty.ai design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokeny DoRoboty.ai. Wartości odczytane z landing/styles.css (kod, nie render).
+   Opt-in: dodaj klasę :root albo zmapuj role na natywne tokeny projektu. */
+:root {
+  --dr-bg: #1C1F24;
+  --dr-bg-2: #22262C;
+  --dr-surface: #2A2F37;
+  --dr-surface-2: #30363F;
+  --dr-line: #3A404A;
+  --dr-text: #EDEAE3;
+  --dr-muted: #A2A8B1;
+  --dr-accent: #FFC72C;          /* jedyny kolor interfejsu */
+  --dr-accent-hover: #FFD45C;
+  --dr-accent-soft: rgba(255,199,44,.14);
+  --dr-on-accent: #1C1F24;
+  --dr-error: #FF8A6B;           /* uwaga: ten sam kolor co kategoria Apply, patrz references/visual-system.md */
+  /* v1.2 (propozycja, akceptacja właścicielki 2026-12-28) */
+  --dr-line-strong: #4B5260;     /* obrys pól formularzy, punktów osi, znaczników (mocniejszy niż --dr-line) */
+  --dr-error-soft: rgba(255,138,107,.10); /* tło komunikatu błędu i hover btn--danger */
+  --dr-backdrop: rgba(14,16,19,.72);      /* tło pod oknem (overlay) */
+  /* Match Score: skala czerwony → zielony, TYLKO dla wskaźnika Match Score. Tekst na tych tłach: --dr-on-accent */
+  --dr-score-red: #FF6B79;       /* < 40 */
+  --dr-score-orange: #FFB15C;    /* 40–59 */
+  --dr-score-yellow: #FFE45B;    /* 60–79 */
+  --dr-score-green: #00C853;     /* ≥ 80 */
+
+  /* Kategorie: TYLKO ilustracje, raster paneli, kropki filtrów, znaczniki (propozycja) */
+  --dr-cat-build: #7CC8FF;
+  --dr-cat-apply: #FF8A6B;
+  --dr-cat-lead:  #6EE0B0;
+
+  --dr-radius-card: 14px;        /* karty ofert, panele (landing: .job 14px) */
+  --dr-radius-panel: 10px;       /* panel w szczelinie (propozycja) */
+  --dr-radius-dialog: 18px;      /* okno, formularz (landing: 18px) */
+  --dr-radius-chip: 6px;         /* tagi umiejętności (landing: 6px) */
+  --dr-radius-pill: 999px;       /* przyciski, filtry, wyszukiwarka */
+  --dr-border: 1px solid var(--dr-line);
+
+  --dr-gutter: 16px;             /* landing: --gutter */
+  --dr-section: clamp(88px, 12vw, 160px);
+  --dr-nav-h: 68px;
+  --dr-card-padding: 16px;       /* landing: .job padding */
+  --dr-gap-rows: 10px;           /* propozycja (studium) */
+  --dr-gap-strip: 8px;           /* szczelina między panelami (propozycja) */
+
+  --dr-focus: 2px solid var(--dr-accent);
+  --dr-focus-offset: 3px;
+
+  --dr-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --dr-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --dr-ease: cubic-bezier(.2,.7,.2,1);
+
+  --dr-dots: radial-gradient(rgba(166,173,184,.10) 1.2px, transparent 1.5px);
+  --dr-dots-size: 28px 28px;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--dr-bg);color:var(--dr-text);font:400 17px/1.6 var(--dr-font-sans);
+  background-image:radial-gradient(rgba(166,173,184,.10) 1.2px,transparent 1.5px);background-size:28px 28px;min-height:100vh}
+h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:var(--dr-focus);outline-offset:var(--dr-focus-offset);border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font:500 11.5px/1.4 var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--dr-muted)}
+/* klasy bazowe z design.md (rodziny 2 i 3) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font:600 1rem/1.1 var(--dr-font-sans);border:0;cursor:pointer;
+  background:var(--dr-accent);color:var(--dr-on-accent);border-radius:var(--dr-radius-pill);padding:.9em 1.5em;text-decoration:none;transition:background .2s,transform .2s var(--dr-ease),box-shadow .2s}
+.btn:hover{background:var(--dr-accent-hover);transform:translateY(-1px);box-shadow:0 8px 28px -10px rgba(255,199,44,.55)}
+.btn--line{background:transparent;color:var(--dr-text);box-shadow:inset 0 0 0 1.5px var(--dr-line)}
+.btn--line:hover{background:rgba(255,199,44,.06);color:var(--dr-accent);box-shadow:inset 0 0 0 1.5px var(--dr-accent)}
+.btn--sm{padding:.6em 1.1em;font-size:.9rem}
+.pill{display:inline-block;font:500 10.5px/1.5 var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid;border-radius:4px;padding:0 7px}
+.pill--new{background:var(--dr-accent);color:var(--dr-on-accent);border-color:var(--dr-accent)}
+.pill--st{color:var(--dr-muted);border-color:var(--dr-muted)}
+/* DoRoboty.ai — komponenty rozszerzone (v1.2, PROPOZYCJA do akceptacji).
+   Uzupełnia components.css o rodziny potrzebne aplikacji (formularze, powłoka panelu, rekord,
+   oś procesu, Match Score, okna, szkielet, konfetti...). Wymaga tokens.css (--dr-*) i klas bazowych
+   z design.md (.btn, .btn--line, .pill). Prefiks `dr-` chroni przed kolizją z klasami projektu.
+   Zasada: jedyny kolor interfejsu to żółty akcent. Kolory kategorii NIE trafiają do tych komponentów (wyjątek: skala Match Score, tylko wskaźnik).
+   Tylko ciemny motyw (jasnego nie ma w systemie). Stany nie opierają się na samym kolorze. */
+
+/* ---------- 16. Pola formularzy ---------- */
+.dr-field{display:grid;gap:6px}
+.dr-label{font:600 .92rem/1.3 var(--dr-font-sans);color:var(--dr-text)}
+.dr-label .dr-req{color:var(--dr-accent);margin-left:2px}
+.dr-hint{font-size:.85rem;line-height:1.45;color:var(--dr-muted)}
+.dr-error-msg{display:flex;gap:6px;align-items:flex-start;font-size:.88rem;line-height:1.4;color:var(--dr-error)}
+.dr-error-msg:before{content:"!";flex:none;display:grid;place-items:center;width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--dr-error);color:var(--dr-on-accent);font:700 11px/1 var(--dr-font-sans)}
+.dr-input,.dr-textarea,.dr-select{width:100%;min-height:46px;background:var(--dr-bg);color:var(--dr-text);border:var(--dr-border);border-radius:var(--dr-radius-panel);padding:.7em .9em;font:400 1rem/1.4 var(--dr-font-sans);transition:border-color .2s,background .2s}
+.dr-textarea{min-height:120px;resize:vertical;line-height:1.55}
+.dr-input::placeholder,.dr-textarea::placeholder{color:var(--dr-muted)}
+.dr-select{appearance:none;-webkit-appearance:none;padding-right:2.6em;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23A2A8B1' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1em center}
+.dr-input:hover,.dr-textarea:hover,.dr-select:hover{border-color:var(--dr-line-strong)}
+.dr-input:focus-visible,.dr-textarea:focus-visible,.dr-select:focus-visible{outline:var(--dr-focus);outline-offset:2px;border-color:var(--dr-accent)}
+.dr-input[aria-invalid="true"],.dr-textarea[aria-invalid="true"],.dr-select[aria-invalid="true"]{border-color:var(--dr-error);box-shadow:inset 3px 0 0 var(--dr-error)}
+.dr-input:disabled,.dr-textarea:disabled,.dr-select:disabled{opacity:.5;cursor:not-allowed}
+.dr-input[readonly],.dr-textarea[readonly]{background:var(--dr-bg-2);border-style:dashed}
+/* pole z pigułką (np. sortowanie) */
+.dr-select--pill{border-radius:var(--dr-radius-pill);min-height:40px;padding-left:1.1em;font-weight:500;font-size:.95rem}
+/* pole wyboru i przełączniki */
+.dr-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.98rem;line-height:1.45}
+.dr-check input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid var(--dr-line-strong);border-radius:6px;background:var(--dr-bg);display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.dr-check input:checked{background:var(--dr-accent);border-color:var(--dr-accent)}
+.dr-check input:checked:after{content:"";width:5px;height:10px;border:solid var(--dr-on-accent);border-width:0 2.4px 2.4px 0;transform:translateY(-1px) rotate(45deg)}
+.dr-check input:focus-visible{outline:var(--dr-focus);outline-offset:3px}
+.dr-check input:disabled{opacity:.5;cursor:not-allowed}
+.dr-check input[aria-invalid="true"]{border-color:var(--dr-error)}
+.dr-fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+.dr-fieldset>legend{padding:0;margin-bottom:6px;font:600 .92rem/1.3 var(--dr-font-sans)}
+.dr-form{display:grid;gap:20px;max-width:640px}
+.dr-form__actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dr-counter{font:500 11.5px/1.4 var(--dr-font-mono);letter-spacing:.06em;color:var(--dr-muted);text-align:right}
+
+/* ---------- 17. Okno potwierdzenia, arkusz mobilny, szkielet, separator ---------- */
+.dr-overlay{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:var(--dr-backdrop);backdrop-filter:blur(3px)}
+.dr-overlay[hidden]{display:none}
+.dr-dialog{width:min(100%,480px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--dr-surface);border:var(--dr-border);border-radius:var(--dr-radius-dialog);box-shadow:0 24px 64px -16px rgba(0,0,0,.6);padding:22px}
+.dr-dialog__title{font:700 1.3rem/1.2 var(--dr-font-sans);letter-spacing:-.01em}
+.dr-dialog__desc{margin-top:8px;color:var(--dr-muted);font-size:.98rem;line-height:1.5}
+.dr-dialog__body{margin-top:16px}
+.dr-dialog__foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.dr-dialog__head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.btn--danger{background:transparent;color:var(--dr-error);box-shadow:inset 0 0 0 1.5px var(--dr-error)}
+.btn--danger:hover{background:var(--dr-error-soft);color:var(--dr-error);box-shadow:inset 0 0 0 1.5px var(--dr-error)}
+.btn--icon{width:40px;height:40px;padding:0}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn:disabled:hover{background:var(--dr-accent);transform:none;box-shadow:none}
+.btn--line:disabled:hover{background:transparent;color:var(--dr-text);box-shadow:inset 0 0 0 1.5px var(--dr-line)}
+.btn--ghost{background:transparent;color:var(--dr-muted);box-shadow:none}
+.btn--ghost:hover{background:var(--dr-accent-soft);color:var(--dr-text);box-shadow:none}
+/* arkusz na wąskim ekranie (filtry, menu) */
+.dr-dialog--sheet{display:flex;flex-direction:column}
+@media(max-width:640px){.dr-overlay{align-items:end;padding:0}.dr-dialog--sheet{width:100%;max-height:86dvh;border-radius:var(--dr-radius-dialog) var(--dr-radius-dialog) 0 0;border-bottom:0}}
+.dr-sheet-scroll{flex:1;overflow:auto;margin:14px -4px 0;padding:0 4px}
+.dr-skeleton{display:block;border-radius:8px;background:linear-gradient(90deg,var(--dr-surface) 25%,var(--dr-surface-2) 37%,var(--dr-surface) 63%);background-size:400% 100%;animation:dr-shimmer 1.4s ease infinite}
+@keyframes dr-shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
+.dr-sep{height:1px;border:0;margin:0;background:var(--dr-line)}
+
+/* ---------- 18. Powłoka panelu (po zalogowaniu): sidebar, topbar, nagłówek strony, komunikaty ---------- */
+.dr-skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--dr-accent);color:var(--dr-on-accent);padding:10px 14px;border-radius:8px;font-weight:600}
+.dr-skip:focus{top:12px}
+.dr-app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100dvh}
+.dr-sidebar{position:sticky;top:0;align-self:start;height:100dvh;display:flex;flex-direction:column;gap:18px;padding:18px 14px;background:var(--dr-bg-2);border-right:var(--dr-border);overflow:auto}
+.dr-brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.15rem;color:var(--dr-text);text-decoration:none}
+.dr-brand img,.dr-brand svg{width:32px;height:32px}
+.dr-brand i{font-style:normal;color:var(--dr-accent)}
+.dr-wsl{display:flex;gap:10px;align-items:center;padding:10px;background:var(--dr-surface);border:var(--dr-border);border-radius:var(--dr-radius-panel)}
+.dr-avatar{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--dr-surface-2);color:var(--dr-text);font:700 .95rem/1 var(--dr-font-sans);box-shadow:inset 0 0 0 1.5px var(--dr-line)}
+.dr-wsl strong{display:block;font-size:.95rem;line-height:1.25}
+.dr-wsl span.dr-wsl__role{display:block;font:500 11px/1.4 var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dr-muted)}
+.dr-nav{display:grid;gap:2px}
+.dr-nav-link{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--dr-radius-panel);color:var(--dr-muted);text-decoration:none;font-weight:500;font-size:.98rem;transition:background .15s,color .15s}
+.dr-nav-link svg{width:18px;height:18px;flex:none}
+.dr-nav-link:hover{background:var(--dr-accent-soft);color:var(--dr-text)}
+.dr-nav-link[aria-current="page"],.dr-nav-link.is-active{background:var(--dr-accent-soft);color:var(--dr-accent);font-weight:600}
+.dr-nav-link[aria-current="page"]:before,.dr-nav-link.is-active:before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--dr-accent)}
+.dr-sidebar__foot{margin-top:auto;display:grid;gap:2px;padding-top:12px;border-top:var(--dr-border)}
+.dr-workspace{min-width:0;display:flex;flex-direction:column}
+.dr-topbar{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:var(--dr-nav-h);padding:0 clamp(16px,3vw,32px);border-bottom:var(--dr-border);background:rgba(28,31,36,.88);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+.dr-main{flex:1;padding:clamp(20px,3.4vw,40px) clamp(16px,3vw,32px) 64px;max-width:1160px;width:100%}
+.dr-mobile-header{display:none}
+@media(max-width:850px){
+  .dr-app{grid-template-columns:1fr}
+  .dr-mobile-header{display:flex;align-items:center;justify-content:space-between;gap:10px;height:var(--dr-nav-h);padding:0 var(--dr-gutter);background:var(--dr-bg-2);border-bottom:var(--dr-border);position:sticky;top:0;z-index:30}
+  .dr-sidebar{display:none;position:fixed;inset:var(--dr-nav-h) 0 0 0;height:auto;z-index:40;border-right:0}
+  .dr-sidebar[data-open="true"]{display:flex}
+}
+.dr-page-head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.dr-page-head h1{font-size:clamp(28px,4.4vw,44px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.dr-page-head p{margin-top:6px;color:var(--dr-muted)}
+.dr-panel{background:var(--dr-surface);border:var(--dr-border);border-radius:var(--dr-radius-card);padding:var(--dr-card-padding) calc(var(--dr-card-padding) + 4px)}
+.dr-panel h2,.dr-panel h3{font-weight:700;letter-spacing:-.01em}
+.dr-notice{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--dr-radius-panel);background:var(--dr-accent-soft);box-shadow:inset 3px 0 0 var(--dr-accent);color:var(--dr-text);font-size:.95rem;line-height:1.5}
+.dr-notice--error{background:var(--dr-error-soft);box-shadow:inset 3px 0 0 var(--dr-error)}
+.dr-notice--error:before{content:"!";flex:none;display:grid;place-items:center;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--dr-error);color:var(--dr-on-accent);font:700 12px/1 var(--dr-font-sans)}
+/* stopka strony publicznej */
+.dr-footer{margin-top:64px;border-top:var(--dr-border);background:var(--dr-bg-2);color:var(--dr-muted);font-size:.92rem}
+.dr-footer__in{display:grid;gap:28px;padding:40px var(--dr-gutter);max-width:1160px;margin:0 auto}
+@media(min-width:640px){.dr-footer__in{grid-template-columns:1fr auto}}
+.dr-footer a{color:var(--dr-muted);text-decoration:none}
+.dr-footer a:hover{color:var(--dr-text)}
+.dr-footer__legal{padding:16px var(--dr-gutter);border-top:var(--dr-border);font:500 11.5px/1.5 var(--dr-font-mono);letter-spacing:.06em}
+
+/* ---------- 19. Rekord (karta z zakładkami) i załącznik CV ---------- */
+.dr-tabs{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;border-bottom:var(--dr-border);scrollbar-width:thin}
+.dr-tab{position:relative;flex:none;background:transparent;border:0;color:var(--dr-muted);font:600 .98rem/1 var(--dr-font-sans);padding:14px 16px;cursor:pointer;transition:color .15s}
+.dr-tab:hover{color:var(--dr-text)}
+.dr-tab[aria-selected="true"]{color:var(--dr-accent)}
+.dr-tab[aria-selected="true"]:after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;border-radius:2px;background:var(--dr-accent)}
+.dr-tab:focus-visible{outline:var(--dr-focus);outline-offset:-3px;border-radius:8px}
+.dr-record{background:var(--dr-surface);border:var(--dr-border);border-radius:var(--dr-radius-card);overflow:hidden}
+.dr-record__attachment{padding:16px 20px;border-bottom:var(--dr-border);background:var(--dr-bg-2)}
+.dr-record__reading{padding:20px;line-height:1.65;max-width:72ch}
+.dr-record__reading h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.dr-record__section{padding:20px;border-top:var(--dr-border)}
+.dr-record__footer{padding:14px 20px;border-top:var(--dr-border);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:var(--dr-muted);font-size:.92rem}
+.dr-file{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.dr-file__icon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:var(--dr-radius-panel);background:var(--dr-accent-soft);color:var(--dr-accent)}
+.dr-file__icon svg{width:22px;height:22px}
+.dr-file__meta{flex:1 1 200px;min-width:0}
+.dr-file__meta strong{display:block;font-size:.98rem;overflow-wrap:anywhere}
+.dr-file__meta span{font:500 11.5px/1.5 var(--dr-font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dr-muted)}
+.dr-file__actions{display:flex;flex-wrap:wrap;gap:8px}
+.dr-cv-preview{display:block;width:100%;height:min(70dvh,640px);margin-top:14px;border:var(--dr-border);border-radius:var(--dr-radius-panel);background:#fff}
+.dr-cv-text{margin-top:12px;white-space:pre-wrap;line-height:1.6;font-size:.95rem}
+
+/* ---------- 20. Oś procesu ---------- */
+.dr-timeline{list-style:none;margin:0;padding:0 0 0 6px;display:grid;gap:0}
+.dr-timeline>li{position:relative;display:grid;gap:2px;padding:0 0 22px 28px}
+.dr-timeline>li:before{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;background:var(--dr-bg);box-shadow:inset 0 0 0 2px var(--dr-line-strong);z-index:1}
+.dr-timeline>li:after{content:"";position:absolute;left:5px;top:19px;bottom:-5px;width:2px;background:var(--dr-line)}
+.dr-timeline>li:last-child{padding-bottom:0}
+.dr-timeline>li:last-child:after{display:none}
+.dr-timeline>li[aria-current="step"]:before{background:var(--dr-accent);box-shadow:0 0 0 4px var(--dr-accent-soft)}
+.dr-timeline strong{font-size:1rem;line-height:1.35}
+.dr-timeline time{font:500 11.5px/1.5 var(--dr-font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dr-muted)}
+.dr-timeline__content{margin-top:8px;padding:12px 14px;border-radius:var(--dr-radius-panel);background:var(--dr-bg-2);border:var(--dr-border);font-size:.95rem;line-height:1.55}
+
+/* ---------- 21. Match Score (fakt o aplikacji, nie CTA; skala czerwony → zielony wg data-score-band) ---------- */
+.dr-score{--band:var(--dr-text);display:inline-grid;gap:6px;min-width:150px;padding:8px 12px;border-radius:var(--dr-radius-panel);background:var(--dr-bg-2);border:var(--dr-border);box-shadow:inset 3px 0 0 var(--band)}
+.dr-score[data-score-band="red"]{--band:var(--dr-score-red)}
+.dr-score[data-score-band="orange"]{--band:var(--dr-score-orange)}
+.dr-score[data-score-band="yellow"]{--band:var(--dr-score-yellow)}
+.dr-score[data-score-band="green"]{--band:var(--dr-score-green)}
+.dr-score__row{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+.dr-score__label{font:500 11px/1.4 var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dr-muted)}
+.dr-score__value{font:700 1.5rem/1 var(--dr-font-sans);letter-spacing:-.02em}
+.dr-score__value small{font-size:.8rem;font-weight:500;color:var(--dr-muted);margin-left:2px}
+.dr-score__bar{height:4px;border-radius:4px;background:var(--dr-line);overflow:hidden}
+.dr-score__bar>i{display:block;height:100%;border-radius:4px;background:var(--band);width:var(--v,0%)}
+.dr-score__note{font-size:.8rem;line-height:1.4;color:var(--dr-muted)}
+/* wariant w linii (pigułka wypełniona kolorem pasma; tekst ciemny, kontrast tekstu na tle 6.0–13.0:1) */
+.dr-score--inline{display:inline-flex;min-width:0;gap:8px;align-items:center;padding:3px 12px;border-radius:var(--dr-radius-pill);background:var(--band);color:var(--dr-on-accent);border:0;box-shadow:none}
+.dr-score--inline .dr-score__label,.dr-score--inline .dr-score__value,.dr-score--inline .dr-score__value small{color:var(--dr-on-accent)}
+.dr-score--inline .dr-score__value{font-size:.95rem}
+
+/* ---------- 22. Link „wstecz" ---------- */
+.dr-back{display:inline-flex;align-items:center;gap:8px;color:var(--dr-muted);text-decoration:none;font-weight:500;font-size:.95rem;padding:6px 10px 6px 6px;margin-left:-6px;border-radius:var(--dr-radius-pill);transition:color .15s,background .15s}
+.dr-back svg{width:17px;height:17px;transition:transform .2s var(--dr-ease)}
+.dr-back:hover{color:var(--dr-text);background:var(--dr-accent-soft)}
+.dr-back:hover svg{transform:translateX(-2px)}
+
+/* ---------- 23. Logo firmy i monogram ---------- */
+.dr-logo{position:relative;flex:none;display:grid;place-items:center;overflow:hidden;width:56px;height:56px;border-radius:var(--dr-radius-panel);background:var(--dr-surface-2);box-shadow:inset 0 0 0 1px var(--dr-line);color:var(--dr-text);font:700 .95rem/1 var(--dr-font-sans);letter-spacing:.04em}
+.dr-logo--lg{width:80px;height:80px;border-radius:var(--dr-radius-card);font-size:1.2rem}
+.dr-logo img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- 24. Mapa ofert (lokalna, SVG + znaczniki) ---------- */
+.dr-map-layout{display:grid;gap:16px}
+@media(min-width:900px){.dr-map-layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.dr-map{position:relative;aspect-ratio:600/520;border-radius:var(--dr-radius-card);border:var(--dr-border);background-color:var(--dr-bg-2);background-image:radial-gradient(rgba(166,173,184,.10) 1.2px,transparent 1.5px);background-size:28px 28px;overflow:hidden}
+.dr-map svg{position:absolute;inset:0;width:100%;height:100%}
+.dr-map svg path{fill:var(--dr-surface);stroke:var(--dr-line);stroke-width:2}
+.dr-pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border:0;border-radius:var(--dr-radius-pill);background:var(--dr-surface-2);color:var(--dr-text);box-shadow:inset 0 0 0 1.5px var(--dr-line-strong);font:700 .85rem/1 var(--dr-font-sans);cursor:pointer;transition:background .15s,transform .15s var(--dr-ease)}
+.dr-pin:hover{background:var(--dr-accent-soft);box-shadow:inset 0 0 0 1.5px var(--dr-accent)}
+.dr-pin[aria-pressed="true"]{background:var(--dr-accent);color:var(--dr-on-accent);box-shadow:0 0 0 4px var(--dr-accent-soft)}
+.dr-pin:focus-visible{outline:var(--dr-focus);outline-offset:3px}
+.dr-pin svg{position:static;width:16px;height:16px}
+
+/* ---------- 25. Konfetti po wysłaniu aplikacji (ozdoba; tylko akcent + tekst + kolory kategorii) ---------- */
+.dr-confetti{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.dr-confetti span{position:absolute;width:8px;height:12px;border-radius:2px;background:var(--dr-accent);opacity:0;animation:dr-confetti 900ms cubic-bezier(.2,.7,.2,1) both}
+.dr-confetti span:nth-child(3n){background:var(--dr-text)}
+.dr-confetti span:nth-child(3n+1){background:var(--dr-accent)}
+.dr-confetti span:nth-child(5n){background:var(--dr-cat-build);width:6px;height:6px;border-radius:50%}
+@keyframes dr-confetti{0%{opacity:1;transform:translate(0,0) rotate(0)}60%{opacity:1;transform:translate(var(--cx),var(--cy)) rotate(var(--cr))}100%{opacity:0;transform:translate(var(--cx2),var(--cfy)) rotate(var(--cr))}}
+@media(prefers-reduced-motion:reduce){.dr-confetti{display:none}.dr-skeleton{animation:none}.dr-back:hover svg{transform:none}}
+
+/* ---------- pomocnicze ---------- */
+.dr-grid-2{display:grid;gap:16px}
+@media(min-width:760px){.dr-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dr-stack{display:grid;gap:16px}
+.dr-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ---- układ strony podglądu ---- */
+.pv{max-width:1160px;margin:0 auto;padding:40px 16px 96px}
+.pv h1{font-size:clamp(30px,5vw,48px);font-weight:700}
+.pv h1 em{font-style:normal;color:var(--dr-accent)}
+.pv .lead{margin-top:10px;max-width:70ch;color:var(--dr-muted)}
+.sec{margin-top:56px}
+.sec>h2{font-size:1.5rem;font-weight:700;display:flex;gap:12px;align-items:baseline}
+.sec>h2 .mono{color:var(--dr-accent)}
+.sec>p{margin-top:6px;color:var(--dr-muted);max-width:75ch}
+.demo{margin-top:18px;padding:20px;background:var(--dr-bg);border:var(--dr-border);border-radius:var(--dr-radius-card)}
+.demo h4{font:500 11.5px/1.4 var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dr-muted);margin:0 0 12px}
+.demo+.demo{margin-top:12px}
+.frame{position:relative;border:var(--dr-border);border-radius:var(--dr-radius-card);overflow:hidden;background:var(--dr-bg)}
+.frame .dr-app{min-height:420px}
+.frame .dr-sidebar{position:relative;height:auto;min-height:420px}
+.frame .dr-overlay{position:absolute}
+/* podgląd pokazuje układ desktopowy niezależnie od szerokości okna; zachowanie ≤850 px opisane w design.md */
+.frame .dr-app{grid-template-columns:220px minmax(0,1fr)}
+.frame .dr-sidebar{display:flex;position:relative;inset:auto;align-self:stretch;height:auto}
+</style>
+</head>
+<body>
+<div class="pv">
+  <p class="mono" style="color:var(--dr-accent)">Design system DoRoboty.ai · v1.2 · propozycja</p>
+  <h1>Komponenty <em>rozszerzone</em></h1>
+  <p class="lead">Rodziny potrzebne aplikacji, których nie było w v1: formularze, okna, powłoka panelu, rekord z zakładkami i CV, oś procesu, Match Score, link wstecz, logo firmy, mapa, konfetti. Plik: <code>skill/doroboty-ui-ekrany/assets/components-extended.css</code>. Dane i firmy są wymyślone.</p>
+
+  <!-- 16 -->
+  <section class="sec"><h2><span class="mono">16</span>Pola formularzy</h2>
+    <p>Etykieta zawsze nad polem. Błąd = czerwień koralowa + ikona „!” + komunikat tekstem + pasek z lewej (nie sam kolor). Fokus = żółty obrys.</p>
+    <div class="demo"><h4>Stany pól</h4>
+      <div class="dr-grid-2">
+        <div class="dr-field"><label class="dr-label" for="a1">Imię i nazwisko <span class="dr-req" aria-hidden="true">*</span></label><input id="a1" class="dr-input" placeholder="Jan Przykładowy"><span class="dr-hint">Tak zobaczy to rekruter.</span></div>
+        <div class="dr-field"><label class="dr-label" for="a2">Adres e-mail</label><input id="a2" class="dr-input" value="jan@przyklad" aria-invalid="true" aria-describedby="e2"><span id="e2" class="dr-error-msg">Wpisz adres w formacie nazwa@domena.pl.</span></div>
+        <div class="dr-field"><label class="dr-label" for="a3">Stanowisko (tylko do odczytu)</label><input id="a3" class="dr-input" value="Product Manager AI" readonly></div>
+        <div class="dr-field"><label class="dr-label" for="a4">Wyłączone</label><input id="a4" class="dr-input" value="Niedostępne" disabled></div>
+        <div class="dr-field"><label class="dr-label" for="a5">Tryb pracy</label><select id="a5" class="dr-select"><option>Zdalnie</option><option>Hybrydowo</option><option>Na miejscu</option></select></div>
+        <div class="dr-field"><label class="dr-label" for="a6">Sortowanie (pigułka)</label><select id="a6" class="dr-select dr-select--pill"><option>Najnowsze</option><option>Match Score</option></select></div>
+      </div>
+      <div class="dr-field" style="margin-top:16px"><label class="dr-label" for="a7">Odpowiedź na pytanie rekrutera</label><textarea id="a7" class="dr-textarea" placeholder="Opisz, jak pracowałeś z modelami językowymi…"></textarea><div class="dr-counter">0 / 1200</div></div>
+    </div>
+    <div class="demo"><h4>Pola wyboru i grupa</h4>
+      <fieldset class="dr-fieldset"><legend>Zgody</legend>
+        <label class="dr-check"><input type="checkbox" checked> Zgadzam się na przetwarzanie danych w tym procesie rekrutacyjnym</label>
+        <label class="dr-check"><input type="checkbox"> Chcę dostawać podobne oferty</label>
+        <label class="dr-check"><input type="checkbox" aria-invalid="true"> Akceptuję politykę prywatności <span class="dr-error-msg" style="display:inline-flex">Wymagane</span></label>
+        <label class="dr-check"><input type="checkbox" disabled> Opcja niedostępna</label>
+      </fieldset>
+      <div class="dr-form__actions" style="margin-top:18px"><button class="btn">Wyślij aplikację →</button><button class="btn btn--line">Zapisz szkic</button><button class="btn" disabled>Wyślij (wyłączony)</button></div>
+    </div>
+  </section>
+
+  <!-- 17 -->
+  <section class="sec"><h2><span class="mono">17</span>Okna, arkusz mobilny, szkielet</h2>
+    <p>Okno potwierdzenia na bazie rodziny 11. Akcja destrukcyjna to <code>btn--danger</code> (obrys koralowy, bez wypełnienia): kolor błędu nigdy jako jedyny sygnał, zawsze z czasownikiem w etykiecie.</p>
+    <div class="demo"><h4>Okno potwierdzenia (otwórz przyciskiem)</h4>
+      <div class="dr-row"><button class="btn btn--line" id="openDlg">Usuń ogłoszenie…</button><button class="btn btn--line" id="openSheet">Filtry (arkusz)</button></div>
+    </div>
+    <div class="demo"><h4>Szkielet ładowania i separator</h4>
+      <div class="dr-stack"><span class="dr-skeleton" style="height:22px;width:46%"></span><span class="dr-skeleton" style="height:14px"></span><span class="dr-skeleton" style="height:14px;width:82%"></span><hr class="dr-sep"><div class="dr-row"><button class="btn btn--ghost btn--sm">Ghost</button><button class="btn btn--line btn--sm btn--icon" aria-label="Zamknij">×</button><button class="btn btn--danger btn--sm">Odrzuć</button></div></div>
+    </div>
+  </section>
+
+  <!-- 18 -->
+  <section class="sec"><h2><span class="mono">18</span>Powłoka panelu, nagłówek strony, komunikaty</h2>
+    <p>Sidebar 264 px z nawigacją, przełącznik osoby (workspace label), pasek górny. Poniżej 850 px sidebar staje się menu pod paskiem mobilnym. Aktywna pozycja: <code>aria-current="page"</code>.</p>
+    <div class="frame"><div class="dr-app">
+      <aside class="dr-sidebar" aria-label="Panel użytkownika">
+        <a class="dr-brand" href="#"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><line x1="16" y1="2.5" x2="16" y2="7" stroke="#EDEAE3" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="2.5" r="1.6" fill="#FFC72C"/><rect x="3.5" y="7.5" width="25" height="20" rx="6.5" fill="#1C1F24" stroke="#EDEAE3" stroke-width="2"/><rect x="9" y="14" width="5" height="4" rx="1.4" fill="#FFC72C"/><rect x="18" y="14" width="5" height="4" rx="1.4" fill="#FFC72C"/><line x1="12" y1="22.5" x2="20" y2="22.5" stroke="#EDEAE3" stroke-width="2" stroke-linecap="round"/></svg><span>Do<i>Roboty</i>.ai</span></a>
+        <div class="dr-wsl"><span class="dr-avatar">A</span><div><strong>Anna K.</strong><span class="dr-wsl__role">Kandydat</span></div></div>
+        <nav class="dr-nav" aria-label="Sekcje">
+          <a class="dr-nav-link" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Start</a>
+          <a class="dr-nav-link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</a>
+          <a class="dr-nav-link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Zapisane</a>
+          <a class="dr-nav-link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Aplikacje</a>
+        </nav>
+        <div class="dr-sidebar__foot"><a class="dr-nav-link" href="#">Ustawienia</a><a class="dr-nav-link" href="#">Zmień osobę</a></div>
+      </aside>
+      <div class="dr-workspace">
+        <div class="dr-topbar"><span class="mono muted">Panel kandydata</span><a class="btn btn--line btn--sm" href="#">Przeglądaj oferty</a></div>
+        <main class="dr-main">
+          <div class="dr-page-head"><div><h1>Twoje aplikacje</h1><p>Śledź status każdej aplikacji w jednym miejscu.</p></div><a class="btn" href="#">Szukaj ofert →</a></div>
+          <div class="dr-stack">
+            <div class="dr-notice" role="status">Dane w tym prototypie są przykładowe i zapisują się tylko w tej przeglądarce.</div>
+            <div class="dr-notice dr-notice--error" role="alert">Nie udało się wczytać zapisanego stanu. Użyj opcji „Przywróć dane” w ustawieniach.</div>
+            <div class="dr-panel"><h3>Panel treści</h3><p class="muted" style="margin-top:6px">Karta o promieniu 14 px, powierzchnia <code>--dr-surface</code>, obrys 1 px.</p></div>
+          </div>
+        </main>
+      </div>
+    </div></div>
+    <div class="demo" style="margin-top:12px"><h4>Stopka strony publicznej</h4>
+      <footer class="dr-footer" style="margin:0;border:var(--dr-border);border-radius:var(--dr-radius-card);overflow:hidden"><div class="dr-footer__in"><div><strong style="color:var(--dr-text)">DoRoboty.ai</strong><p style="margin-top:8px;max-width:48ch">Prototyp kursowy AI Product Heroes 3.0. Firmy, oferty i osoby są wymyślone.</p></div><nav aria-label="Stopka" style="display:flex;gap:20px;flex-wrap:wrap"><a href="#">Oferty</a><a href="#">Metodologia</a><a href="#">Prywatność</a></nav></div><div class="dr-footer__legal">DEMO · DANE SYNTETYCZNE</div></footer>
+    </div>
+  </section>
+
+  <!-- 19-21 -->
+  <section class="sec"><h2><span class="mono">19</span>Rekord z zakładkami i załącznik CV</h2>
+    <p>Karta rekordu (zgłoszona aplikacja, CV). Zakładki: aktywna = żółty tekst + linia 2 px. Załącznik pokazuje nazwę pliku, typ i akcje; podgląd PDF w ramce na jasnym tle (dokument nie jest przemalowywany).</p>
+    <div class="dr-record" style="margin-top:18px" id="rec">
+      <div class="dr-tabs" role="tablist" aria-label="Zgłoszona aplikacja"><button class="dr-tab" role="tab" aria-selected="true" data-t="0">Odpowiedź</button><button class="dr-tab" role="tab" aria-selected="false" data-t="1">CV</button><button class="dr-tab" role="tab" aria-selected="false" data-t="2">Notatki</button></div>
+      <div class="dr-record__attachment"><div class="dr-file"><span class="dr-file__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><div class="dr-file__meta"><strong>anna-przykladowa-cv-v1.pdf</strong><span>CV z momentu aplikowania · PDF</span></div><div class="dr-file__actions"><a class="btn btn--line btn--sm" href="#">Otwórz CV (PDF)</a><a class="btn btn--line btn--sm" href="#">Pobierz CV (PDF)</a></div></div></div>
+      <div class="dr-record__reading" data-p="0"><h3>Odpowiedź kandydatki</h3><p>Prowadziłam wdrożenie asystenta do obsługi zgłoszeń. Zaczęłam od przeglądu 200 rozmów, potem zdefiniowałam kryteria jakości odpowiedzi i ustawiłam przegląd ręczny dla przypadków granicznych.</p></div>
+      <div class="dr-record__reading" data-p="1" hidden><div class="dr-cv-text">Zapisana treść CV (podgląd tekstowy).
+Product Manager · 6 lat doświadczenia · Warszawa</div></div>
+      <div class="dr-record__reading" data-p="2" hidden><p class="muted">Brak notatek.</p></div>
+      <div class="dr-record__footer"><span>Wysłano 22 grudnia 2026, 10:14</span><span class="pill pill--st">Przejrzana</span></div>
+    </div>
+  </section>
+
+  <section class="sec"><h2><span class="mono">20</span>Oś procesu</h2>
+    <p>Kolejne etapy aplikacji. Bieżący etap (<code>aria-current="step"</code>) ma żółty punkt z poświatą; poprzednie punkty są puste z obrysem.</p>
+    <div class="demo"><ol class="dr-timeline">
+      <li><strong>Aplikacja wysłana</strong><time datetime="2026-12-20T09:12">20 gru 2026, 09:12</time></li>
+      <li><strong>Aplikacja przejrzana</strong><time datetime="2026-12-21T14:40">21 gru 2026, 14:40</time><div class="dr-timeline__content">Rekruter otworzył aplikację.</div></li>
+      <li aria-current="step"><strong>Zaproszenie na rozmowę</strong><time datetime="2026-12-22T10:05">22 gru 2026, 10:05</time><div class="dr-timeline__content">Proponowany termin: 9 stycznia, 11:00.</div></li>
+    </ol></div>
+  </section>
+
+  <section class="sec"><h2><span class="mono">21</span>Match Score</h2>
+    <p>Fakt o <em>aplikacji</em> (nie o ofercie), nie przycisk. Skala czerwony → pomarańczowy → żółty → zielony wg progów: &lt; 40, 40–59, 60–79, ≥ 80 (<code>data-score-band</code>). Kolory skali służą <b>wyłącznie</b> temu wskaźnikowi. Liczba zawsze jest widoczna, więc kolor nie jest jedynym nośnikiem. Podpis: ocena modelu na podstawie tekstów, nie prawdopodobieństwo zatrudnienia.</p>
+    <div class="demo"><h4>Karta (ze składowymi paska)</h4><div class="dr-row" style="gap:12px;align-items:flex-start">
+      <div class="dr-score" data-score-band="green"><div class="dr-score__row"><span class="dr-score__label">Match Score</span><span class="dr-score__value">86<small>/100</small></span></div><div class="dr-score__bar"><i style="--v:86%"></i></div></div>
+      <div class="dr-score" data-score-band="yellow"><div class="dr-score__row"><span class="dr-score__label">Match Score</span><span class="dr-score__value">68<small>/100</small></span></div><div class="dr-score__bar"><i style="--v:68%"></i></div></div>
+      <div class="dr-score" data-score-band="orange"><div class="dr-score__row"><span class="dr-score__label">Match Score</span><span class="dr-score__value">47<small>/100</small></span></div><div class="dr-score__bar"><i style="--v:47%"></i></div></div>
+      <div class="dr-score" data-score-band="red"><div class="dr-score__row"><span class="dr-score__label">Match Score</span><span class="dr-score__value">22<small>/100</small></span></div><div class="dr-score__bar"><i style="--v:22%"></i></div><span class="dr-score__note">Ocena modelu na podstawie tekstów.</span></div>
+    </div></div>
+    <div class="demo"><h4>W linii (wiersz aplikacji, lista)</h4><div class="dr-row"><span class="dr-score dr-score--inline" data-score-band="green"><span class="dr-score__label">Match Score</span><span class="dr-score__value">86%</span></span><span class="dr-score dr-score--inline" data-score-band="yellow"><span class="dr-score__label">Match Score</span><span class="dr-score__value">68%</span></span><span class="dr-score dr-score--inline" data-score-band="orange"><span class="dr-score__label">Match Score</span><span class="dr-score__value">47%</span></span><span class="dr-score dr-score--inline" data-score-band="red"><span class="dr-score__label">Match Score</span><span class="dr-score__value">22%</span></span></div></div>
+  </section>
+
+  <section class="sec"><h2><span class="mono">22–23</span>Link wstecz, logo firmy, monogram</h2>
+    <div class="demo"><div class="dr-row" style="gap:24px"><a class="dr-back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Wróć do ofert</a>
+      <span class="dr-logo" aria-hidden="true">AD</span><span class="dr-logo dr-logo--lg" aria-hidden="true">NS</span><span class="dr-avatar">M</span></div></div>
+  </section>
+
+  <section class="sec"><h2><span class="mono">24</span>Mapa ofert</h2>
+    <p>Kontur kraju w <code>--dr-surface</code> na siatce kropek; znacznik = pigułka (liczba ofert albo pin), wybrany = żółty z poświatą. Znaczniki to przyciski z <code>aria-pressed</code>.</p>
+    <div class="demo"><div class="dr-map-layout"><div class="dr-map" role="region" aria-label="Mapa ofert w Polsce"><svg viewBox="0 0 600 520" aria-hidden="true"><path d="M140 45 220 65 320 40 375 60 440 50 505 150 480 240 520 335 440 420 355 435 310 480 230 435 150 445 90 350 70 260 95 160Z"/></svg>
+      <button class="dr-pin" style="left:48%;top:34%" aria-label="Warszawa: 3 oferty" aria-pressed="true">3</button><button class="dr-pin" style="left:32%;top:60%" aria-label="Wrocław: 1 oferta" aria-pressed="false">1</button><button class="dr-pin" style="left:62%;top:78%" aria-label="Kraków: 2 oferty" aria-pressed="false">2</button></div>
+      <div class="dr-panel"><h3>Product Manager AI</h3><p class="muted" style="margin-top:6px">Oferty w tej lokalizacji: 3</p><p style="margin:10px 0">Firma Przykład · Warszawa</p><a class="btn btn--line btn--sm" href="#">Zobacz rolę</a></div></div></div>
+  </section>
+
+  <section class="sec"><h2><span class="mono">25</span>Konfetti po wysłaniu aplikacji</h2>
+    <p>Ozdoba po udanym wysłaniu, nigdy wcześniej. Tylko żółty akcent, kolor tekstu i jedna kropka koloru Build. Wyłączona przy <code>prefers-reduced-motion</code>, <code>aria-hidden</code>.</p>
+    <div class="demo"><button class="btn" id="boom">Wyślij aplikację ✓</button></div>
+  </section>
+</div>
+
+<!-- okno potwierdzenia -->
+<div class="dr-overlay" id="dlg" hidden>
+  <div class="dr-dialog" role="alertdialog" aria-modal="true" aria-labelledby="dt" aria-describedby="dd">
+    <h2 class="dr-dialog__title" id="dt">Usunąć ogłoszenie?</h2>
+    <p class="dr-dialog__desc" id="dd">Ogłoszenie „Product Manager AI” zniknie z listy. Zgłoszone aplikacje zostaną zachowane.</p>
+    <div class="dr-dialog__foot"><button class="btn btn--line" data-close>Anuluj</button><button class="btn btn--danger" data-close>Usuń ogłoszenie</button></div>
+  </div>
+</div>
+<div class="dr-overlay" id="sheet" hidden>
+  <div class="dr-dialog dr-dialog--sheet" role="dialog" aria-modal="true" aria-labelledby="st">
+    <div class="dr-dialog__head"><h2 class="dr-dialog__title" id="st">Filtry</h2><button class="btn btn--line btn--sm btn--icon" aria-label="Zamknij filtry" data-close>×</button></div>
+    <p class="dr-dialog__desc">Zawęź listę ofert.</p>
+    <div class="dr-sheet-scroll"><fieldset class="dr-fieldset"><legend>Kategoria</legend><label class="dr-check"><input type="checkbox" checked> Build</label><label class="dr-check"><input type="checkbox"> Apply</label><label class="dr-check"><input type="checkbox"> Lead</label></fieldset></div>
+    <div class="dr-dialog__foot"><button class="btn" data-close>Pokaż 12 ofert</button></div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+function wire(btn,ov){$(btn).onclick=()=>{$(ov).hidden=false;$(ov).querySelector('button.btn').focus()};$(ov).addEventListener('click',e=>{if(e.target===$(ov)||e.target.closest('[data-close]'))$(ov).hidden=true});$(ov).addEventListener('keydown',e=>{if(e.key==='Escape')$(ov).hidden=true})}
+wire('#openDlg','#dlg');wire('#openSheet','#sheet');
+document.querySelectorAll('#rec .dr-tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('#rec .dr-tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('#rec [data-p]').forEach(p=>p.hidden=p.dataset.p!==t.dataset.t)});
+$('#boom').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),o=document.createElement('div');o.className='dr-confetti';o.setAttribute('aria-hidden','true');
+  for(let i=0;i<30;i++){const s=document.createElement('span'),a=i/29*Math.PI,d=90+(i*37)%100,x=Math.cos(a)*d,y=-65-Math.sin(a)*d;
+    s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;--cx:${x*.65}px;--cy:${y}px;--cx2:${x}px;--cfy:${y+150}px;--cr:${(i%2?-1:1)*(180+(i*47)%360)}deg`;o.appendChild(s)}
+  document.body.appendChild(o);setTimeout(()=>o.remove(),1000)};
+</script>
+</body>
+</html>

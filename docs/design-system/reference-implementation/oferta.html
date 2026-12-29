@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oferta pracy – DoRoboty.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dr-bg:#1C1F24;--dr-bg-2:#22262C;--dr-surface:#2A2F37;--dr-surface-2:#30363F;--dr-line:#3A404A;
+  --dr-text:#EDEAE3;--dr-muted:#A2A8B1;
+  --dr-accent:#FFC72C;--dr-accent-hover:#FFD45C;--dr-accent-soft:rgba(255,199,44,.14);--dr-on-accent:#1C1F24;
+  --dr-radius-card:14px;--dr-radius-dialog:18px;--dr-radius-chip:6px;--dr-radius-pill:999px;
+  --dr-border:1px solid var(--dr-line);--dr-gutter:16px;--dr-nav-h:68px;--dr-card-padding:16px;
+  --dr-focus:2px solid var(--dr-accent);--dr-focus-offset:3px;
+  --dr-font-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --dr-font-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --dr-ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--dr-bg);color:var(--dr-text);font:400 17px/1.6 var(--dr-font-sans);
+  background-image:radial-gradient(rgba(166,173,184,.10) 1.2px,transparent 1.5px);background-size:28px 28px;min-height:100vh}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--dr-gutter)}
+h1,h2,h3,h4{margin:0;line-height:1.1;letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:var(--dr-focus);outline-offset:var(--dr-focus-offset);border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--dr-accent);color:var(--dr-on-accent);padding:10px 14px;border-radius:8px;font-weight:600}
+.skip:focus{top:12px}
+.mono{font:500 11.5px/1.4 var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--dr-muted)}
+.gap{color:var(--dr-muted);font-style:italic}
+
+/* nawigacja */
+.nav{position:sticky;top:0;z-index:20;background:rgba(28,31,36,.88);backdrop-filter:blur(8px);border-bottom:var(--dr-border)}
+.nav__in{display:flex;align-items:center;gap:18px;height:var(--dr-nav-h)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.15rem;color:var(--dr-text);text-decoration:none}
+.brand svg{width:32px;height:32px}.brand i{font-style:normal;color:var(--dr-accent)}
+.nav__links{display:flex;gap:6px;margin-left:10px;flex:1}
+.nav__links a{color:var(--dr-muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:.98rem}
+.nav__links a[aria-current]{color:var(--dr-text)}
+.nav__links a:hover{color:var(--dr-text)}
+@media(max-width:640px){.nav__links{display:none}.nav__in{justify-content:space-between}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font:600 1rem/1.1 var(--dr-font-sans);border:0;cursor:pointer;background:var(--dr-accent);color:var(--dr-on-accent);border-radius:var(--dr-radius-pill);padding:.9em 1.5em;text-decoration:none;transition:background .2s,transform .2s var(--dr-ease),box-shadow .2s}
+.btn:hover{background:var(--dr-accent-hover);transform:translateY(-1px);box-shadow:0 8px 28px -10px rgba(255,199,44,.55)}
+.btn--line{background:transparent;color:var(--dr-text);box-shadow:inset 0 0 0 1.5px var(--dr-line)}
+.btn--line:hover{background:rgba(255,199,44,.06);color:var(--dr-accent);box-shadow:inset 0 0 0 1.5px var(--dr-accent)}
+.btn--sm{padding:.6em 1.1em;font-size:.9rem}
+.btn--block{width:100%}
+@media(max-width:380px){.nav .btn--sm{font-size:.8rem;padding:.6em .8em}}
+
+/* znaczniki */
+.pill{display:inline-block;font:500 10.5px/1.5 var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid;border-radius:4px;padding:0 7px}
+.pill--new{background:var(--dr-accent);color:var(--dr-on-accent);border-color:var(--dr-accent)}
+.pill--feat{color:var(--dr-accent);border-color:rgba(255,199,44,.5)}
+.pill--when{color:var(--dr-muted);border-color:var(--dr-line)}
+.chip{display:inline-block;font-size:13px;background:rgba(28,31,36,.78);border:var(--dr-border);padding:2px 10px;border-radius:var(--dr-radius-chip);margin:0 6px 6px 0}
+.tag-demo{color:var(--dr-accent);border:1px solid rgba(255,199,44,.45);border-radius:4px;padding:.1em .5em;font:500 10.5px var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase}
+
+/* nagłówek oferty */
+.crumbs{padding:22px 0 0;font-size:.92rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crumbs a{color:var(--dr-muted);text-decoration:none}
+.crumbs a:hover{color:var(--dr-accent)}
+.crumbs span[aria-current]{color:var(--dr-text)}
+.hero{display:grid;grid-template-columns:88px 1fr;gap:18px;align-items:start;padding:22px 0 8px}
+.hero .av{width:88px;height:88px;border-radius:16px;display:grid;place-items:center}
+.hero .av svg{width:64px;height:64px;shape-rendering:crispEdges}
+.hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);font-weight:700}
+.hero .firm{margin-top:8px;color:var(--dr-muted);font-size:1.02rem}
+.hero .firm b{color:var(--dr-text);font-weight:600}
+@media(max-width:560px){.hero{grid-template-columns:56px 1fr;gap:12px}.hero .av{width:56px;height:56px;border-radius:12px}.hero .av svg{width:40px;height:40px}}
+
+/* układ: treść + panel */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;margin-top:22px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.main>section{margin-bottom:34px}
+.main h2{font-size:1.35rem;font-weight:700;margin-bottom:12px}
+.lead{font-size:1.1rem;color:var(--dr-text);max-width:62ch}
+.body{color:#cfd2d8;max-width:62ch}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:62ch}
+.list li{position:relative;padding-left:22px;color:#cfd2d8}
+.list li:before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--c,var(--dr-accent))}
+.ex{display:inline-block;margin-bottom:10px}
+
+/* panel faktów */
+.aside{position:sticky;top:calc(var(--dr-nav-h) + 16px);display:grid;gap:14px}
+@media(max-width:900px){.aside{display:contents}.facts-card{order:-1}.firmcard{order:1}}
+.card{background:var(--dr-surface);border:var(--dr-border);border-radius:var(--dr-radius-card);padding:var(--dr-card-padding)}
+.facts{margin:0;display:grid;gap:0}
+.facts div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--dr-line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{font:500 11px var(--dr-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dr-muted);padding-top:3px}
+.facts dd{margin:0;font-size:.98rem}
+.facts .catd{display:block;color:var(--dr-muted);font-size:.86rem;margin-top:2px}
+.cta-note{font-size:.88rem;color:var(--dr-muted);margin-top:10px}
+.status{border-left:2px solid var(--dr-accent);background:var(--dr-accent-soft);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px;font-size:.95rem}
+.firmcard h3{font-size:1.05rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.mono-badge{width:36px;height:36px;border-radius:10px;background:var(--dr-surface-2);border:var(--dr-border);display:grid;place-items:center;font:600 .9rem var(--dr-font-mono);color:var(--dr-accent)}
+
+/* podobne oferty (ta sama karta co na liście) */
+.sim{margin-top:34px;padding-bottom:10px}
+.sim h2{font-size:1.35rem;font-weight:700;margin-bottom:12px}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.job-wrap{container-type:inline-size}
+.job{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--dr-surface);border:var(--dr-border);border-radius:var(--dr-radius-card);padding:var(--dr-card-padding);color:inherit;text-decoration:none;font:inherit;transition:background .2s,border-color .2s}
+a.job:hover{background:var(--dr-surface-2);border-color:#4a515c}
+.job .av{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;align-self:start}
+.job .av svg{width:46px;height:46px;shape-rendering:crispEdges}
+.job h3{font-size:17px;font-weight:700;margin:0 0 2px}
+.job .sum{font-size:14px;color:#cfd2d8;margin-bottom:3px}
+.job .meta{font-size:13.5px;color:var(--dr-muted);margin-bottom:6px}
+.job .side{text-align:right;align-self:start}
+.job .when{font:500 11px var(--dr-font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dr-muted)}
+.job .when.is-new{color:var(--dr-on-accent);background:var(--dr-accent);padding:.1em .5em;border-radius:4px}
+.job .arrow{color:var(--dr-accent);font-size:20px;margin-top:6px}
+.job .chip{font-size:12px;padding:1px 8px;margin:0 4px 4px 0}
+@container (max-width:480px){.job{grid-template-columns:52px 1fr}.job .side{grid-column:2;grid-row:2;text-align:left;display:flex;gap:10px;align-items:center}.job .arrow{margin:0}.job .av{width:52px;height:52px}.job .av svg{width:38px;height:38px}}
+
+/* nie znaleziono */
+.nf{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--dr-surface);border:var(--dr-border);border-radius:var(--dr-radius-card);padding:26px;margin:34px 0}
+.nf svg{width:80px;height:80px;shape-rendering:crispEdges;flex:none}
+.nf .say{background:var(--dr-text);color:var(--dr-on-accent);border-radius:12px;padding:10px 14px;font-weight:600;max-width:46ch}
+.nf .acts{width:100%;display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+
+footer{margin-top:60px;border-top:var(--dr-border);padding:28px 0 56px;color:var(--dr-muted);font-size:.92rem}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="nav"><div class="wrap nav__in">
+  <a class="brand" href="oferty-listing.html" aria-label="DoRoboty.ai – oferty">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><line x1="16" y1="2.5" x2="16" y2="7" stroke="#EDEAE3" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="2.5" r="1.6" fill="#FFC72C"/><rect x="3.5" y="7.5" width="25" height="20" rx="6.5" fill="#1C1F24" stroke="#EDEAE3" stroke-width="2"/><rect x="9" y="14" width="5" height="4" rx="1.4" fill="#FFC72C"/><rect x="18" y="14" width="5" height="4" rx="1.4" fill="#FFC72C"/><line x1="12" y1="22.5" x2="20" y2="22.5" stroke="#EDEAE3" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>DoRoboty<i>.ai</i></span></a>
+  <nav class="nav__links" aria-label="Nawigacja"><a href="oferty-listing.html" aria-current="page">Oferty</a><a href="oferty-listing.html#pracodawcy">Dla pracodawców</a></nav>
+  <button class="btn btn--sm btn--line" type="button" data-cta>Załóż bezpłatny profil</button>
+</div></header>
+
+<main id="main"><div class="wrap" id="view"></div></main>
+
+<footer><div class="wrap"><div>Demo kursowe AI Product Heroes 3.0. Firmy i oferty są wymyślone.</div><div><span class="tag-demo">Oferta przykładowa</span></div></div></footer>
+
+<script>
+/* Wspólne dane i roboty dla listingu i strony oferty. Firmy i oferty są wymyślone (demo kursowe). */
+const G={
+ A:[".....y......",".....w......","..bbbbbbbb..",".bbbbbbbbbb.",".bddddddddb.",".bddyddyddb.",".bddddddddb.",".bbbbbbbbbb.","..bbbbbbbb..",".bbbbbbbbbb.",".bb.bbbb.bb.",".bb......bb."],
+ B:["............","..bbbbbbbb..",".bbbbbbbbbb.","wbbddddddbbw","wbbdyddydbbw","wbbddddddbbw","wbbdddyydbbw",".bbbbbbbbbb.","..bbbbbbbb..",".bbbbbbbbbb.",".bb......bb.",".bb......bb."],
+ C:[".....yyyy...",".....y......",".....w......","..bbbbbbbb..",".bbbbbbbbbb.",".bbbddddbbb.",".bbddyyddbb.",".bbbddddbbb.",".bbbbbbbbbb.","..bbbbbbbb..","...bb..bb...","...bb..bb..."]};
+const CAT={
+ build:{n:'Build',c:'#7CC8FF',r:'A',d:'Budowanie rozwiązań AI: integracje, kod, utrzymanie.'},
+ apply:{n:'Apply',c:'#FF8A6B',r:'B',d:'Stosowanie AI w pracy i zmienianie procesów.'},
+ lead: {n:'Lead', c:'#6EE0B0',r:'C',d:'Prowadzenie inicjatyw AI: priorytety, budżet, współpraca zespołów.'}};
+function rob(r,c,cls=''){const m={b:c,d:'#1C1F24',y:'#FFC72C',w:'#EDEAE3'};let o='';
+ G[r].forEach((row,y)=>{for(let x=0;x<row.length;x++)if(m[row[x]])o+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${m[row[x]]}"/>`});
+ return `<svg class="${cls}" viewBox="0 0 12 12" aria-hidden="true">${o}</svg>`}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function when(d){return d===0?'Nowa':d===1?'Wczoraj':d+' dni temu'}
+
+const FIRMY={
+ 'Studio Kwadrat':'Wymyślona firma produktowa, która tworzy narzędzia dla zespołów rekrutacyjnych.',
+ 'Nova Logistyka':'Wymyślona firma logistyczna, która wdraża asystentów AI w obsłudze klienta.',
+ 'Grupa Wiatrak':'Wymyślona grupa usługowa z oddziałami w kilku miastach.',
+ 'Pracownia Czwarta':'Wymyślona pracownia danych i uczenia maszynowego.'};
+
+// t=stanowisko, s=opis (null = brak), o=o roli (null = brak), z=zadania, w=wymagania, co=firma, city, m=tryb, l=poziom (null = brak), c=kategoria, sk=umiejętności, d=dni temu, f=wyróżnione
+const OFFERS=[
+ {t:'Senior Frontend Engineer',s:'Budujesz interfejs panelu, w którym firmy przeglądają zgłoszenia kandydatów.',o:'Dołączysz do zespołu produktowego, który rozwija panel dla rekruterów. Pracujesz blisko projektantów i osoby odpowiedzialnej za produkt.',z:['Rozwijasz widoki panelu: lista zgłoszeń, filtry, podgląd kandydata','Dbasz o wydajność i dostępność interfejsu','Współtworzysz bibliotekę komponentów'],w:['Kilka lat doświadczenia z React i TypeScript','Znajomość testowania interfejsów','Umiejętność pracy z projektantami'],co:'Studio Kwadrat',city:'Warszawa',m:'Hybrydowo',l:'Senior',c:'build',sk:['React','TypeScript'],d:0,f:1},
+ {t:'Specjalista ds. obsługi klienta z AI',s:'Wdrażasz asystentów AI u klientów B2B i uczysz ich zespoły, jak z nich korzystać.',o:'Będziesz pierwszą osobą, z którą klient rozmawia po zakupie. Pomagasz uruchomić asystenta i zebrać uwagi do dalszych zmian.',z:['Konfigurujesz asystenta AI razem z klientem','Prowadzisz krótkie szkolenia dla zespołów klienta','Zbierasz uwagi i przekazujesz je zespołowi produktowemu'],w:['Doświadczenie w obsłudze klientów firmowych','Swobodna komunikacja po polsku','Gotowość do nauki nowych narzędzi'],co:'Nova Logistyka',city:'Gdańsk',m:'Zdalnie',l:'Mid',c:'apply',sk:['Wdrożenia AI','Obsługa B2B'],d:1,f:1},
+ {t:'Head of AI Product',s:'Prowadzisz zespół ośmiu osób i ustalasz, które inicjatywy AI firma rozwija w tym roku.',o:'Obejmiesz odpowiedzialność za portfel produktów AI. Razem z zarządem ustalasz priorytety i budżet.',z:['Ustalasz roadmapę produktów AI','Prowadzisz zespół produktowy','Raportujesz wyniki do zarządu'],w:['Doświadczenie w prowadzeniu produktów i zespołów','Praktyka w pracy z zespołami technicznymi','Umiejętność priorytetyzacji przy ograniczonym budżecie'],co:'Grupa Wiatrak',city:'Kraków',m:'Biuro',l:'Lead',c:'lead',sk:['Strategia','Roadmapa'],d:2,f:1},
+ {t:'Data Engineer',s:'Budujesz potoki danych, z których model rekomendacji uczy się na codziennych zgłoszeniach.',o:'Zespół danych potrzebuje kogoś, kto uporządkuje przepływ danych od zgłoszeń do modeli.',z:['Budujesz i utrzymujesz potoki danych','Dbasz o jakość i monitoring danych','Współpracujesz z osobami budującymi modele'],w:['Dobra znajomość Pythona i SQL','Doświadczenie z orkiestracją zadań','Dbałość o dokumentację'],co:'Studio Kwadrat',city:'Warszawa',m:'Zdalnie',l:'Mid',c:'build',sk:['Python','SQL'],d:3},
+ {t:'Prompt Designer',s:'Projektujesz i testujesz polecenia dla asystentów AI używanych przez dział wsparcia.',o:'Odpowiadasz za to, jak asystent rozmawia z klientami. Testujesz polecenia na prawdziwych przypadkach i poprawiasz je.',z:['Piszesz i testujesz polecenia dla asystentów','Prowadzisz zestaw przypadków testowych','Ustalasz z zespołem wsparcia ton odpowiedzi'],w:['Doświadczenie w pisaniu treści lub projektowaniu rozmów','Systematyczne podejście do testowania','Bardzo dobra polszczyzna'],co:'Nova Logistyka',city:'Gdańsk',m:'Hybrydowo',l:'Mid',c:'apply',sk:['Prompty','Testowanie'],d:4},
+ {t:'Automation Specialist (no-code)',s:'Zamieniasz ręczne procesy w zespole sprzedaży na automatyzacje z użyciem AI.',o:'Zespół sprzedaży traci czas na powtarzalne zadania. Twoim celem jest je zautomatyzować bez pisania dużo kodu.',z:['Zbierasz opisy procesów od zespołu','Budujesz automatyzacje w narzędziach no-code','Mierzysz, ile czasu oszczędzają'],w:['Praktyka w narzędziach no-code','Umiejętność rozmowy z osobami nietechnicznymi','Chęć nauki pracy z AI'],co:'Grupa Wiatrak',city:'Kraków',m:'Zdalnie',l:'Junior',c:'apply',sk:['No-code','Procesy'],d:5},
+ {t:'Machine Learning Engineer',s:'Trenujesz i wdrażasz modele klasyfikujące zgłoszenia klientów według pilności.',o:'Pracownia rozwija modele dla kilku klientów. Szukamy osoby, która poprowadzi cały cykl od danych do wdrożenia.',z:['Trenujesz i oceniasz modele klasyfikacji','Przygotowujesz wdrożenia modeli','Opisujesz ograniczenia modeli dla klientów'],w:['Doświadczenie z PyTorch lub podobnym','Znajomość zasad MLOps','Umiejętność wyjaśniania wyników osobom nietechnicznym'],co:'Pracownia Czwarta',city:'Wrocław',m:'Hybrydowo',l:'Senior',c:'build',sk:['PyTorch','MLOps','Python'],d:5},
+ {t:'AI Product Manager',s:'Odpowiadasz za rozwój asystenta, który pomaga zespołom pisać odpowiedzi na zgłoszenia.',o:'Asystent jest już używany w dwóch zespołach. Twoim zadaniem jest ustalić, co rozwijać w następnej kolejności.',z:['Prowadzisz rozmowy z użytkownikami asystenta','Ustalasz priorytety rozwoju','Definiujesz mierniki jakości odpowiedzi'],w:['Doświadczenie w zarządzaniu produktem cyfrowym','Umiejętność analizy danych o użyciu','Praktyka współpracy z zespołem technicznym'],co:'Nova Logistyka',city:'Gdańsk',m:'Hybrydowo',l:'Senior',c:'lead',sk:['Discovery','Metryki'],d:6},
+ {t:'Customer Success Manager (AI)',s:'Prowadzisz klientów przez pierwsze 90 dni korzystania z narzędzi AI w ich firmach.',o:'Klienci kupują narzędzia AI, ale nie zawsze wiedzą, jak z nich korzystać. Pomagasz im osiągnąć pierwsze efekty.',z:['Planujesz wdrożenia z klientem','Śledzisz użycie narzędzi i reagujesz na spadki','Przygotowujesz krótkie raporty dla klienta'],w:['Doświadczenie w pracy z klientami B2B','Umiejętność czytania danych o użyciu','Dobra organizacja pracy'],co:'Studio Kwadrat',city:'Warszawa',m:'Zdalnie',l:'Mid',c:'apply',sk:['Onboarding','Raportowanie'],d:6},
+ {t:'Backend Engineer (Python)',s:'Rozwijasz usługi, które łączą asystenta AI z systemami zgłoszeń klientów.',o:'Zespół backendowy utrzymuje usługi integracyjne. Dołączysz do niego, żeby przyspieszyć rozwój nowych połączeń.',z:['Rozwijasz usługi integracyjne w Pythonie','Projektujesz API','Dbasz o testy i monitoring'],w:['Praktyka w Pythonie i FastAPI','Znajomość baz relacyjnych','Doświadczenie w pracy z API zewnętrznych systemów'],co:'Pracownia Czwarta',city:'Wrocław',m:'Zdalnie',l:'Mid',c:'build',sk:['Python','FastAPI','PostgreSQL'],d:7},
+ {t:'Senior Product Designer / AI Experience Lead — narzędzia dla zespołów operacyjnych',s:'Projektujesz doświadczenie narzędzi AI dla zespołów operacyjnych i prowadzisz trzy osoby w zespole projektowym.',o:'Narzędzia AI w firmie są używane przez zespoły operacyjne w kilku miastach. Szukamy osoby, która ustali ich wspólne doświadczenie i poprowadzi zespół projektowy.',z:['Prowadzisz badania z zespołami operacyjnymi','Rozwijasz system projektowy narzędzi AI','Prowadzisz trzy osoby w zespole projektowym'],w:['Doświadczenie w projektowaniu produktów cyfrowych','Praktyka w prowadzeniu zespołu lub mentoringu','Znajomość zasad dostępności'],co:'Grupa Wiatrak',city:'Kraków · Warszawa · Poznań (praca zdalna możliwa z całej Polski)',m:'Hybrydowo',l:'Lead',c:'lead',sk:['Figma','Research','Design system','Prototypowanie','Facilitation','Dostępność','Mentoring'],d:7},
+ {t:'Content Designer (AI)',s:null,o:null,z:['Piszesz teksty interfejsu asystenta AI','Ustalasz z zespołem ton komunikatów'],w:['Doświadczenie w pisaniu tekstów w produktach cyfrowych','Bardzo dobra polszczyzna'],co:'Nova Logistyka',city:'Gdańsk',m:'Zdalnie',l:'Mid',c:'apply',sk:['UX writing','Prompty'],d:8},
+ {t:'MLOps Engineer',s:'Dbasz o to, żeby modele trafiały na produkcję bezpiecznie i dało się je monitorować.',o:'Modele są trenowane w kilku miejscach i wdrażane ręcznie. Chcemy to ujednolicić.',z:['Budujesz proces wdrażania modeli','Wprowadzasz monitoring jakości modeli','Dokumentujesz zasady wdrożeń'],w:['Doświadczenie z Kubernetes','Znajomość narzędzi do śledzenia eksperymentów','Praktyka w automatyzacji wdrożeń'],co:'Studio Kwadrat',city:'Warszawa',m:'Hybrydowo',l:'Senior',c:'build',sk:['Kubernetes','MLflow'],d:9},
+ {t:'Trener wdrożeń AI',s:'Prowadzisz warsztaty dla zespołów, które zaczynają pracę z asystentami AI.',o:'Firma wdraża asystentów AI w kolejnych działach. Potrzebujemy osoby, która nauczy zespoły z nich korzystać.',z:['Prowadzisz warsztaty stacjonarne','Przygotowujesz materiały szkoleniowe','Zbierasz pytania uczestników i przekazujesz je dalej'],w:['Doświadczenie w prowadzeniu szkoleń','Swobodne wystąpienia przed grupą','Zainteresowanie narzędziami AI'],co:'Grupa Wiatrak',city:'Kraków',m:'Biuro',l:'Mid',c:'apply',sk:['Szkolenia','Facilitation'],d:10},
+ {t:'Head of Data',s:'Budujesz zespół danych i ustalasz, jak firma korzysta z modeli na własnych danych.',o:'Dane są rozproszone w kilku zespołach. Poprowadzisz ich uporządkowanie i zbudujesz zespół.',z:['Budujesz zespół danych','Ustalasz zasady dostępu i jakości danych','Wybierasz priorytetowe zastosowania modeli'],w:['Doświadczenie w prowadzeniu zespołów danych','Znajomość zasad zarządzania danymi','Umiejętność rozmowy z zarządem'],co:'Pracownia Czwarta',city:'Wrocław',m:'Hybrydowo',l:'Lead',c:'lead',sk:['Zarządzanie','Dane'],d:11},
+ {t:'Analityk procesów z AI',s:'Mapujesz procesy w firmie i wskazujesz, które da się przyspieszyć z użyciem AI.',o:'Zaczynasz od rozmów z zespołami, potem opisujesz procesy i wskazujesz miejsca na automatyzację.',z:['Rozmawiasz z zespołami o ich procesach','Opisujesz procesy w notacji BPMN','Przygotowujesz rekomendacje automatyzacji'],w:['Umiejętność opisywania procesów','Dobra znajomość Excela','Ciekawość wobec narzędzi AI'],co:'Nova Logistyka',city:'Gdańsk',m:'Hybrydowo',l:'Junior',c:'apply',sk:['BPMN','Excel'],d:12},
+ {t:'AI Team Lead',s:'Prowadzisz sześć osób, które wdrażają rozwiązania AI w produktach firmy.',o:'Zespół rośnie i potrzebuje osoby, która ustali sposób pracy i będzie wspierać rozwój ludzi.',z:['Planujesz pracę zespołu','Prowadzisz rozmowy rozwojowe','Ustalasz z produktem zakres wdrożeń'],w:['Doświadczenie w prowadzeniu zespołu technicznego','Praktyka w planowaniu pracy','Umiejętność udzielania informacji zwrotnej'],co:'Studio Kwadrat',city:'Warszawa',m:'Biuro',l:'Lead',c:'lead',sk:['People management','Planowanie'],d:13},
+ {t:'Full-stack Developer',s:'Rozwijasz portal ofert pracy, od bazy danych po interfejs.',o:'Mały zespół odpowiada za cały portal. Pracujesz nad funkcjami od pomysłu do wdrożenia.',z:['Rozwijasz funkcje portalu','Dbasz o bazę danych i API','Wdrażasz zmiany na środowisko produkcyjne'],w:['Praktyka w Node.js i React','Samodzielność w pracy','Dbałość o jakość kodu'],co:'Grupa Wiatrak',city:'Kraków',m:'Zdalnie',l:null,c:'build',sk:['Node.js','React'],d:14},
+ {t:'Specjalista ds. jakości odpowiedzi AI',s:'Oceniasz odpowiedzi asystenta i zgłaszasz błędy zespołowi produktowemu.',o:'Co tydzień przeglądasz próbkę odpowiedzi asystenta i opisujesz, co poszło źle.',z:['Oceniasz odpowiedzi według ustalonych kryteriów','Zgłaszasz błędy i przykłady','Przygotowujesz tygodniowe podsumowania'],w:['Bardzo dobra polszczyzna','Uważność na szczegóły','Cierpliwość w pracy z powtarzalnymi zadaniami'],co:'Pracownia Czwarta',city:'Wrocław',m:'Zdalnie',l:'Junior',c:'apply',sk:['Ocena jakości','Język polski'],d:15},
+ {t:'Dyrektor ds. transformacji AI',s:'Odpowiadasz za program wdrożeń AI w całej firmie i raportujesz do zarządu.',o:'Firma uruchamia wieloletni program wdrożeń AI. Poprowadzisz go od planu do pierwszych wyników.',z:['Ustalasz plan programu i jego budżet','Koordynujesz zespoły w kilku działach','Raportujesz postępy do zarządu'],w:['Doświadczenie w prowadzeniu dużych programów zmian','Znajomość pracy zarządów','Zrozumienie ograniczeń narzędzi AI'],co:'Nova Logistyka',city:'Gdańsk',m:'Biuro',l:'Lead',c:'lead',sk:['Transformacja','Budżet'],d:17},
+ {t:'Inżynier integracji API',s:'Łączysz asystenta AI z zewnętrznymi systemami klientów przez API.',o:'Każdy klient ma inne systemy. Tworzysz połączenia, które pozwalają asystentowi z nich korzystać.',z:['Budujesz integracje przez API','Opisujesz je dla zespołów klientów','Rozwiązujesz zgłoszone problemy z połączeniami'],w:['Praktyka w pracy z REST i webhookami','Umiejętność czytania cudzej dokumentacji','Dobra komunikacja z klientem'],co:'Studio Kwadrat',city:'Warszawa',m:'Hybrydowo',l:'Mid',c:'build',sk:['REST','Webhooki'],d:18},
+ {t:'Kierownik wdrożeń AI',s:'Planujesz i nadzorujesz wdrożenia AI u klientów od kontraktu do uruchomienia.',o:'Prowadzisz kilka wdrożeń naraz i pilnujesz, żeby klient dostał to, co ustalono.',z:['Planujesz harmonogramy wdrożeń','Koordynujesz zespoły techniczne i wsparcie','Raportujesz stan wdrożeń klientowi'],w:['Doświadczenie w prowadzeniu projektów wdrożeniowych','Dobra komunikacja z klientem','Umiejętność pracy z kilkoma projektami naraz'],co:'Grupa Wiatrak',city:'Kraków',m:'Hybrydowo',l:'Senior',c:'lead',sk:['Wdrożenia','Klient'],d:20},
+ {t:'Asystent ds. automatyzacji',s:'Pomagasz zespołowi tworzyć i utrzymywać proste automatyzacje w narzędziach no-code.',o:'To dobre miejsce na pierwszą pracę z automatyzacjami. Uczysz się od doświadczonego zespołu.',z:['Tworzysz proste automatyzacje według opisu','Utrzymujesz istniejące scenariusze','Zgłaszasz pomysły na kolejne usprawnienia'],w:['Chęć nauki narzędzi no-code','Uważność na szczegóły','Podstawy pracy w arkuszach'],co:'Nova Logistyka',city:'Gdańsk',m:'Zdalnie',l:'Junior',c:'apply',sk:['No-code','Zapier'],d:22},
+ {t:'Data Scientist',s:'Analizujesz dane z zgłoszeń i budujesz modele przewidujące czas odpowiedzi.',o:'Zespół chce przewidywać, które zgłoszenia zajmą najwięcej czasu, żeby lepiej planować pracę.',z:['Analizujesz dane ze zgłoszeń','Budujesz i oceniasz modele prognozy','Prezentujesz wnioski zespołowi wsparcia'],w:['Dobra znajomość Pythona i statystyki','Doświadczenie w pracy z danymi tekstowymi','Umiejętność prezentowania wyników'],co:'Pracownia Czwarta',city:'Wrocław',m:'Zdalnie',l:'Mid',c:'build',sk:['Python','Statystyka'],d:24}
+];
+
+const $=id=>document.getElementById(id);
+const LIST='oferty-listing.html';
+function metaShort(o){return esc(o.co)+' · '+esc(o.city)}
+function metaOf(o){return [o.co,o.city,o.m,o.l||'Poziom nieokreślony'].map(esc).join(' · ')}
+function summ(o){return o.s?esc(o.s):'<span class="gap">Brak opisu oferty.</span>'}
+function pillCat(o){const c=CAT[o.c];return `<span class="pill" style="color:${c.c};border-color:${c.c}88">${c.n}</span>`}
+function chipsMini(o,max=3){const sh=o.sk.slice(0,max),rest=o.sk.length-sh.length;return pillCat(o)+' '+sh.map(s=>`<span class="chip">${esc(s)}</span>`).join('')+(rest>0?`<span class="chip" style="color:var(--dr-muted)">+${rest}</span>`:'')}
+function simRow(o,idx){const c=CAT[o.c];
+  return `<li class="job-wrap"><a class="job" href="#${idx}" aria-label="${esc(o.t)}, otwórz ofertę"><div class="av" style="background:${c.c}24">${rob(c.r,c.c)}</div>
+  <div><h3>${esc(o.t)}</h3><div class="sum">${summ(o)}</div><div class="meta">${metaOf(o)}</div>${chipsMini(o)}</div>
+  <div class="side"><div class="when${o.d===0?' is-new':''}">${when(o.d)}</div><div class="arrow" aria-hidden="true">→</div></div></a></li>`}
+function list(items,c){return items&&items.length?`<ul class="list" style="--c:${c}">${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="gap">Brak informacji w tej ofercie.</p>'}
+
+function render(){
+  const raw=location.hash.replace('#','');
+  const id=/^\d+$/.test(raw)?+raw:-1;
+  const o=OFFERS[id];
+  const v=$('view');
+  if(!o){
+    document.title='Nie znaleziono oferty – DoRoboty.ai';
+    v.innerHTML=`<nav class="crumbs" aria-label="Okruszki"><a href="${LIST}">Oferty</a><span aria-hidden="true">/</span><span aria-current="page">Nie znaleziono</span></nav>
+    <div class="nf" role="alert">${rob('A','#EDEAE3')}<div class="say">Nie ma takiej oferty. Mogła wygasnąć albo adres jest nieprawidłowy.</div><div class="acts"><a class="btn" href="${LIST}">← Wszystkie oferty</a></div></div>`;
+    return;
+  }
+  const c=CAT[o.c];
+  document.title=o.t+' – '+o.co+' – DoRoboty.ai';
+  // podobne: ta sama kategoria, bez tej oferty, najpierw wspólne umiejętności, potem najnowsze
+  const sim=OFFERS.map((x,i)=>[x,i]).filter(([x,i])=>i!==id&&x.c===o.c)
+    .map(([x,i])=>[x,i,x.sk.filter(s=>o.sk.includes(s)).length])
+    .sort((a,b)=>b[2]-a[2]||a[0].d-b[0].d).slice(0,3);
+  v.innerHTML=`
+  <nav class="crumbs" aria-label="Okruszki"><a href="${LIST}">Oferty</a><span aria-hidden="true">/</span><a href="${LIST}">${c.n}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(o.t.length>46?o.t.slice(0,46)+'…':o.t)}</span></nav>
+  <header class="hero">
+    <div class="av" style="background:${c.c}24">${rob(c.r,c.c)}</div>
+    <div>
+      <div class="pills">${o.d===0?'<span class="pill pill--new">Nowa</span>':`<span class="pill pill--when">${when(o.d)}</span>`}${o.f?'<span class="pill pill--feat">Wyróżnione</span>':''}${pillCat(o)}</div>
+      <h1>${esc(o.t)}</h1>
+      <p class="firm"><b>${esc(o.co)}</b> · ${esc(o.city)}</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <article class="main" aria-label="Treść oferty">
+      <section aria-labelledby="h-rola">
+        <span class="tag-demo ex">Treść przykładowa</span>
+        <h2 id="h-rola">O roli</h2>
+        <p class="lead">${summ(o)}</p>
+        ${o.o?`<p class="body" style="margin-top:12px">${esc(o.o)}</p>`:''}
+      </section>
+      <section aria-labelledby="h-zad"><h2 id="h-zad">Czym się zajmiesz</h2>${list(o.z,c.c)}</section>
+      <section aria-labelledby="h-wym"><h2 id="h-wym">Czego szukamy</h2>${list(o.w,c.c)}</section>
+      <section aria-labelledby="h-sk"><h2 id="h-sk">Umiejętności</h2><div>${o.sk.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div></section>
+    </article>
+
+    <aside class="aside" aria-label="Fakty o ofercie i akcja">
+      <div class="card facts-card">
+        <dl class="facts">
+          <div><dt>Firma</dt><dd>${esc(o.co)}</dd></div>
+          <div><dt>Lokalizacja</dt><dd>${esc(o.city)}</dd></div>
+          <div><dt>Tryb pracy</dt><dd>${esc(o.m)}</dd></div>
+          <div><dt>Poziom</dt><dd>${o.l?esc(o.l):'<span class="gap">Nieokreślony</span>'}</dd></div>
+          <div><dt>Kategoria</dt><dd><span style="color:${c.c};font-weight:600">${c.n}</span><span class="catd">${c.d}</span></dd></div>
+          <div><dt>Opublikowano</dt><dd>${when(o.d)}</dd></div>
+          <div><dt>Wynagrodzenie</dt><dd><span class="gap">Nie podano</span></dd></div>
+        </dl>
+        <button class="btn btn--block" type="button" data-cta style="margin-top:14px">Załóż bezpłatny profil <span aria-hidden="true">→</span></button>
+        <p class="cta-note">Żeby aplikować, potrzebujesz profilu kandydata. To demo, więc aplikacja nie jest podłączona.</p>
+        <div class="status" id="status" role="status" hidden>Demo – rejestracja nie jest podłączona. Twoje dane nigdzie nie trafiły.</div>
+      </div>
+      <div class="card firmcard">
+        <h3><span class="mono-badge" aria-hidden="true">${esc(o.co.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>${esc(o.co)}</h3>
+        <p class="muted" style="font-size:.95rem">${esc(FIRMY[o.co]||'Brak opisu firmy.')}</p>
+      </div>
+    </aside>
+  </div>
+
+  ${sim.length?`<section class="sim" aria-labelledby="h-sim"><h2 id="h-sim">Podobne oferty w kategorii ${c.n}</h2><ul class="rows">${sim.map(([x,i])=>simRow(x,i)).join('')}</ul></section>`:''}`;
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-cta]')){let s=$('status');
+  if(!s){s=document.createElement('div');s.id='status';s.className='status';s.setAttribute('role','status');s.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:auto;background:#2A2F37;z-index:30';s.textContent='Demo – rejestracja nie jest podłączona. Twoje dane nigdzie nie trafiły.';document.body.appendChild(s);setTimeout(()=>s.remove(),4000)}
+  else{s.hidden=false;s.scrollIntoView({block:'nearest'})}}});
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>

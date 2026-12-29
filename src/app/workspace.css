@@ -118,6 +118,9 @@ a {
   border-radius: var(--gui-radius-s);
   font-weight: 600;
 }
+.workspace-label div {
+  line-height: 1.4;
+}
 .workspace-label strong {
   display: block;
   font-size: var(--gui-text-xs);

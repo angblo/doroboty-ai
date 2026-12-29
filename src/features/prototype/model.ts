@@ -1,6 +1,8 @@
 import { z } from "zod";
 import marketplace from "./data/marketplace.json" with { type: "json" };
 import people from "./data/people.json" with { type: "json" };
+import pipeline from "./data/pipeline.json" with { type: "json" };
+import cards from "./data/cards.json" with { type: "json" };
 import type { JobWithCompany } from "@/features/jobs/types";
 
 const id = z
@@ -65,6 +67,50 @@ export const profileSchema = z.object({
   bio: text,
   location: shortText,
 });
+export const cardStatuses = ["complete", "incomplete", "none"] as const;
+export type CardStatus = (typeof cardStatuses)[number];
+export const cardStatusLabels: Record<CardStatus, string> = {
+  complete: "Karta kompletna",
+  incomplete: "Karta niepełna",
+  none: "Brak karty",
+};
+export const cardAreas = ["scope", "decisions", "aiRole", "worked", "failed"] as const;
+export type CardArea = (typeof cardAreas)[number];
+export const cardAreaLabels: Record<CardArea, string> = {
+  scope: "Zakres własny",
+  decisions: "Podjęte decyzje",
+  aiRole: "Rola AI",
+  worked: "Co się udało",
+  failed: "Co się nie udało",
+};
+/** Karta projektu: pięć obszarów odpowiedzi kandydata; pusty tekst oznacza „nie podano”. */
+export const cardSchema = z.object({
+  id,
+  project: shortText,
+  scope: text,
+  decisions: text,
+  aiRole: text,
+  worked: text,
+  failed: text,
+});
+export type Card = z.infer<typeof cardSchema>;
+/** Jedna odpowiedź kandydata w czacie tworzącym kartę; `followUp` oznacza odpowiedź na dopytanie. */
+export const chatKeys = ["project", ...cardAreas] as const;
+export const turnSchema = z.object({
+  key: z.enum(chatKeys),
+  followUp: z.boolean(),
+  answer: text,
+  /** Pytanie, które asystent zadał (dopasowane do odpowiedzi kandydata); brak w starszych szkicach. */
+  question: text.optional(),
+});
+export type Turn = z.infer<typeof turnSchema>;
+export function missingCardAreas(card: Card): CardArea[] {
+  return cardAreas.filter((area) => !card[area].trim());
+}
+export function cardStatusOf(cards: Card[]): CardStatus {
+  if (!cards.length) return "none";
+  return cards.every((card) => missingCardAreas(card).length === 0) ? "complete" : "incomplete";
+}
 const personSchema = profileSchema.extend({
   id,
   role: z.enum(["candidate", "employer", "operator"]),
@@ -72,6 +118,9 @@ const personSchema = profileSchema.extend({
   cv: text,
   exampleScore: z.number().int().min(0).max(100),
   exampleSummary: text,
+  demo: z.boolean().optional(),
+  cards: z.array(cardSchema).max(20).default([]),
+  cardDraft: z.object({ turns: z.array(turnSchema).max(30) }).optional(),
 });
 export const stages = [
   "submitted",
@@ -104,6 +153,14 @@ export const nextStages: Record<Stage, Stage[]> = {
   withdrawn: [],
   hired: [],
 };
+/** Odpowiedź rekrutera po rozmowie: czy karta projektu zgadzała się z tym, co usłyszał. */
+export const cardMatchValues = ["yes", "partly", "no"] as const;
+export type CardMatch = (typeof cardMatchValues)[number];
+export const cardMatchLabels: Record<CardMatch, string> = {
+  yes: "Tak",
+  partly: "Częściowo",
+  no: "Nie",
+};
 const applicationSchema = z.object({
   id,
   candidateId: id,
@@ -118,6 +175,8 @@ const applicationSchema = z.object({
   score: z.number().int().min(0).max(100),
   summary: text,
   stage: z.enum(stages),
+  cardIds: z.array(id).max(10).default([]),
+  cardMatch: z.enum(cardMatchValues).optional(),
   events: z
     .array(z.object({ stage: z.enum(stages), at: z.iso.datetime(), note: text }))
     .min(1)
@@ -170,6 +229,12 @@ export const stateSchema = z
       )
         problem("Invalid application reference");
       keys.add(key);
+      const owned = s.people.find((x) => x.id === a.candidateId)?.cards ?? [];
+      if (
+        new Set(a.cardIds).size !== a.cardIds.length ||
+        a.cardIds.some((cardId) => !owned.some((card) => card.id === cardId))
+      )
+        problem("Invalid project card");
       if (a.events[0]?.stage !== "submitted" || a.events.at(-1)?.stage !== a.stage)
         problem("Invalid application history");
       for (let i = 1; i < a.events.length; i++) {
@@ -209,9 +274,15 @@ export type Action =
       generated: string;
       answer: string;
       consent: boolean;
+      cardIds?: string[];
     }
   | { type: "stage"; applicationId: string; stage: Stage; note: string }
   | { type: "withdraw"; applicationId: string }
+  | { type: "card_draft"; turns: Turn[] }
+  | { type: "card_discard" }
+  | { type: "card_update"; card: Card }
+  | { type: "card_match"; applicationId: string; value: CardMatch }
+  | { type: "card_publish"; card: Omit<Card, "id"> }
   | { type: "publish"; job: z.infer<typeof jobSchema> }
   | { type: "company"; name: string; description: string };
 
@@ -220,7 +291,10 @@ export function initialState(): State {
     version: 1,
     activePersonId: null,
     ...marketplace,
-    people,
+    people: people.map((person) => ({
+      ...person,
+      cards: (cards as Record<string, unknown[]>)[person.id] ?? [],
+    })),
     applications: [],
     saved: [],
     drafts: [],
@@ -242,9 +316,64 @@ export function initialState(): State {
     score: bob.exampleScore,
     summary: bob.exampleSummary,
     stage: "submitted",
+    cardIds: [],
     events: [{ stage: "submitted", at: "2026-11-02T09:00:00.000Z", note: "" }],
   });
+  // Przykładowi kandydaci rekrutera: wiele ofert, kategorii i etapów (scenariusz, nie dane rzeczywiste).
+  const DAY = 86_400_000;
+  for (const item of pipeline) {
+    const person = state.people.find((x) => x.id === item.candidateId)!;
+    const target = state.jobs.find((x) => x.id === item.jobId)!;
+    const events = item.path.map((stage, index) => ({
+      stage: stage as Stage,
+      at: new Date(Date.parse(item.submittedAt) + index * 2 * DAY).toISOString(),
+      note: "",
+    }));
+    state.applications.push({
+      id: `application-${person.id.replace("candidate-", "")}-${target.slug}`,
+      candidateId: person.id,
+      jobId: target.id,
+      companyId: target.companyId,
+      jobTitle: target.title,
+      candidateName: person.name,
+      cv: person.cv,
+      answer: item.answer,
+      sourceNotes: "",
+      generatedAnswer: "",
+      score: person.exampleScore,
+      summary: person.exampleSummary,
+      stage: events.at(-1)!.stage,
+      cardIds: item.cardIds,
+      events,
+    });
+  }
   return stateSchema.parse(state);
+}
+/** Karty kandydata dołączone do zgłoszenia (kolejność jak w zgłoszeniu). */
+export function attachedCards(state: State, application: Application): Card[] {
+  const owner = state.people.find((x) => x.id === application.candidateId);
+  return application.cardIds.flatMap(
+    (cardId) => owner?.cards.find((card) => card.id === cardId) ?? [],
+  );
+}
+/** Projekty z profilu kandydata; dołączone do zgłoszenia najpierw. */
+export function profileProjects(state: State, application: Application) {
+  const owner = state.people.find((x) => x.id === application.candidateId);
+  const projects = (owner?.cards ?? []).map((card) => ({
+    card,
+    attached: application.cardIds.includes(card.id),
+  }));
+  return [...projects.filter((x) => x.attached), ...projects.filter((x) => !x.attached)];
+}
+/** Pytanie „czy karta zgadzała się z rozmową” ma sens po pierwszej rozmowie i tylko z dołączoną kartą. */
+export function canAskCardMatch(state: State, application: Application) {
+  return (
+    application.events.some((x) => x.stage === "first_conversation_held") &&
+    attachedCards(state, application).length > 0
+  );
+}
+export function applicationCardStatus(state: State, application: Application): CardStatus {
+  return cardStatusOf(attachedCards(state, application));
 }
 export function publishedJobs(state: State): JobWithCompany[] {
   return state.jobs
@@ -313,10 +442,31 @@ export function transition(
         score: p.exampleScore,
         summary: p.exampleSummary,
         stage: "submitted",
+        cardIds: action.cardIds ?? [],
         events: [{ stage: "submitted", at: now, note: "" }],
       }),
     );
     s.drafts = s.drafts.filter((x) => !(x.candidateId === p.id && x.jobId === job.id));
+  } else if (action.type === "card_draft") {
+    candidate().cardDraft = { turns: z.array(turnSchema).max(30).parse(action.turns) };
+  } else if (action.type === "card_discard") {
+    delete candidate().cardDraft;
+  } else if (action.type === "card_match") {
+    const p = employer();
+    const application = s.applications.find((x) => x.id === action.applicationId);
+    if (!application || application.companyId !== p.companyId) fail("Nie znaleziono aplikacji.");
+    if (!canAskCardMatch(s, application!)) fail("Pytanie jest dostępne po pierwszej rozmowie.");
+    application!.cardMatch = z.enum(cardMatchValues).parse(action.value);
+  } else if (action.type === "card_update") {
+    const p = candidate();
+    const index = p.cards.findIndex((x) => x.id === action.card.id);
+    if (index < 0) fail("Nie znaleziono projektu.");
+    p.cards[index] = cardSchema.parse(action.card);
+  } else if (action.type === "card_publish") {
+    const p = candidate();
+    if (p.cards.length >= 20) fail("Masz już maksymalną liczbę projektów.");
+    p.cards.push(cardSchema.parse({ ...action.card, id: `card-${newId}` }));
+    delete p.cardDraft;
   } else if (action.type === "stage" || action.type === "withdraw") {
     const application = s.applications.find((x) => x.id === action.applicationId);
     if (!application) return fail("Nie znaleziono aplikacji.");

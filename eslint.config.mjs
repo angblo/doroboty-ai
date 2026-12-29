@@ -10,7 +10,7 @@ export default tseslint.config(
       "playwright-report*/**",
       "test-results/**",
       "artifacts/**",
-      "docs/design-system/agent-kit/**",
+      "docs/design-system/**",
     ],
   },
   js.configs.recommended,

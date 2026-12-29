@@ -7,7 +7,7 @@ import { usePrototype } from "./store";
 import { publishedJobs } from "./model";
 import { cn } from "@/lib/utils";
 
-import peopleArt from "../../../docs/design-system/agent-kit/assets/people.png";
+import { RobotArt } from "@/components/robot-art";
 
 const categories = [
   {
@@ -40,7 +40,8 @@ export default function HomePage() {
               Dobra robota. Z AI w środku.
             </Badge>
             <h1 className="mt-6 max-w-4xl text-5xl leading-[var(--gui-leading-xxl)] font-semibold tracking-[var(--gui-tracking-xs)] sm:text-6xl lg:text-7xl">
-              Praca dla ludzi, którzy dowożą z AI.
+              Praca dla ludzi, którzy{" "}
+              <span className="text-[var(--gui-color-1)]">dowożą z AI.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
               Wyselekcjonowane role, w których AI jest częścią odpowiedzialności, decyzji i wyniku
@@ -58,14 +59,15 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <img className="people-art" src={peopleArt} alt="Dwie osoby pracujące razem z laptopem" />
+          <RobotArt
+            className="people-art"
+            label="Roboty DoRoboty.ai w kategoriach Build, Apply i Lead"
+          />
         </div>
       </section>
 
       <section className="mx-auto max-w-[1360px] px-5 py-16 lg:px-8 lg:py-20">
-        <p className="text-xs font-medium tracking-[var(--gui-tracking-xl)] text-muted-foreground">
-          Trzy sposoby pracy z AI
-        </p>
+        <p className="dr-kicker">Trzy sposoby pracy z AI</p>
         <h2 className="mt-3 text-3xl font-semibold tracking-[var(--gui-tracking-s)] sm:text-4xl">
           Build. Apply. Lead.
         </h2>
@@ -92,9 +94,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1360px] px-5 py-16 lg:px-8 lg:py-20">
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div>
-              <p className="text-xs font-medium tracking-[var(--gui-tracking-xl)] text-muted-foreground">
-                Aktualne role
-              </p>
+              <p className="dr-kicker">Aktualne role</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-[var(--gui-tracking-s)] sm:text-4xl">
                 Najnowsze oferty
               </h2>

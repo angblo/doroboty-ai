@@ -1,18 +1,19 @@
-/* Poster People host adaptation. Reference kit remains immutable. */
+/* Host token layer: DoRoboty.ai design system (docs/design-system), dark theme only.
+   Variable names (--gui-*) are kept so existing components follow; values come from the design system. */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --theme-name: "Poster People";
+  --theme-name: "DoRoboty.ai";
   --theme-icon-family: "Lucide";
   --theme-icon-style: "outlined";
   --icon-light-display: none;
   --icon-regular-display: inline;
   --icon-bold-display: none;
 
-  --gui-font-brand: "Geist Serif", Georgia, serif;
-  --gui-font-ui: Arial, Helvetica, system-ui, sans-serif;
-  --gui-font-editorial: "Geist Serif", Georgia, serif;
-  --gui-font-data: Arial, Helvetica, system-ui, sans-serif;
+  --gui-font-brand: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gui-font-ui: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gui-font-editorial: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gui-font-data: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --font-ui: var(--gui-font-ui);
   --font-brand: var(--gui-font-brand);
   --font-editorial: var(--gui-font-editorial);
@@ -20,9 +21,9 @@
   --weight-ui-regular: 400;
   --weight-ui-medium: 500;
   --weight-ui-heavy: 600;
-  --weight-brand-regular: 400;
-  --weight-brand-medium: 400;
-  --weight-brand-heavy: 400;
+  --weight-brand-regular: 700;
+  --weight-brand-medium: 700;
+  --weight-brand-heavy: 700;
   --weight-editorial-regular: 400;
   --weight-editorial-medium: 500;
   --weight-editorial-heavy: 600;
@@ -53,188 +54,123 @@
   --gui-leading-xxs: 15px;
   --gui-text-xs: 13px;
   --gui-leading-xs: 17px;
-  --gui-text-s: 15px;
-  --gui-leading-s: 21px;
-  --gui-text-m: 17px;
-  --gui-leading-m: 26px;
+  --gui-text-s: 16px;
+  --gui-leading-s: 24px;
+  --gui-text-m: 18px;
+  --gui-leading-m: 27px;
   --gui-text-l: 26px;
   --gui-leading-l: 34px;
   --gui-text-xl: 39px;
   --gui-leading-xl: 43px;
   --gui-text-xxl: 52px;
   --gui-leading-xxl: 56px;
-  --gui-tracking-xs: -0.02em;
-  --gui-tracking-s: -0.01em;
+  --gui-tracking-xs: -0.025em;
+  --gui-tracking-s: -0.02em;
   --gui-tracking-m: 0;
   --gui-tracking-l: 0.01em;
   --gui-tracking-xl: 0.02em;
 
   --gui-radius-zero: 0;
-  --gui-radius-xs: 5px;
-  --gui-radius-s: 18px;
-  --gui-radius-m: 24px;
-  --gui-radius-l: 24px;
-  --gui-radius-xl: 24px;
+  --gui-radius-xs: 6px;
+  --gui-radius-s: 10px;
+  --gui-radius-m: 14px;
+  --gui-radius-l: 18px;
+  --gui-radius-xl: 18px;
   --gui-radius-full: 9999px;
   --radius: var(--gui-radius-s);
 
-  --gui-neutral-1: #ffffff;
-  --gui-neutral-1-transparent: #ffffff33;
-  --gui-neutral-2: #ffffff;
-  --gui-neutral-2-transparent: #fbfbfb33;
-  --gui-neutral-3: #f4f4f0;
-  --gui-neutral-3-transparent: #f4f4f433;
-  --gui-neutral-4: #d8d5d1;
-  --gui-neutral-4-transparent: #e7e7e733;
-  --gui-neutral-5: #cdcdcd;
-  --gui-neutral-5-transparent: #cdcdcd33;
-  --gui-neutral-6: #a1a1a1;
-  --gui-neutral-6-transparent: #a1a1a133;
-  --gui-neutral-7: #7d7d7d;
-  --gui-neutral-7-transparent: #7d7d7d33;
-  --gui-neutral-8: #5e5a5c;
-  --gui-neutral-8-transparent: #55555533;
-  --gui-neutral-9: #333333;
-  --gui-neutral-9-transparent: #33333333;
-  --gui-neutral-10: #181818;
-  --gui-color-1: #ff90e8;
-  --gui-color-2: #181818;
-  --gui-color-2-transparent: #085e5533;
-  --gui-color-3: #ffe45b;
-  --gui-color-3-transparent: #ffed9b33;
-  --gui-color-4: #ffb5aa;
-  --gui-color-4-transparent: #ffb5aa33;
-  /* Noninteractive Match Score facts: red → orange → yellow → vivid green. */
+  /* Neutral scale is INVERTED for the dark theme: 1 = surface … 10 = text. */
+  --gui-neutral-1: #2a2f37;
+  --gui-neutral-1-transparent: #2a2f3733;
+  --gui-neutral-2: #2a2f37;
+  --gui-neutral-2-transparent: #30363f33;
+  --gui-neutral-3: #22262c;
+  --gui-neutral-3-transparent: #22262c33;
+  --gui-neutral-4: #30363f;
+  --gui-neutral-4-transparent: #30363f33;
+  --gui-neutral-5: #3a404a;
+  --gui-neutral-5-transparent: #3a404a33;
+  --gui-neutral-6: #4b5260;
+  --gui-neutral-6-transparent: #4b526033;
+  --gui-neutral-7: #7b828d;
+  --gui-neutral-7-transparent: #7b828d33;
+  --gui-neutral-8: #a2a8b1;
+  --gui-neutral-8-transparent: #a2a8b133;
+  --gui-neutral-9: #cfd2d8;
+  --gui-neutral-9-transparent: #cfd2d833;
+  --gui-neutral-10: #edeae3;
+  /* Yellow #FFC72C is the only interface colour. */
+  --gui-color-1: #ffc72c;
+  --gui-color-2: #edeae3;
+  --gui-color-2-transparent: #edeae333;
+  --gui-color-3: #ffd45c;
+  --gui-color-3-transparent: #ffd45c33;
+  --gui-color-4: #ff8a6b;
+  --gui-color-4-transparent: #ff8a6b33;
+  /* Match Score scale (design system --dr-score-*): only for the Match Score indicator. */
   --gui-match-red: #ff6b79;
   --gui-match-orange: #ffb15c;
   --gui-match-yellow: #ffe45b;
   --gui-match-green: #00c853;
-  --gui-success: #00906c;
-  --gui-warning: #ffea00;
-  --gui-warning-transparent: #ffea0033;
-  --gui-error: #fc032d;
-  --gui-neutral-10-transparent: #00000033;
-  --gui-backdrop: #18181899;
-  --gui-color-1-transparent: #ffe0f7;
-  --gui-success-transparent: #00906c33;
-  --gui-error-transparent: #fc032d33;
+  --gui-success: #6ee0b0;
+  --gui-warning: #ffc72c;
+  --gui-warning-transparent: #ffc72c33;
+  --gui-error: #ff8a6b;
+  --gui-neutral-10-transparent: #edeae333;
+  --gui-backdrop: #0e1013b8;
+  --gui-color-1-transparent: #ffc72c24;
+  --gui-success-transparent: #6ee0b033;
+  --gui-error-transparent: #ff8a6b1a;
+  /* Category colours: illustrations, filter dots and category markers ONLY. */
+  --gui-cat-build: #7cc8ff;
+  --gui-cat-apply: #ff8a6b;
+  --gui-cat-lead: #6ee0b0;
+  --gui-dots: radial-gradient(rgba(166, 173, 184, 0.1) 1.2px, transparent 1.5px);
 
-  --gui-canvas: #f4f4f0;
+  --gui-canvas: #1c1f24;
   --gui-surface: var(--gui-neutral-2);
   --gui-surface-muted: var(--gui-neutral-3);
   --gui-text: var(--gui-neutral-10);
-  --gui-text-muted: #5e5a5c;
+  --gui-text-muted: #a2a8b1;
   --gui-text-muted-accessible: var(--gui-neutral-8);
-  --gui-edge: #181818;
+  --gui-edge: #3a404a;
   --gui-accent: var(--gui-color-1);
-  --gui-accent-text: #181818;
-  /* Dark labels on pink actions. */
-  --gui-accent-text-accessible: var(--gui-neutral-10);
+  --gui-accent-text: #1c1f24;
+  /* Dark labels on yellow actions. */
+  --gui-accent-text-accessible: #1c1f24;
   --gui-danger: var(--gui-error);
-  --gui-focus: #181818;
-  --gui-link: var(--gui-color-2);
-  --gui-control: #ffffff;
-  --gui-control-hover: var(--gui-neutral-4);
-  --gui-control-disabled: var(--gui-neutral-3);
-  --gui-control-readonly: var(--gui-neutral-2);
+  --gui-focus: #ffc72c;
+  --gui-link: #ffc72c;
+  --gui-control: #1c1f24;
+  --gui-control-hover: #30363f;
+  --gui-control-disabled: #22262c;
+  --gui-control-readonly: #22262c;
 
   --gui-shadow-none: none;
   --gui-shadow-s: 0 2px 4px 0 #00000000;
-  --gui-shadow-m: inset 0 0 0 1px #181818;
-  --gui-shadow-l: 0 16px 48px 0 #00000000;
-  /* Visible ink contours; no offset shadows. */
-  --gui-edge-shadow: inset 0 0 0 1px #181818;
+  --gui-shadow-m: inset 0 0 0 1px #3a404a;
+  --gui-shadow-l: 0 24px 64px -16px #00000099;
+  /* 1px graphite contours; no offset shadows. */
+  --gui-edge-shadow: inset 0 0 0 1px #3a404a;
   --gui-divider-top-shadow: inset 0 1px var(--gui-edge);
   --gui-divider-bottom-shadow: inset 0 -1px var(--gui-edge);
   --gui-divider-inline-end-shadow: inset -1px 0 var(--gui-edge);
   --gui-accent-edge-shadow: none;
   --gui-accent-bar-shadow: inset 4px 0 var(--gui-color-1);
-  --gui-control-shadow: inset 0 0 0 1px #181818;
+  --gui-control-shadow: inset 0 0 0 1px #4b5260;
   --gui-control-hover-shadow: none;
   --gui-control-focus-shadow: none;
   --gui-control-invalid-shadow: none;
   --gui-control-valid-shadow: none;
 
-  --gui-motion-small: 400ms
-    linear(
-      0,
-      0.2375,
-      0.5904,
-      0.8358,
-      0.9599,
-      1.0061,
-      1.0152,
-      1.0116,
-      1.0062,
-      1.0025,
-      1.0006,
-      0.9999,
-      1
-    );
-  --gui-motion-large: 600ms
-    linear(
-      0,
-      0.0846,
-      0.2691,
-      0.4778,
-      0.6674,
-      0.8179,
-      0.9249,
-      0.9926,
-      1.0293,
-      1.0442,
-      1.0452,
-      1.0388,
-      1.0296,
-      1.0202,
-      1.0121,
-      1.0061,
-      1.0019,
-      0.9995,
-      0.9983,
-      1
-    );
+  --gui-motion-small: 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gui-motion-large: 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
   --gui-scale-enter: 0.96;
   --gui-press-offset: 1px;
-  --motion-duration: 400ms;
-  --motion-easing: linear(
-    0,
-    0.2375,
-    0.5904,
-    0.8358,
-    0.9599,
-    1.0061,
-    1.0152,
-    1.0116,
-    1.0062,
-    1.0025,
-    1.0006,
-    0.9999,
-    1
-  );
-  --motion-large-duration: 600ms;
-  --motion-large-easing: linear(
-    0,
-    0.0846,
-    0.2691,
-    0.4778,
-    0.6674,
-    0.8179,
-    0.9249,
-    0.9926,
-    1.0293,
-    1.0442,
-    1.0452,
-    1.0388,
-    1.0296,
-    1.0202,
-    1.0121,
-    1.0061,
-    1.0019,
-    0.9995,
-    0.9983,
-    1
-  );
+  --motion-duration: 200ms;
+  --motion-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --motion-large-duration: 300ms;
+  --motion-large-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
   --motion-popup-scale: 0.96;
   --motion-press-distance: 1px;
   --ease-out: linear(0, 0.38, 0.68, 0.85, 0.94, 0.98, 1.01, 1.01, 1);
@@ -248,10 +184,10 @@
   --foreground: var(--gui-text);
   --card: var(--gui-surface);
   --card-foreground: var(--gui-text);
-  --popover: var(--gui-neutral-1);
+  --popover: var(--gui-surface);
   --popover-foreground: var(--gui-text);
-  --primary: #ff90e8;
-  --primary-foreground: #181818;
+  --primary: #ffc72c;
+  --primary-foreground: #1c1f24;
   --secondary: var(--gui-surface-muted);
   --secondary-foreground: var(--gui-text);
   --muted: var(--gui-surface-muted);
@@ -269,8 +205,8 @@
   --chart-5: var(--gui-neutral-7);
   --sidebar: var(--gui-surface);
   --sidebar-foreground: var(--gui-text);
-  --sidebar-primary: var(--gui-neutral-10);
-  --sidebar-primary-foreground: var(--gui-neutral-1);
+  --sidebar-primary: var(--gui-color-1);
+  --sidebar-primary-foreground: var(--gui-accent-text);
   --sidebar-accent: var(--gui-color-1);
   --sidebar-accent-foreground: var(--gui-accent-text);
   --sidebar-border: var(--gui-edge);

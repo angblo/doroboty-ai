@@ -5,6 +5,7 @@ import { usePrototype } from "@/features/prototype/store";
 import type { JobWithCompany } from "./types";
 import { categoryLabels, functionLabels, remoteLabels, seniorityLabels } from "./presentation";
 import { CompanyLogo } from "./company-logo";
+import { PixelRobot } from "@/components/robot-art";
 import { SalaryFact } from "./salary-fact";
 export function JobCard({ job, saved }: { job: JobWithCompany; saved?: boolean }) {
   const { run } = usePrototype();
@@ -17,11 +18,14 @@ export function JobCard({ job, saved }: { job: JobWithCompany; saved?: boolean }
             {job.company.name}
           </Link>
           <span className="pp-separator">/</span>
-          <span className="pp-job-category">{categoryLabels[job.category]}</span>
+          <span className="pp-job-category" data-category={job.category}>
+            {categoryLabels[job.category]}
+          </span>
         </div>
         <h3 className="pp-job-title">
           <Link to={`/oferty/${job.slug}`}>{job.title}</Link>
         </h3>
+        <p className="pp-job-summary">{job.summary}</p>
         <div className="pp-job-facts">
           <span>
             <MapPin className="pp-icon" />
@@ -36,6 +40,9 @@ export function JobCard({ job, saved }: { job: JobWithCompany; saved?: boolean }
         <div className="pp-job-tags">
           <span>{functionLabels[job.function]}</span>
         </div>
+        <span className="pp-job-robot" data-category={job.category} aria-hidden="true">
+          <PixelRobot category={job.category} />
+        </span>
       </div>
       <div className="pp-job-side">
         <div className="pp-job-side-top">

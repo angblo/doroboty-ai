@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ApplicationRecord } from "./application-record";
-import type { Application } from "./model";
+import { profileProjects, type Application } from "./model";
 import { usePrototype } from "./store";
 
 export function CandidateApplication({ application }: { application: Application }) {
@@ -28,6 +28,7 @@ export function CandidateApplication({ application }: { application: Application
         companyName={company?.name ?? ""}
         audience="candidate"
         history={application.events.map(({ stage, at }) => ({ stage, at }))}
+        projects={profileProjects(state, application)}
         statusRef={statusRef}
         footer={
           terminal ? (

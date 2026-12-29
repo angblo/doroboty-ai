@@ -1,0 +1,182 @@
+{
+  "candidate-ewa": [
+    {
+      "id": "card-ewa-1",
+      "project": "Asystent AI w obsłudze klienta",
+      "scope": "Prowadziłam produkt od pomysłu do wdrożenia: zdefiniowałam zakres, kryteria jakości odpowiedzi i plan wdrożenia. Prompty i integrację z systemem zgłoszeń wykonał zespół inżynierii.",
+      "decisions": "Zdecydowałam, że asystent odpowiada tylko na pytania z bazy wiedzy, a resztę przekazuje człowiekowi, zamiast odpowiadać na wszystko. Wcześniejszy test pokazał 12% błędnych odpowiedzi.",
+      "aiRole": "Model generował odpowiedzi, a ja i zespół jakości oceniałyśmy próbki po każdej zmianie promptu. Używałam AI także do klasyfikowania zgłoszeń na potrzeby analizy.",
+      "worked": "Czas pierwszej odpowiedzi spadł o 38%, a odsetek błędnych odpowiedzi w próbce z 12% do 4%.",
+      "failed": "Pierwsza wersja zmyślała nazwy procedur i wycofaliśmy ją po tygodniu pilotażu. Nie udało się obsłużyć zgłoszeń w trzech językach, więc zostawiliśmy je człowiekowi."
+    },
+    {
+      "id": "card-ewa-2",
+      "project": "Priorytetyzacja zgłoszeń z użyciem klasyfikatora",
+      "scope": "Zdefiniowałam kategorie zgłoszeń i kryteria priorytetu, a klasyfikator wdrożył zespół danych.",
+      "decisions": "Zostawiłam człowiekowi ostateczną decyzję o priorytecie, bo klasyfikator mylił się w 9% przypadków wysokiego priorytetu.",
+      "aiRole": "Model proponował priorytet, a konsultanci mogli go zmienić jednym kliknięciem. AI pomagało też grupować zgłoszenia w analizie.",
+      "worked": "Zgłoszenia pilne trafiały do człowieka średnio o 2 godziny szybciej.",
+      "failed": "Nie udało się uczyć modelu na poprawkach konsultantów, bo zbyt rzadko je oznaczali."
+    },
+    {
+      "id": "card-ewa-3",
+      "project": "Badania potrzeb zespołów obsługi",
+      "scope": "Przeprowadziłam 14 wywiadów z konsultantami.",
+      "decisions": "",
+      "aiRole": "AI pomagało transkrybować nagrania.",
+      "worked": "Powstała lista pięciu potrzeb, z której wybraliśmy dwie do wdrożenia.",
+      "failed": ""
+    }
+  ],
+  "candidate-piotr": [
+    {
+      "id": "card-piotr-1",
+      "project": "Katalog danych dla analityków",
+      "scope": "Prowadziłem rozwój katalogu danych z zespołem siedmiu osób.",
+      "decisions": "",
+      "aiRole": "W pilotażu użyliśmy modelu do opisów tabel.",
+      "worked": "Katalog został wdrożony w całej firmie.",
+      "failed": ""
+    },
+    {
+      "id": "card-piotr-2",
+      "project": "Raporty automatyczne dla zarządu",
+      "scope": "Zaprojektowałem zestaw raportów i zasady odświeżania. Implementację wykonał zespół BI.",
+      "decisions": "Zostawiłem pięć wskaźników zamiast trzydziestu, bo zarząd czytał tylko część.",
+      "aiRole": "AI pomagało w opisach wskaźników, a liczby zawsze pochodziły z hurtowni.",
+      "worked": "Czas przygotowania raportu miesięcznego spadł z dwóch dni do dwóch godzin.",
+      "failed": "Nie udało się ujednolicić definicji sprzedaży między działami."
+    }
+  ],
+  "candidate-magdalena": [
+    {
+      "id": "card-magdalena-1",
+      "project": "Automatyzacja obiegu faktur w n8n",
+      "scope": "Sama rozpisałam proces z księgowymi i zbudowałam 9 z 24 automatyzacji. Resztę zrobiliśmy razem z inżynierem integracji.",
+      "decisions": "Zostawiłam ręczną ścieżkę dla faktur powyżej 20 000 zł zamiast pełnej automatyzacji, bo błąd kosztowałby więcej niż oszczędność czasu.",
+      "aiRole": "Model wyciągał dane z faktur, a ja sprawdzałam wyniki na 200 przykładach i dopisałam reguły dla trzech częstych błędów.",
+      "worked": "Oszczędność około 120 godzin miesięcznie, a błędy w danych spadły z 7% do 2%.",
+      "failed": "Krzywo zeskanowane faktury model odczytywał z błędami. Nie rozwiązaliśmy tego i wymagają ręcznego przejrzenia."
+    },
+    {
+      "id": "card-magdalena-2",
+      "project": "Szkolenie zespołów z bezpiecznej pracy z AI",
+      "scope": "Zaprojektowałam i poprowadziłam cztery warsztaty dla 60 osób.",
+      "decisions": "Ograniczyłam warsztat do trzech zasad (dane, weryfikacja, odpowiedzialność) zamiast pełnego kursu, bo po pierwszym warsztacie uczestnicy nie pamiętali szczegółów.",
+      "aiRole": "Uczyłam, jak sprawdzać odpowiedzi modelu na przykładach z ich pracy. Sama używałam AI do przygotowania przykładów i sprawdzałam je ręcznie.",
+      "worked": "W ankiecie po miesiącu 78% uczestników stosowało zasadę weryfikacji.",
+      "failed": "Dwa zespoły nie zmieniły nawyków, bo kierownik nie wspierał wdrożenia."
+    }
+  ],
+  "candidate-tomasz": [
+    {
+      "id": "card-tomasz-1",
+      "project": "Automatyzacja obiegu faktur",
+      "scope": "Zajmowałem się usprawnieniem obiegu faktur.",
+      "decisions": "",
+      "aiRole": "",
+      "worked": "Skróciliśmy czas obiegu.",
+      "failed": ""
+    }
+  ],
+  "candidate-oskar": [
+    {
+      "id": "card-oskar-1",
+      "project": "Przeprojektowanie importu dokumentów w panelu rozliczeń",
+      "scope": "Prowadziłem badania i zaprojektowałem nową ścieżkę importu. Zakres ustalaliśmy z product managerem, a wdrożeniem zajął się front-end.",
+      "decisions": "Zrezygnowałem z kreatora na pięć kroków na rzecz jednego ekranu z podglądem błędów. W 12 testach użytkownicy gubili się w kreatorze.",
+      "aiRole": "Używałem AI do porządkowania notatek z badań i do szkiców komunikatów o błędach. Wnioski i projekt były moje.",
+      "worked": "Czas importu spadł o 35%, a liczba zgłoszeń do wsparcia o import zmniejszyła się o jedną trzecią.",
+      "failed": "Nie udało się przekonać zespołu do zmiany tabeli wyników. Została stara i późniejsze testy pokazały, że to słabe miejsce."
+    },
+    {
+      "id": "card-oskar-2",
+      "project": "System komponentów dla panelu B2B",
+      "scope": "Zbudowałem bibliotekę 40 komponentów z dwoma projektantami i front-endem. Ja odpowiadałem za zasady i dokumentację.",
+      "decisions": "Wybrałem mniej wariantów komponentów, bo wcześniejszy system miał ich za dużo i nikt ich nie używał.",
+      "aiRole": "AI pomagało w dokumentacji i w szkicach przypadków użycia. Zasady pisałem sam.",
+      "worked": "Nowe ekrany powstają o około jedną trzecią szybciej.",
+      "failed": "Nie udało się wdrożyć systemu w starszych modułach."
+    },
+    {
+      "id": "card-oskar-3",
+      "project": "Badania użyteczności modułu faktur",
+      "scope": "Przeprowadziłem testy z 8 użytkownikami.",
+      "decisions": "Zmieniłem kolejność kroków.",
+      "aiRole": "",
+      "worked": "Czas zadania spadł.",
+      "failed": ""
+    }
+  ],
+  "candidate-julia": [
+    {
+      "id": "card-julia-1",
+      "project": "Asystent AI do podsumowań spotkań",
+      "scope": "Zaprojektowałam przepływy i stany błędu. Badania z 20 użytkownikami zrobiłam razem z researcherem.",
+      "decisions": "Pokazaliśmy użytkownikowi źródło każdego zdania podsumowania zamiast samego tekstu, bo bez tego nie ufali wynikom.",
+      "aiRole": "Model generował podsumowania, a ja sprawdzałam je na nagraniach i zmieniałam projekt tam, gdzie model pomijał ustalenia.",
+      "worked": "Zaufanie do podsumowań w ankiecie wzrosło z 52% do 71% po dodaniu źródeł.",
+      "failed": "Nie udało się zaprojektować wygodnej poprawki podsumowania. Użytkownicy woleli przepisywać je ręcznie."
+    },
+    {
+      "id": "card-julia-2",
+      "project": "Badania nad zaufaniem do rekomendacji AI",
+      "scope": "Zaprojektowałam badanie i przeprowadziłam 12 wywiadów. Analizę zrobiłam z researcherem.",
+      "decisions": "Porównałam trzy sposoby pokazywania pewności modelu i wybrałam wskaźnik słowny zamiast procentowego.",
+      "aiRole": "AI pomagało w kodowaniu odpowiedzi, a wnioski weryfikowałam na surowych nagraniach.",
+      "worked": "Rekomendacje projektowe przyjął zespół i zmieniły trzy ekrany.",
+      "failed": "Nie udało się zbadać użytkowników z mniejszych firm, mamy tylko duże."
+    }
+  ],
+  "candidate-bartosz": [
+    {
+      "id": "card-bartosz-1",
+      "project": "Przeprojektowanie karty produktu w sklepie",
+      "scope": "Zaprojektowałem nowy wygląd karty produktu i komponenty.",
+      "decisions": "Wybrałem układ z dużym zdjęciem.",
+      "aiRole": "",
+      "worked": "",
+      "failed": ""
+    }
+  ],
+  "candidate-michal": [
+    {
+      "id": "card-michal-1",
+      "project": "Wyszukiwanie dokumentów z modelem językowym (RAG)",
+      "scope": "Zaprojektowałem i napisałem usługę, ewaluację oraz monitoring. Dane i indeks przygotował zespół danych.",
+      "decisions": "Wybrałem odpowiedzi ze wskazaniem źródła i progiem pewności zamiast swobodnych odpowiedzi. Poniżej progu usługa odsyła do człowieka.",
+      "aiRole": "Model generował odpowiedzi, a ja oceniałem je na 300 przypadkach. AI pomagało też generować przypadki testowe, które potem sprawdzałem ręcznie.",
+      "worked": "Usługa obsługuje 2 000 zapytań dziennie, trafność wynosi 84% na zbiorze testowym, a koszt to mniej niż 0,02 zł za zapytanie.",
+      "failed": "Model mylił numery podobnych dokumentów. Ograniczyliśmy to filtrem, ale 3% przypadków nadal wymaga ręcznej poprawki."
+    },
+    {
+      "id": "card-michal-2",
+      "project": "Integracja płatności z systemem faktur",
+      "scope": "Zaprojektowałem i napisałem integrację razem z jednym programistą.",
+      "decisions": "Wybrałem kolejkę zdarzeń zamiast bezpośrednich wywołań, żeby awaria dostawcy nie blokowała faktur.",
+      "aiRole": "Używałem AI do generowania testów jednostkowych i przeglądałem je ręcznie. Pomyliło się przy obsłudze stref czasowych.",
+      "worked": "W pierwszym kwartale po wdrożeniu nie zgubiliśmy żadnej płatności.",
+      "failed": "Pierwsza wersja kolejki gubiła zdarzenia przy restarcie i poprawiliśmy ją po tygodniu."
+    }
+  ],
+  "candidate-wiktoria": [
+    {
+      "id": "card-wiktoria-1",
+      "project": "Wyszukiwanie semantyczne w bazie wiedzy",
+      "scope": "Zbudowałam wyszukiwanie semantyczne i zestaw testowy.",
+      "decisions": "Ustaliłam progi zaufania razem z produktem.",
+      "aiRole": "Model generował odpowiedzi na podstawie znalezionych fragmentów.",
+      "worked": "Trafność wzrosła z 61% do 78% na zbiorze testowym.",
+      "failed": ""
+    },
+    {
+      "id": "card-wiktoria-2",
+      "project": "Ewaluacja asystenta wiedzy",
+      "scope": "Zbudowałam zestaw 250 pytań testowych i procedurę oceny.",
+      "decisions": "Oceniałam odpowiedzi przez porównanie ze źródłem, a nie przez ocenę modelu, bo ocena modelu zawyżała wyniki.",
+      "aiRole": "Model oceniający służył tylko do wstępnego przesiewu, a wynik zawsze sprawdzał człowiek.",
+      "worked": "Wykryliśmy 11 powtarzalnych błędów przed wdrożeniem.",
+      "failed": "Zestaw nie pokrywał pytań w języku angielskim."
+    }
+  ]
+}

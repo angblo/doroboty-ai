@@ -2,7 +2,16 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ApplicationRecord } from "./application-record";
-import { nextStages, stageLabels, type Application } from "./model";
+import {
+  applicationCardStatus,
+  canAskCardMatch,
+  cardMatchLabels,
+  cardMatchValues,
+  nextStages,
+  profileProjects,
+  stageLabels,
+  type Application,
+} from "./model";
 import { usePrototype } from "./store";
 
 export function RecruitingApplication({ application }: { application: Application }) {
@@ -28,6 +37,8 @@ export function RecruitingApplication({ application }: { application: Applicatio
         companyName={company?.name ?? ""}
         audience="employer"
         history={application.events}
+        projects={profileProjects(state, application)}
+        cardStatus={applicationCardStatus(state, application)}
         statusRef={statusRef}
         footer={
           availableStages.length > 0 ? (
@@ -58,6 +69,31 @@ export function RecruitingApplication({ application }: { application: Applicatio
           )
         }
       >
+        {canAskCardMatch(state, application) && (
+          <section aria-labelledby="card-match-title" className="mb-8">
+            <h3 id="card-match-title">Czy karta projektu zgadzała się z rozmową?</h3>
+            <p className="record-caption" id="card-match-hint">
+              Jedno pytanie, widoczne tylko pracodawcy. Pomaga ocenić, czy karta oddaje to, co
+              kandydat faktycznie zrobił.
+            </p>
+            <div className="flex flex-wrap gap-3" role="group" aria-describedby="card-match-hint">
+              {cardMatchValues.map((value) => (
+                <Button
+                  key={value}
+                  type="button"
+                  variant={application.cardMatch === value ? "default" : "outline"}
+                  aria-pressed={application.cardMatch === value}
+                  onClick={() => {
+                    if (run({ type: "card_match", applicationId: application.id, value }))
+                      setAnnouncement(`Zapisano odpowiedź: ${cardMatchLabels[value]}.`);
+                  }}
+                >
+                  {cardMatchLabels[value]}
+                </Button>
+              ))}
+            </div>
+          </section>
+        )}
         {availableStages.length > 0 ? (
           <>
             <h3>

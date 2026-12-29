@@ -2,9 +2,18 @@ import type { ReactNode, Ref } from "react";
 import { BackLink } from "@/components/back-link";
 import { ProcessTimeline } from "@/components/process-timeline";
 import { RecordSheet } from "@/components/record-sheet";
+import { Badge } from "@/components/ui/badge";
 import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
-import { stageLabels, type Application, type Stage } from "./model";
+import { ProjectCards } from "./project-cards";
+import {
+  cardStatusLabels,
+  stageLabels,
+  type Application,
+  type Card,
+  type CardStatus,
+  type Stage,
+} from "./model";
 
 type RecordEvent = { stage: Stage; at: string; note?: string };
 const dateFormat = new Intl.DateTimeFormat("pl-PL", {
@@ -18,6 +27,8 @@ export function ApplicationRecord({
   companyName,
   audience,
   history,
+  projects = [],
+  cardStatus = "none",
   statusRef,
   children,
   footer,
@@ -29,6 +40,9 @@ export function ApplicationRecord({
   companyName: string;
   audience: "candidate" | "employer";
   history: RecordEvent[];
+  /** Profil kandydata: projekty (karty); dołączone do zgłoszenia są oznaczone. */
+  projects?: { card: Card; attached: boolean }[];
+  cardStatus?: CardStatus;
   statusRef?: Ref<HTMLSpanElement>;
   children?: ReactNode;
   footer?: ReactNode;
@@ -56,6 +70,11 @@ export function ApplicationRecord({
             {stageLabels[application.stage]}
           </span>
           <MatchScore score={application.score} />
+          {!candidate && (
+            <Badge variant={cardStatus === "complete" ? "default" : "secondary"}>
+              {cardStatusLabels[cardStatus]}
+            </Badge>
+          )}
           {submitted && (
             <span>
               Złożona:{" "}
@@ -68,6 +87,25 @@ export function ApplicationRecord({
         <RecordSheet
           label={candidate ? "Twoja wysłana aplikacja" : "Materiały kandydata"}
           sections={[
+            ...(projects.length
+              ? [
+                  {
+                    value: "projects",
+                    label: "Projekty",
+                    content: (
+                      <>
+                        <h3>Projekty kandydata</h3>
+                        <p className="record-caption">
+                          Profil kandydata ({projects.length}). Projekty dołączone do tego
+                          zgłoszenia są na górze. Opisy pochodzą od kandydata i nie są
+                          zweryfikowane.
+                        </p>
+                        <ProjectCards projects={projects} />
+                      </>
+                    ),
+                  },
+                ]
+              : []),
             {
               value: "answer",
               label: "Odpowiedź",

@@ -23,7 +23,7 @@
 .pp-offer-hero {
   grid-area: hero;
   background: var(--pp-surface);
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius-large);
   padding: 32px 36px 0;
   min-width: 0;
@@ -58,7 +58,7 @@
 .pp-offer-category {
   margin-left: auto;
   font-size: 13px;
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: 999px;
   padding: 7px 12px;
   white-space: nowrap;
@@ -124,14 +124,14 @@
   min-width: 0;
 }
 .pp-offer-action-card {
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius-large);
   background: var(--pp-surface);
   overflow: hidden;
 }
 .pp-offer-pay {
   padding: 28px 26px 25px;
-  border-bottom: 1px solid var(--pp-ink);
+  border-bottom: 1px solid var(--pp-line);
 }
 .pp-offer-eyebrow {
   font-size: 12px;
@@ -146,7 +146,7 @@
 }
 .pp-offer-pay .pp-salary-missing {
   font-size: 23px;
-  color: var(--pp-ink);
+  color: var(--gui-text);
   display: block;
   line-height: 1.25;
 }
@@ -184,7 +184,7 @@
 .pp-offer-description {
   grid-area: description;
   min-width: 0;
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius-large);
   overflow: hidden;
   background: var(--pp-surface);
@@ -194,7 +194,7 @@
   gap: 30px;
   align-items: center;
   padding: 0 36px;
-  border-bottom: 1px solid var(--pp-ink);
+  border-bottom: 1px solid var(--pp-line);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -249,7 +249,7 @@
 .pp-offer-employer {
   grid-area: employer;
   background: var(--pp-surface);
-  border: 1px solid var(--pp-ink);
+  border: 1px solid var(--pp-line);
   border-radius: var(--pp-radius-large);
   padding: 30px 36px;
   scroll-margin-top: 28px;
@@ -282,7 +282,7 @@
   line-height: 1.8;
   color: var(--pp-muted);
 }
-.pp-employer-copy > img {
+.pp-employer-copy > .robot-art {
   width: 180px;
   height: 145px;
   object-fit: contain;
@@ -376,7 +376,7 @@
     grid-template-columns: minmax(0, 1fr) 120px;
     gap: 18px;
   }
-  .pp-employer-copy > img {
+  .pp-employer-copy > .robot-art {
     width: 120px;
     height: 120px;
   }
@@ -433,7 +433,7 @@
   .pp-employer-copy {
     grid-template-columns: 1fr;
   }
-  .pp-employer-copy > img {
+  .pp-employer-copy > .robot-art {
     display: none;
   }
   .pp-offer-related .pp-job-card {
@@ -577,7 +577,7 @@
     gap: 12px;
     margin-top: 22px;
   }
-  .pp-employer-copy > img {
+  .pp-employer-copy > .robot-art {
     display: block;
     width: 90px;
     height: 100px;

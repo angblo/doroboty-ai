@@ -1,0 +1,22 @@
+{
+  "study_completed": "2026-12-22",
+  "direction": "Listing w języku landingu (poziom pośredni: wyróżnione panele + spokojna lista)",
+  "sources": [
+    {"id": "landing-design", "path": "DoRoboty.ai/landing/DESIGN.md", "use": "tokeny, geometria, język detali, robot z pikseli", "status": "odczytane z pliku"},
+    {"id": "landing-styles", "path": "DoRoboty.ai/landing/styles.css", "use": "tokeny kolorów, promienie, gutter, karty ofert", "status": "odczytane z pliku (kod, nie render)"},
+    {"id": "landing-offers", "path": "DoRoboty.ai/landing/oferty.html", "use": "układ listy, filtry, okno oferty", "status": "odczytane z pliku"},
+    {"id": "landing2-design", "path": "DoRoboty.ai/landing 2/DESIGN.md", "use": "panel pracodawcy, Match Score, zasady uczciwości", "status": "odczytane z pliku"},
+    {"id": "study-deep", "path": "3-Projects/doroboty-ai/visual-direction/direction-listing-deep.html", "use": "model oferty, panel, wiersz, okno, telefon, stany", "status": "nasze studium; zrzuty S01–S05"},
+    {"id": "study-evolved", "path": "3-Projects/doroboty-ai/visual-direction/direction-landing-evolved.html", "use": "poziomy ekspresji 1 i 2, rodzina robotów", "status": "nasze studium"},
+    {"id": "moodboard", "path": "3-Projects/doroboty-ai/visual-direction/moodboard.html", "use": "referencje zewnętrzne (GTA VI, Welcome to the Jungle, itch.io, WEBTOON) jako mechanizmy", "status": "badanie 2026-12-22; nie użyto ich wartości w tokenach"}
+  ],
+  "screens": [
+    {"id": "S01", "file": "screenshots/s01-listing-desktop.jpg", "viewport_css_px": {"width": 743, "height": 1022}, "captured_at": "2026-12-22", "fonts_loaded": false},
+    {"id": "S02", "file": "screenshots/s02-rows-and-robots.jpg", "viewport_css_px": {"width": 743, "height": 1022}, "captured_at": "2026-12-22", "fonts_loaded": false},
+    {"id": "S03", "file": "screenshots/s03-offer-dialog.jpg", "viewport_css_px": {"width": 743, "height": 1022}, "captured_at": "2026-12-22", "fonts_loaded": false},
+    {"id": "S04", "file": "screenshots/s04-phone.jpg", "viewport_css_px": {"width": 743, "height": 1022}, "captured_at": "2026-12-22", "fonts_loaded": false, "known_issues": ["bubble overlaps featured pill", "row squeezed in phone frame"]},
+    {"id": "S05", "file": "screenshots/s05-states.jpg", "viewport_css_px": {"width": 743, "height": 1022}, "captured_at": "2026-12-22", "fonts_loaded": false}
+  ],
+  "rejected_directions": ["Robo-Comic Panel (papier, tusz, grube kontury)", "Smooth Robo (gradienty, szkło)"],
+  "not_measured": ["kontrast WCAG na rastrze i gradientach", "wydajność animacji", "układ 3-kolumnowy pasa na szerokim ekranie", "prawdziwy telefon", "konsola błędów"]
+}

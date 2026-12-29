@@ -1,5 +1,12 @@
 import { initialState, stateSchema, type State } from "./model";
 export const STORAGE_KEY = "doroboty.prototype.v1";
+/**
+ * Version of the seeded scenario data. A save written under another version is ignored
+ * on load, so changed seed data (candidates, cards) appears after a plain refresh.
+ * Bump it whenever the seed data changes; local edits made on the old version are dropped.
+ */
+export const SEED_VERSION = "2026-12-28-2";
+export const SEED_KEY = "doroboty.prototype.seed";
 export const MAX_IMPORT_BYTES = 2_000_000;
 export interface StoragePort {
   getItem(key: string): string | null;
@@ -31,6 +38,8 @@ export function readState(storage: StoragePort | null) {
   let raw: string | null = null;
   try {
     raw = storage.getItem(STORAGE_KEY);
+    if (raw !== null && storage.getItem(SEED_KEY) !== SEED_VERSION)
+      return { state: initialState(), issue: "", blocked: false, original: null };
     return {
       state: raw ? parseState(raw) : initialState(),
       issue: "",
@@ -57,6 +66,7 @@ export function saveState(storage: StoragePort | null, state: State) {
     throw new Error("Dane przekraczają 2 MB. Wyeksportuj je, aby zachować zmiany.");
   try {
     storage.setItem(STORAGE_KEY, raw);
+    storage.setItem(SEED_KEY, SEED_VERSION);
   } catch {
     throw new Error(
       "Nie udało się zapisać zmian w przeglądarce. Wyeksportuj dane przed zamknięciem strony.",
